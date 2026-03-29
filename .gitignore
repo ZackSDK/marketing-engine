@@ -1,0 +1,15 @@
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Variables secrètes — JAMAIS sur GitHub
+.env
+
+# Dépendances Node
+node_modules/
+
+# Divers
+.DS_Store
+*.log
