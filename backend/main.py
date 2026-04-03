@@ -2,20 +2,24 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.routes import router
 from core.config import check_config
+from core.database import engine, Base
+from core import models  # 💡 Astuce — importer models pour que
+                         # SQLAlchemy connaisse les tables à créer
 
-# Vérifie la config au démarrage
 check_config()
+
+# ⚠️ Important — crée les tables si elles n'existent pas encore
+# Inoffensif si elles existent déjà
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Marketing Engine DZ",
-    description="Moteur d'intelligence marketing pour le marché algérien",
     version="0.1.0"
 )
 
-# CORS — permet au frontend React de parler au backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # port de Vite
+    allow_origins=["http://localhost:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
