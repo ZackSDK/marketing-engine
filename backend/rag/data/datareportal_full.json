@@ -1,0 +1,292 @@
+{
+  "internet_mobile": {
+    "source": "DataReportal Digital 2025 Algeria",
+    "report_date": "2025-02",
+    "population": {
+      "total": 47100000,
+      "median_age": 28.9,
+      "urbanisation_pct": 74.3
+    },
+    "internet": {
+      "users": 36200000,
+      "penetration_pct": 76.9,
+      "growth_yoy_pct": 3.2,
+      "connection_speed_mbps": {
+        "mobile_median": 14.5,
+        "fixed_median": 9.8
+      }
+    },
+    "mobile": {
+      "connections": 54800000,
+      "connections_pct_pop": 116.0,
+      "smartphone_pct": 78.0,
+      "os_share": {
+        "android_pct": 87.5,
+        "ios_pct": 11.8,
+        "other_pct": 0.7
+      }
+    },
+    "ecommerce": {
+      "users_who_purchased_online_pct": 33.6,
+      "avg_spend_per_user_usd": 85.0,
+      "popular_categories": [
+        "electronics",
+        "fashion",
+        "food_delivery",
+        "beauty",
+        "home_appliances"
+      ],
+      "payment_methods": {
+        "cash_on_delivery_pct": 75.0,
+        "ccp_pct": 15.0,
+        "bank_card_pct": 8.0,
+        "edahabia_pct": 2.0
+      },
+      "note": "Le paiement à la livraison domine largement le e-commerce en Algérie"
+    }
+  },
+  "social_media": {
+    "source": "DataReportal Digital 2025 Algeria",
+    "overview": {
+      "total_social_media_users": 25600000,
+      "social_media_penetration_pct": 54.2,
+      "yoy_growth_pct": 2.8,
+      "yoy_growth_absolute": 700000,
+      "users_18_plus": 25600000,
+      "users_18_plus_pct_of_age_group": 83.5,
+      "gender": {
+        "male_pct": 58.0,
+        "female_pct": 42.0
+      },
+      "avg_daily_time_social_media_minutes": 135
+    },
+    "platforms_ranked": [
+      {
+        "rank": 1,
+        "name": "Facebook",
+        "users_millions": 23.5,
+        "trend": "stable"
+      },
+      {
+        "rank": 2,
+        "name": "YouTube",
+        "users_millions": 25.4,
+        "trend": "slight_growth"
+      },
+      {
+        "rank": 3,
+        "name": "TikTok",
+        "users_millions": 21.1,
+        "trend": "explosive_growth"
+      },
+      {
+        "rank": 4,
+        "name": "Instagram",
+        "users_millions": 12.0,
+        "trend": "growth"
+      },
+      {
+        "rank": 5,
+        "name": "Snapchat",
+        "users_millions": 9.1,
+        "trend": "growth"
+      },
+      {
+        "rank": 6,
+        "name": "LinkedIn",
+        "users_millions": 4.8,
+        "trend": "strong_growth"
+      },
+      {
+        "rank": 7,
+        "name": "X/Twitter",
+        "users_millions": 1.1,
+        "trend": "decline"
+      }
+    ],
+    "platform_details": {
+      "facebook": {
+        "ad_reach_millions": 21.0,
+        "ad_reach_pct_population": 44.6,
+        "ad_reach_pct_internet_users": 58.0,
+        "age_distribution": {
+          "13-17": 5.2,
+          "18-24": 28.1,
+          "25-34": 33.5,
+          "35-44": 18.7,
+          "45-54": 9.8,
+          "55-64": 3.5,
+          "65+": 1.2
+        },
+        "gender_by_age": {
+          "18-24": {
+            "male": 62,
+            "female": 38
+          },
+          "25-34": {
+            "male": 58,
+            "female": 42
+          },
+          "35-44": {
+            "male": 54,
+            "female": 46
+          }
+        }
+      },
+      "tiktok": {
+        "ad_reach_millions": 21.1,
+        "growth_yoy_pct": 40.0,
+        "age_distribution": {
+          "18-24": 42.0,
+          "25-34": 31.0,
+          "35-44": 16.0,
+          "45+": 11.0
+        },
+        "avg_time_per_day_minutes": 95,
+        "note": "TikTok a connu la croissance la plus spectaculaire en Algérie"
+      },
+      "instagram": {
+        "ad_reach_millions": 10.5,
+        "age_distribution": {
+          "18-24": 35.0,
+          "25-34": 38.0,
+          "35-44": 17.0,
+          "45+": 10.0
+        },
+        "content_types_popular": [
+          "reels",
+          "stories",
+          "carrousels"
+        ]
+      },
+      "youtube": {
+        "ad_reach_millions": 21.0,
+        "avg_time_per_day_minutes": 45,
+        "popular_categories_dz": [
+          "divertissement",
+          "musique",
+          "actualités",
+          "football",
+          "cuisine",
+          "tutoriels"
+        ]
+      },
+      "snapchat": {
+        "ad_reach_millions": 7.8,
+        "yoy_growth_pct": 15.6,
+        "gender": {
+          "male_pct": 42,
+          "female_pct": 58
+        },
+        "note": "Snapchat a un public majoritairement féminin, unique en Algérie"
+      },
+      "linkedin": {
+        "members_millions": 4.8,
+        "yoy_growth_pct": 25.0,
+        "popular_industries": [
+          "IT",
+          "engineering",
+          "banking",
+          "education",
+          "oil_gas"
+        ]
+      }
+    }
+  },
+  "digital_behavior": {
+    "source": "DataReportal + études locales 2025",
+    "search_engine_market_share": {
+      "google": 97.3,
+      "bing": 1.5,
+      "yahoo": 0.6,
+      "other": 0.6
+    },
+    "browser_market_share": {
+      "chrome": 72.5,
+      "safari": 12.1,
+      "samsung_internet": 5.8,
+      "firefox": 3.2,
+      "opera": 2.8,
+      "edge": 2.1,
+      "other": 1.5
+    },
+    "device_usage": {
+      "mobile_pct": 68.5,
+      "desktop_pct": 28.3,
+      "tablet_pct": 3.2
+    },
+    "peak_online_hours": {
+      "weekday": [
+        "12:00-14:00",
+        "20:00-00:00"
+      ],
+      "weekend": [
+        "10:00-14:00",
+        "18:00-01:00"
+      ],
+      "ramadan": [
+        "19:00-03:00"
+      ]
+    },
+    "language_online": {
+      "french": 55,
+      "arabic_msa": 20,
+      "darija_arabic": 15,
+      "darija_latin": 8,
+      "tamazight": 2
+    },
+    "popular_apps_dz": [
+      {
+        "name": "WhatsApp",
+        "category": "messaging",
+        "usage": "very_high"
+      },
+      {
+        "name": "Facebook",
+        "category": "social",
+        "usage": "very_high"
+      },
+      {
+        "name": "YouTube",
+        "category": "video",
+        "usage": "very_high"
+      },
+      {
+        "name": "TikTok",
+        "category": "video",
+        "usage": "high"
+      },
+      {
+        "name": "Instagram",
+        "category": "social",
+        "usage": "high"
+      },
+      {
+        "name": "Snapchat",
+        "category": "social",
+        "usage": "medium"
+      },
+      {
+        "name": "Jumia",
+        "category": "ecommerce",
+        "usage": "medium"
+      },
+      {
+        "name": "Yassir",
+        "category": "transport",
+        "usage": "medium"
+      },
+      {
+        "name": "BaridiMob",
+        "category": "finance",
+        "usage": "medium"
+      },
+      {
+        "name": "Ouedkniss",
+        "category": "marketplace",
+        "usage": "medium"
+      }
+    ]
+  },
+  "collected_at": "2026-03-31T20:02:20.988350"
+}

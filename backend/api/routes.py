@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from agents.strategist import run_strategist
 from core.database import get_db
 from core.crud import create_brief, get_all_briefs
-
+from agents.copywriter import run_copywriter
 router = APIRouter()
 
 class Brief(BaseModel):
@@ -51,3 +51,17 @@ def get_history(db: Session = Depends(get_db)):
             for b in briefs
         ]
     }
+    # 🧠 Concept — on reçoit la stratégie déjà générée
+# et on demande au copywriter de créer le contenu
+class StrategyInput(BaseModel):
+    strategy: dict
+
+@router.post("/copywrite")
+async def generate_content(input: StrategyInput, db: Session = Depends(get_db)):
+    try:
+        # 💡 Astuce — le copywriter travaille depuis la stratégie
+        # déjà générée, pas depuis le brief brut
+        result = run_copywriter(input.strategy)
+        return {"success": True, "content": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

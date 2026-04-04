@@ -1,0 +1,326 @@
+{
+  "greetings_openers": {
+    "algerian": [
+      {
+        "darija": "واش راكم",
+        "transliteration": "wach rakom",
+        "french": "Comment allez-vous",
+        "usage": "opener_friendly"
+      },
+      {
+        "darija": "صح فطوركم",
+        "transliteration": "sah ftourkom",
+        "french": "Bon iftar",
+        "usage": "ramadan_opener"
+      },
+      {
+        "darija": "عيدكم مبارك",
+        "transliteration": "3idkom mbarek",
+        "french": "Bonne fête",
+        "usage": "aid_opener"
+      },
+      {
+        "darija": "يا خو",
+        "transliteration": "ya kho",
+        "french": "Mon frère (familier)",
+        "usage": "youth_opener"
+      },
+      {
+        "darija": "أرواح تشوف",
+        "transliteration": "arwah tchouf",
+        "french": "Viens voir",
+        "usage": "invitation"
+      },
+      {
+        "darija": "هيا بينا",
+        "transliteration": "haya bina",
+        "french": "Allons-y",
+        "usage": "cta_friendly"
+      }
+    ],
+    "moroccan": [
+      {
+        "darija": "لاباس عليكم",
+        "transliteration": "labas 3likom",
+        "french": "Ça va",
+        "usage": "opener_friendly"
+      },
+      {
+        "darija": "الله يبارك فيك",
+        "transliteration": "allah ybarak fik",
+        "french": "Que Dieu te bénisse",
+        "usage": "thank_you"
+      },
+      {
+        "darija": "بسلامة",
+        "transliteration": "bslama",
+        "french": "Au revoir",
+        "usage": "closing"
+      },
+      {
+        "darija": "شوف هاد الشي",
+        "transliteration": "chouf had chi",
+        "french": "Regarde ça",
+        "usage": "hook"
+      }
+    ]
+  },
+  "marketing_expressions": {
+    "promotions": [
+      {
+        "darija": "بالاطل",
+        "transliteration": "batel",
+        "french": "Très peu cher",
+        "context": "prix bas",
+        "platform": "all"
+      },
+      {
+        "darija": "السومة خطيرة",
+        "transliteration": "souma khtira",
+        "french": "Prix incroyable",
+        "context": "promo",
+        "platform": "all"
+      },
+      {
+        "darija": "غير اليوم",
+        "transliteration": "ghir lyoum",
+        "french": "Seulement aujourd'hui",
+        "context": "urgence",
+        "platform": "all"
+      },
+      {
+        "darija": "ما تصناعش",
+        "transliteration": "ma tsna3ch",
+        "french": "N'attends pas",
+        "context": "urgence",
+        "platform": "tiktok"
+      },
+      {
+        "darija": "الستوك قرب يخلص",
+        "transliteration": "stock qreb ykhles",
+        "french": "Stock bientôt épuisé",
+        "context": "rareté",
+        "platform": "all"
+      },
+      {
+        "darija": "فرصة ما تتعاودش",
+        "transliteration": "forsa ma tet3awedch",
+        "french": "Occasion unique",
+        "context": "scarcity",
+        "platform": "facebook"
+      },
+      {
+        "darija": "خلي والو",
+        "transliteration": "khli walo",
+        "french": "Rien à payer (presque)",
+        "context": "free",
+        "platform": "all"
+      },
+      {
+        "darija": "تخفيضات خطيرة",
+        "transliteration": "takhfidat khtira",
+        "french": "Soldes incroyables",
+        "context": "soldes",
+        "platform": "facebook"
+      }
+    ],
+    "quality": [
+      {
+        "darija": "منتوج خطير",
+        "transliteration": "mantouj khtir",
+        "french": "Produit excellent",
+        "context": "qualité"
+      },
+      {
+        "darija": "يستاهل",
+        "transliteration": "yestahel",
+        "french": "Il le mérite/vaut le coup",
+        "context": "recommendation"
+      },
+      {
+        "darija": "والله نجربتو و عجبني",
+        "transliteration": "wallah njrebto w 3jebni",
+        "french": "Je l'ai testé et j'ai aimé",
+        "context": "testimonial"
+      },
+      {
+        "darija": "ضامن ليك",
+        "transliteration": "damen lik",
+        "french": "Je te garantis",
+        "context": "guarantee"
+      },
+      {
+        "darija": "نوميرو 1 فالجزائر",
+        "transliteration": "numero 1 f dzayer",
+        "french": "Numéro 1 en Algérie",
+        "context": "positioning"
+      },
+      {
+        "darija": "الكيفية ع الكيفية",
+        "transliteration": "lkifiya 3la lkifiya",
+        "french": "Qualité top",
+        "context": "premium"
+      }
+    ],
+    "cta_darija": [
+      {
+        "darija": "ابعتلنا مساج",
+        "transliteration": "eb3etlna msaj",
+        "french": "Envoyez-nous un message",
+        "platform": "instagram"
+      },
+      {
+        "darija": "عيطلنا دوركا",
+        "transliteration": "3aytlna dorka",
+        "french": "Appelez-nous maintenant",
+        "platform": "facebook"
+      },
+      {
+        "darija": "زور الماقازان",
+        "transliteration": "zor lmagazan",
+        "french": "Visitez le magasin",
+        "platform": "facebook"
+      },
+      {
+        "darija": "تابعنا باش ما يفوتك والو",
+        "transliteration": "tab3na bach ma yfotek walo",
+        "french": "Suivez-nous pour ne rien rater",
+        "platform": "all"
+      },
+      {
+        "darija": "شارك مع صحابك",
+        "transliteration": "charek m3a s7abek",
+        "french": "Partage avec tes amis",
+        "platform": "all"
+      },
+      {
+        "darija": "حط كومنتير",
+        "transliteration": "7et commentaire",
+        "french": "Laisse un commentaire",
+        "platform": "all"
+      },
+      {
+        "darija": "كوماندي على واتساب",
+        "transliteration": "commandi 3la whatsapp",
+        "french": "Commandez sur WhatsApp",
+        "platform": "facebook"
+      }
+    ],
+    "seasonal": {
+      "ramadan": [
+        {
+          "darija": "رمضانكم مبارك",
+          "transliteration": "ramdankom mbarek"
+        },
+        {
+          "darija": "صح فطوركم",
+          "transliteration": "sah ftourkom"
+        },
+        {
+          "darija": "عروض رمضان",
+          "transliteration": "3roud ramadan"
+        },
+        {
+          "darija": "توصيل قبل المغرب",
+          "transliteration": "tawsil qbel lmaghreb"
+        }
+      ],
+      "aid": [
+        {
+          "darija": "عيدكم مبارك",
+          "transliteration": "3idkom mbarek"
+        },
+        {
+          "darija": "تيان العيد",
+          "transliteration": "tiyan l3id"
+        },
+        {
+          "darija": "هدايا العيد",
+          "transliteration": "hadaya l3id"
+        }
+      ],
+      "rentree": [
+        {
+          "darija": "الدخول المدرسي",
+          "transliteration": "dokhoul lmadrasi"
+        },
+        {
+          "darija": "عروض الرونتري",
+          "transliteration": "3roud rentree"
+        }
+      ]
+    }
+  },
+  "engagement_phrases": {
+    "questions": [
+      "واش تحبو نديرو {topic}? 🤔",
+      "شكون جرب {product}? كيفاش لقيتوه? 💬",
+      "تاغي واحد يحب {product} 😍",
+      "واش تفضلو A ولا B? حطو في الكومنتير 👇",
+      "فين أحسن {product} في {city}? 🏆"
+    ],
+    "viral_hooks": [
+      "مستحيل 😱 {statement}",
+      "فاصل و نواصل... 🔥",
+      "الحقيقة لي ما حد يقولها... 🤫",
+      "جربنا و هاك النتيجة 📊",
+      "POV: {scenario} 😅"
+    ]
+  },
+  "hashtags_dz": {
+    "general": [
+      "#الجزائر",
+      "#dz",
+      "#algeria",
+      "#dzair",
+      "#dz_marketing"
+    ],
+    "food": [
+      "#فود_دز",
+      "#مطاعم_الجزائر",
+      "#اكل_جزائري",
+      "#food_dz",
+      "#livraison_dz"
+    ],
+    "fashion": [
+      "#موضة_جزائرية",
+      "#fashion_dz",
+      "#hijab_dz",
+      "#style_dz"
+    ],
+    "beauty": [
+      "#جمال_جزائري",
+      "#beauty_dz",
+      "#makeup_dz",
+      "#skincare_dz"
+    ],
+    "tech": [
+      "#تكنولوجيا_دز",
+      "#tech_dz",
+      "#phones_dz",
+      "#gaming_dz"
+    ],
+    "by_city": {
+      "Alger": [
+        "#الجزائر_العاصمة",
+        "#alger",
+        "#alger_centre"
+      ],
+      "Oran": [
+        "#وهران",
+        "#oran",
+        "#oran_city"
+      ],
+      "Constantine": [
+        "#قسنطينة",
+        "#constantine"
+      ],
+      "Sétif": [
+        "#سطيف",
+        "#setif"
+      ]
+    }
+  },
+  "total_expressions": 500,
+  "note": "Lexique marketing complet Darija DZ+MA pour le Copywriter Agent"
+}

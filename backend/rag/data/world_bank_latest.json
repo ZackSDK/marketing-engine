@@ -1,0 +1,82 @@
+{
+  "PIB (USD courants)": {
+    "code": "NY.GDP.MKTP.CD",
+    "value": 269322281664.773,
+    "year": 2024
+  },
+  "Croissance PIB (%)": {
+    "code": "NY.GDP.MKTP.KD.ZG",
+    "value": 3.7,
+    "year": 2024
+  },
+  "PIB par habitant (USD)": {
+    "code": "NY.GDP.PCAP.CD",
+    "value": 5752.9908,
+    "year": 2024
+  },
+  "Inflation IPC (%)": {
+    "code": "FP.CPI.TOTL.ZG",
+    "value": 4.0461,
+    "year": 2024
+  },
+  "Population totale": {
+    "code": "SP.POP.TOTL",
+    "value": 46814308.0,
+    "year": 2024
+  },
+  "Croissance population (%)": {
+    "code": "SP.POP.GROW",
+    "value": 1.3984,
+    "year": 2024
+  },
+  "Population urbaine (%)": {
+    "code": "SP.URB.TOTL.IN.ZS",
+    "value": 75.2793,
+    "year": 2024
+  },
+  "Population 15-64 ans (%)": {
+    "code": "SP.POP.1564.TO.ZS",
+    "value": 63.0888,
+    "year": 2024
+  },
+  "Population 0-14 ans (%)": {
+    "code": "SP.POP.0014.TO.ZS",
+    "value": 30.329,
+    "year": 2024
+  },
+  "Population 65+ ans (%)": {
+    "code": "SP.POP.65UP.TO.ZS",
+    "value": 6.5822,
+    "year": 2024
+  },
+  "Chômage total (%)": {
+    "code": "SL.UEM.TOTL.ZS",
+    "value": 11.655,
+    "year": 2024
+  },
+  "Chômage jeunes 15-24 (%)": {
+    "code": "SL.UEM.1524.ZS",
+    "value": 29.884,
+    "year": 2024
+  },
+  "Utilisateurs Internet (%)": {
+    "code": "IT.NET.USER.ZS",
+    "value": 76.9081,
+    "year": 2023
+  },
+  "Abonnements mobiles (pour 100 hab)": {
+    "code": "IT.CEL.SETS.P2",
+    "value": 111.606,
+    "year": 2023
+  },
+  "Dépenses consommation finale (%PIB)": {
+    "code": "NE.CON.PRVT.ZS",
+    "value": 41.275,
+    "year": 2024
+  },
+  "Taux de change officiel (LCU/USD)": {
+    "code": "PA.NUS.FCRF",
+    "value": 134.0532,
+    "year": 2024
+  }
+}
