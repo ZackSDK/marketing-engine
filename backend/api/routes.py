@@ -2,9 +2,13 @@ from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from agents.strategist import run_strategist
+from agents.copywriter import run_copywriter
+from agents.channel_selector import run_channel_selector
+from agents.content_planner import run_content_planner
+from agents.scheduler import run_scheduler
 from core.database import get_db
 from core.crud import create_brief, get_all_briefs
-from agents.copywriter import run_copywriter
+
 router = APIRouter()
 
 class Brief(BaseModel):
@@ -14,27 +18,68 @@ class Brief(BaseModel):
     budget: int
     objectif: str
 
+class StrategyInput(BaseModel):
+    strategy: dict
+
+class ChannelInput(BaseModel):
+    strategy: dict
+
+class ContentPlanInput(BaseModel):
+    strategy: dict
+    channels: dict
+
+class SchedulerInput(BaseModel):
+    strategy: dict
+    channels: dict
+    content_plan: dict
+
+# Route 1 — Stratégie
 @router.post("/strategy")
 async def generate_strategy(brief: Brief, db: Session = Depends(get_db)):
     try:
-        # 1. Génère la stratégie
         result = run_strategist(brief.model_dump())
-
-        # ⚠️ Important — Depends(get_db) injecte automatiquement
-        # la session DB dans la route. FastAPI gère l'ouverture
-        # et la fermeture tout seul.
-        # 2. Sauvegarde en base
         saved = create_brief(db, brief.model_dump(), result)
-
-        return {
-            "success": True,
-            "id": saved.id,
-            "strategy": result
-        }
+        return {"success": True, "id": saved.id, "strategy": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# 💡 Astuce — endpoint bonus pour voir l'historique
+# Route 2 — Copywriting
+@router.post("/copywrite")
+async def generate_content(input: StrategyInput):
+    try:
+        result = run_copywriter(input.strategy)
+        return {"success": True, "content": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Route 3 — Channel Selector
+@router.post("/channels")
+async def select_channels(input: ChannelInput):
+    try:
+        result = run_channel_selector(input.strategy)
+        return {"success": True, "channels": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Route 4 — Content Planner
+@router.post("/content-plan")
+async def plan_content(input: ContentPlanInput):
+    try:
+        result = run_content_planner(input.strategy, input.channels)
+        return {"success": True, "content_plan": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Route 5 — Scheduler
+@router.post("/schedule")
+async def schedule_content(input: SchedulerInput):
+    try:
+        result = run_scheduler(input.content_plan, input.channels, input.strategy)
+        return {"success": True, "schedule": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Route bonus — Historique
 @router.get("/history")
 def get_history(db: Session = Depends(get_db)):
     briefs = get_all_briefs(db)
@@ -51,17 +96,3 @@ def get_history(db: Session = Depends(get_db)):
             for b in briefs
         ]
     }
-    # 🧠 Concept — on reçoit la stratégie déjà générée
-# et on demande au copywriter de créer le contenu
-class StrategyInput(BaseModel):
-    strategy: dict
-
-@router.post("/copywrite")
-async def generate_content(input: StrategyInput, db: Session = Depends(get_db)):
-    try:
-        # 💡 Astuce — le copywriter travaille depuis la stratégie
-        # déjà générée, pas depuis le brief brut
-        result = run_copywriter(input.strategy)
-        return {"success": True, "content": result}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
