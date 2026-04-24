@@ -34,13 +34,12 @@ Réponds en JSON structuré avec exactement ce format :
 """
 
 def run_channel_selector(strategy: dict) -> dict:
-    # On extrait ce dont on a besoin depuis la stratégie
-    context = {{
+    context = {
         "positionnement": strategy.get("positionnement", ""),
         "cible_detaillee": str(strategy.get("cible_detaillee", "")),
         "angle_marketing": strategy.get("angle_marketing", ""),
         "budget_repartition": str(strategy.get("budget_repartition", "")),
-    }}
+    }
 
     llm = get_llm(temperature=0.3)
     prompt = ChatPromptTemplate.from_template(CHANNEL_SELECTOR_PROMPT)
@@ -53,4 +52,4 @@ def run_channel_selector(strategy: dict) -> dict:
     match = re.search(r'\{.*\}', content, re.DOTALL)
     if match:
         return json.loads(match.group())
-    return {{"erreur": "Format de réponse inattendu", "raw": content}}
+    return {"erreur": "Format de réponse inattendu", "raw": content}
