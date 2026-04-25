@@ -13,11 +13,16 @@ router = APIRouter()
 
 class Brief(BaseModel):
     secteur: str
+    nom_business: str = ""
+    type_business: str = ""
+    produits: str = ""
+    prix_moyen: str = ""
     ville: str
     cible: str
     budget: int
     objectif: str
-
+    situation: str = ""
+    reseaux_existants: str = ""
 class StrategyInput(BaseModel):
     strategy: dict
 

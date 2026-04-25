@@ -29,3 +29,32 @@ def init_collection():
 
 def embed(text: str) -> list[float]:
     return embedder.encode(text).tolist()
+
+def search(query: str, limit: int = 3, categorie: str = None) -> list[dict]:
+    vector = embedder.encode(query).tolist()
+
+    query_filter = None
+    if categorie:
+        from qdrant_client.models import Filter, FieldCondition, MatchValue
+        query_filter = Filter(
+            must=[FieldCondition(
+                key="categorie",
+                match=MatchValue(value=categorie)
+            )]
+        )
+
+    results = client.query_points(
+        collection_name=COLLECTION_NAME,
+        query=vector,
+        limit=limit,
+        query_filter=query_filter,
+    ).points
+
+    return [
+        {
+            "texte": r.payload.get("texte", ""),
+            "categorie": r.payload.get("categorie", ""),
+            "score": r.score,
+        }
+        for r in results
+    ]

@@ -1,5 +1,6 @@
 from langchain_core.prompts import ChatPromptTemplate
 from core.llm import get_llm
+from core.vector_store import search
 
 SCHEDULER_PROMPT = """
 Tu es un expert en scheduling de contenu pour les réseaux sociaux algériens.
@@ -14,6 +15,11 @@ INFORMATIONS :
 - Nombre de publications : {nombre_publications_semaine}
 - Canaux principaux : {canaux_principaux}
 - Timing général : {timing}
+
+DONNÉES RÉELLES SUR LES HEURES DE POINTE EN ALGÉRIE :
+{peak_hours_context}
+
+Utilise ces données pour optimiser les horaires de publication.
 
 Réponds en JSON structuré avec exactement ce format :
 {{
@@ -39,11 +45,17 @@ Réponds en JSON structuré avec exactement ce format :
 """
 
 def run_scheduler(content_plan: dict, channels: dict, strategy: dict) -> dict:
+    # Cherche les heures de pointe algériennes
+    query_peaks = "heures de pointe algériens en ligne réseaux sociaux"
+    resultats_peaks = search(query_peaks, limit=2, categorie="digital_comportement")
+    peak_hours_context = "\n".join([r["texte"] for r in resultats_peaks])
+
     context = {
         "plan_hebdomadaire": str(content_plan.get("plan_hebdomadaire", "")),
         "nombre_publications_semaine": str(content_plan.get("nombre_publications_semaine", "")),
         "canaux_principaux": str(channels.get("canaux_principaux", "")),
         "timing": strategy.get("timing", ""),
+        "peak_hours_context": peak_hours_context if peak_hours_context else "Heures de pointe : 12h-14h et 20h-00h en semaine",
     }
 
     llm = get_llm(temperature=0.2)
@@ -54,7 +66,17 @@ def run_scheduler(content_plan: dict, channels: dict, strategy: dict) -> dict:
 
     import json, re
     content = response.content
-    match = re.search(r'\{.*\}', content, re.DOTALL)
-    if match:
-        return json.loads(match.group())
-    return {"erreur": "Format de réponse inattendu", "raw": content}
+    # Enlève les balises ```json ... ```
+    content = re.sub(r'```json\s*', '', content)
+    content = re.sub(r'```\s*', '', content)
+    content = content.strip()
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        try:
+            decoder = json.JSONDecoder()
+            idx = content.index('{')
+            obj, _ = decoder.raw_decode(content, idx)
+            return obj
+        except Exception:
+            return {"erreur": "Format de réponse inattendu", "raw": content}
