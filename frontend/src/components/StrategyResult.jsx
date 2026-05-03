@@ -1,217 +1,445 @@
-const toString = (val) => {
-  if (!val) return ""
-  if (typeof val === "string") return val
-  return JSON.stringify(val, null, 2)
+import { useState } from "react"
+
+/* ══ Helpers ══ */
+const isObject = (v) => v && typeof v === "object" && !Array.isArray(v)
+
+const isStringable = (val) => {
+  if (!val && val !== 0) return false
+  return typeof val === "string" || typeof val === "number" || typeof val === "boolean"
 }
 
-const Section = ({ label, children }) => (
-  <div className="border border-zinc-800 rounded-xl p-5">
-    <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mb-3">
-      {label}
-    </p>
+/* ── Animated mesh background ── */
+function MeshBackground() {
+  return (
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-[#0b1326]">
+      <div className="absolute rounded-full blur-[100px] opacity-30" style={{ width:"600px",height:"600px",background:"radial-gradient(circle,#00f0ff 0%,transparent 70%)",top:"-100px",left:"-100px",animation:"orbFloat1 20s ease-in-out infinite" }} />
+      <div className="absolute rounded-full blur-[100px] opacity-20" style={{ width:"500px",height:"500px",background:"radial-gradient(circle,#7000ff 0%,transparent 70%)",bottom:"10%",right:"-80px",animation:"orbFloat2 25s ease-in-out infinite" }} />
+      <div className="absolute rounded-full blur-[80px] opacity-15" style={{ width:"400px",height:"400px",background:"radial-gradient(circle,#f4ccff 0%,transparent 70%)",top:"40%",left:"40%",animation:"orbFloat3 18s ease-in-out infinite" }} />
+      <style>{`
+        @keyframes orbFloat1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.05)}66%{transform:translate(-30px,80px) scale(0.95)}}
+        @keyframes orbFloat2{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-80px,-50px) scale(1.08)}70%{transform:translate(40px,30px) scale(0.92)}}
+        @keyframes orbFloat3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,60px) scale(1.1)}}
+      `}</style>
+    </div>
+  )
+}
+
+/* ── UI Components ── */
+function GlassCard({ children, className = "", glow = false, noPadding = false }) {
+  return (
+    <div className={`rounded-2xl ${noPadding ? "" : "p-6"} ${className}`} style={{
+      background:"rgba(255,255,255,0.03)",
+      backdropFilter:"blur(20px)",WebkitBackdropFilter:"blur(20px)",
+      border:"1px solid rgba(255,255,255,0.05)",
+      boxShadow:glow
+        ?"0 0 30px rgba(0,240,255,0.05), inset 0 1px 0 rgba(255,255,255,0.1)"
+        :"inset 0 1px 0 rgba(255,255,255,0.05)",
+      overflow: "hidden"
+    }}>
+      {children}
+    </div>
+  )
+}
+
+function SectionDivider({ label }) {
+  return (
+    <div className="flex items-center gap-4 mt-12 mb-6">
+      <div className="h-px flex-1 bg-white/5" />
+      <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#00dbe9]">{label}</span>
+      <div className="h-px flex-1 bg-white/5" />
+    </div>
+  )
+}
+
+function CardLabel({ children }) {
+  return <h3 className="text-xs mb-3 font-semibold uppercase tracking-widest text-[#849495] flex items-center gap-2">
+    <span className="w-1.5 h-1.5 rounded-full bg-[#00dbe9]" />
     {children}
-  </div>
-)
+  </h3>
+}
 
-export default function StrategyResult({ results, onReset }) {
-  const { strategy, channels, content_plan, schedule, content } = results
+function Pill({ children, accent=false }) {
+  if (!isStringable(children)) return null
+  return (
+    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" style={{
+      background:accent?"rgba(0,240,255,0.1)":"rgba(255,255,255,0.03)",
+      border:accent?"1px solid rgba(0,240,255,0.2)":"1px solid rgba(255,255,255,0.08)",
+      color:accent?"#00f0ff":"#b9cacb",
+    }}>{String(children)}</span>
+  )
+}
 
-  const canaux = Array.isArray(strategy.canaux) ? strategy.canaux : []
-  const idees = Array.isArray(strategy.idees_contenu) ? strategy.idees_contenu : []
+/* ── Smart recursive renderer ── */
+function SmartValue({ value, color="#dae2fd", level=0 }) {
+  if (value === null || value === undefined || value === "") return <span className="text-white/30 italic text-sm">Non renseigné</span>
+
+  if (isStringable(value)) {
+    return <span className="whitespace-pre-wrap break-words leading-relaxed text-sm" style={{ color }}>{String(value)}</span>
+  }
+
+  if (Array.isArray(value)) {
+    if (value.length === 0) return <span className="text-white/30 italic text-sm">Vide</span>
+    return (
+      <ul className="flex flex-col gap-2 w-full">
+        {value.map((item,i) => (
+          <li key={i} className="flex gap-3 items-start bg-white/5 p-3 rounded-xl border border-white/5">
+            <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-[#00dbe9]/10 text-[#00dbe9] border border-[#00dbe9]/20">
+              {i+1}
+            </span>
+            <div className="pt-0.5 flex-1 break-words"><SmartValue value={item} color={color} level={level+1} /></div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  if (isObject(value)) {
+    const keys = Object.keys(value)
+    if (keys.length === 0) return <span className="text-white/30 italic text-sm">Vide</span>
+    
+    return (
+      <div className="flex flex-col gap-3 w-full">
+        {keys.map((k) => {
+          const v = value[k]
+          const label = k.replace(/_/g," ")
+          return (
+            <div key={k} className="flex flex-col gap-1.5 w-full">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#849495]">{label}</span>
+              <div className="w-full">
+                {isObject(v) || Array.isArray(v) ? (
+                  <div className="pl-3 border-l-2 border-white/10 my-1">
+                    <SmartValue value={v} color={color} level={level+1} />
+                  </div>
+                ) : (
+                  <SmartValue value={v} color={color} level={level+1} />
+                )}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    )
+  }
+
+  return null
+}
+
+function Collapsible({ title, defaultOpen=false, children }) {
+  const [open, setOpen] = useState(defaultOpen)
+  return (
+    <GlassCard noPadding className="transition-all duration-300">
+      <button 
+        onClick={()=>setOpen(!open)} 
+        className="w-full flex items-center justify-between p-5 text-left bg-transparent border-none cursor-pointer hover:bg-white/5 transition-colors"
+      >
+        <span className="text-sm font-bold uppercase tracking-widest text-white">{title}</span>
+        <span className={`text-[#00dbe9] transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div className={`overflow-hidden transition-all duration-300 ease-in-out ${open ? "max-h-[5000px] opacity-100" : "max-h-0 opacity-0"}`}>
+        <div className="p-5 pt-0 border-t border-white/5">
+          {children}
+        </div>
+      </div>
+    </GlassCard>
+  )
+}
+
+/* ══════════════════════════════════════════
+   MAIN
+══════════════════════════════════════════ */
+export default function StrategyResult({ results, onReset, hideNewBriefButton = false }) {
+  const isOldRecord = results && !results.strategy && results.positionnement
+  const strategy = isOldRecord ? results : (results?.strategy || {})
+  const channels = results?.channels || {}
+  const content_plan = results?.content_plan || {}
+  const schedule = results?.schedule || {}
+  const content = results?.content || {}
 
   return (
-    <div className="min-h-screen bg-zinc-950 px-4 py-12">
-      <div className="max-w-2xl mx-auto">
-
+    <div className="min-h-screen font-sans text-white pb-20">
+      <MeshBackground />
+      
+      <div className="max-w-4xl mx-auto pt-10 px-4 sm:px-6 relative z-10">
+        
         {/* Header */}
-        <div className="mb-8 flex items-start justify-between">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mb-2">
-              Campagne générée
-            </p>
-            <h1 className="text-white text-3xl font-bold">
-              Ton plan marketing complet
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+              <div className="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse" />
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#00f0ff]">Stratégie générée</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Ton Plan <br className="hidden sm:block"/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] to-[#d1bcff]">Marketing Complet</span>
             </h1>
           </div>
-          <button onClick={onReset} className="text-zinc-500 hover:text-white text-sm transition-colors mt-1">
-            ← Nouveau brief
+          
+          <button 
+            onClick={onReset} 
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:bg-white/10 hover:text-white group border border-white/10 bg-white/5 text-[#b9cacb]"
+          >
+            <span className="group-hover:-translate-x-1 transition-transform">←</span>
+            {hideNewBriefButton ? "Retour" : "Nouveau brief"}
           </button>
         </div>
 
-        <div className="space-y-4">
-
-          {/* STRATÉGIE */}
-          <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mt-6">
-            — Stratégie —
-          </p>
-
-          <Section label="Positionnement">
-            <p className="text-zinc-300 text-sm leading-relaxed">{toString(strategy.positionnement)}</p>
-          </Section>
-
-          <Section label="Cible détaillée">
-            <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-wrap">{toString(strategy.cible_detaillee)}</p>
-          </Section>
-
-          <Section label="Angle marketing">
-            <p className="text-zinc-300 text-sm leading-relaxed">{toString(strategy.angle_marketing)}</p>
-          </Section>
-
-          <Section label="Canaux recommandés">
-            <div className="flex flex-wrap gap-2">
-              {canaux.map((canal, i) => (
-                <span key={i} className="bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs px-3 py-1.5 rounded-full">
-                  {toString(canal)}
-                </span>
-              ))}
+        {/* ══ 1. VUE D'ENSEMBLE ══ */}
+        <SectionDivider label="Vue d'ensemble" />
+        <div className="flex flex-col gap-4">
+          <GlassCard glow>
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+              <div className="sm:w-1/4 pt-1">
+                <CardLabel>Positionnement</CardLabel>
+              </div>
+              <div className="sm:w-3/4 text-lg font-bold text-white leading-relaxed">
+                <SmartValue value={strategy.positionnement} color="#fff" />
+              </div>
             </div>
-          </Section>
+          </GlassCard>
 
-          <Section label="Idées de contenu">
-            <div className="space-y-3">
-              {idees.map((idee, i) => (
-                <div key={i} className="flex gap-3">
-                  <span className="text-emerald-400 font-mono text-xs mt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="text-zinc-300 text-sm leading-relaxed">{toString(idee)}</p>
+          <GlassCard>
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+              <div className="sm:w-1/4 pt-1">
+                <CardLabel>Cible Détaillée</CardLabel>
+              </div>
+              <div className="sm:w-3/4">
+                <div className="bg-white/5 p-5 rounded-xl border border-white/5 shadow-inner">
+                  <SmartValue value={strategy.cible_detaillee} />
                 </div>
-              ))}
+              </div>
             </div>
-          </Section>
+          </GlassCard>
 
-          <Section label="Répartition budget">
-            <div className="grid grid-cols-3 gap-3">
-              {Object.entries(strategy.budget_repartition || {}).map(([key, val]) => (
-                <div key={key} className="bg-zinc-900 rounded-lg p-3">
-                  <p className="text-zinc-500 text-xs capitalize mb-1">{key.replace(/_/g, " ")}</p>
-                  <p className="text-white text-sm font-semibold">{toString(val)}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          {/* CANAUX */}
-          <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mt-6">
-            — Canaux sélectionnés —
-          </p>
-
-          <Section label="Canaux principaux">
-            <div className="flex flex-wrap gap-2">
-              {(channels.canaux_principaux || []).map((c, i) => (
-                <span key={i} className="bg-emerald-900 border border-emerald-700 text-emerald-300 text-xs px-3 py-1.5 rounded-full">
-                  {c}
-                </span>
-              ))}
-            </div>
-          </Section>
-
-          <Section label="Budget par canal">
-            <div className="grid grid-cols-3 gap-3">
-              {Object.entries(channels.budget_par_canal || {}).map(([key, val]) => (
-                <div key={key} className="bg-zinc-900 rounded-lg p-3">
-                  <p className="text-zinc-500 text-xs capitalize mb-1">{key.replace(/_/g, " ")}</p>
-                  <p className="text-white text-sm font-semibold">{toString(val)}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          {/* PLANNING CONTENU */}
-          <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mt-6">
-            — Planning de contenu —
-          </p>
-
-          <Section label="Plan hebdomadaire">
-            <div className="space-y-3">
-              {Object.entries(content_plan.plan_hebdomadaire || {}).map(([jour, actions]) => (
-                <div key={jour} className="flex gap-3">
-                  <span className="text-emerald-400 font-mono text-xs w-20 mt-0.5 capitalize">{jour}</span>
-                  <div className="flex flex-wrap gap-2">
-                    {(Array.isArray(actions) ? actions : [actions]).map((a, i) => (
-                      <span key={i} className="bg-zinc-900 text-zinc-300 text-xs px-2 py-1 rounded">{toString(a)}</span>
-                    ))}
+          <GlassCard>
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+              <div className="sm:w-1/4 pt-1">
+                <CardLabel>Angle Marketing</CardLabel>
+              </div>
+              <div className="sm:w-3/4">
+                <div className="bg-[#7000ff]/10 p-5 rounded-xl border border-[#7000ff]/20 shadow-inner">
+                  <div className="text-base text-white leading-relaxed font-medium">
+                    <SmartValue value={strategy.angle_marketing} color="#fff" />
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
-          </Section>
+          </GlassCard>
 
-          <Section label="Formats recommandés">
-            <div className="flex flex-wrap gap-2">
-              {(content_plan.formats_recommandes || []).map((f, i) => (
-                <span key={i} className="bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs px-3 py-1.5 rounded-full">{f}</span>
-              ))}
-            </div>
-          </Section>
-
-          {/* SCHEDULER */}
-          <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mt-6">
-            — Calendrier de publication —
-          </p>
-
-          <Section label="Horaires optimaux">
-            <div className="space-y-3">
-              {Object.entries(schedule.horaires_optimaux || {}).map(([plateforme, heures]) => (
-                <div key={plateforme} className="flex gap-3">
-                  <span className="text-emerald-400 font-mono text-xs w-24 mt-0.5 capitalize">{plateforme}</span>
-                  <div className="flex flex-wrap gap-2">
-                    {(Array.isArray(heures) ? heures : [heures]).map((h, i) => (
-                      <span key={i} className="bg-zinc-900 text-zinc-300 text-xs px-2 py-1 rounded">{toString(h)}</span>
-                    ))}
+          {strategy.budget_repartition && Object.keys(strategy.budget_repartition).length > 0 && (
+            <GlassCard>
+              <CardLabel>Répartition du Budget</CardLabel>
+              <div className="flex flex-col gap-3 mt-4">
+                {Object.entries(strategy.budget_repartition).map(([k,v]) => (
+                  <div key={k} className="bg-white/5 rounded-xl p-4 border border-white/10 hover:bg-white/10 transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <span className="text-sm font-bold uppercase tracking-widest text-[#849495] sm:w-1/3 pt-0.5">{k.replace(/_/g," ")}</span>
+                    <div className="text-sm text-[#00dbe9] sm:w-2/3 flex sm:justify-end">
+                      <div className="text-left w-full sm:w-auto">
+                        <SmartValue value={v} />
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          <Section label="Conseils timing">
-            <div className="space-y-2">
-              {(schedule.conseils_timing || []).map((conseil, i) => (
-                <div key={i} className="flex gap-3">
-                  <span className="text-emerald-400 font-mono text-xs mt-0.5">→</span>
-                  <p className="text-zinc-300 text-sm">{toString(conseil)}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          {/* CONTENU DARIJA */}
-          <p className="text-emerald-400 text-xs font-mono uppercase tracking-widest mt-6">
-            — Contenu Darija/FR —
-          </p>
-
-          <Section label="Post Facebook / Instagram">
-            <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-wrap">{toString(content.facebook_post?.texte)}</p>
-            <div className="flex flex-wrap gap-2 mt-3">
-              {content.facebook_post?.hashtags?.map((tag, i) => (
-                <span key={i} className="text-emerald-400 text-xs font-mono">#{toString(tag)}</span>
-              ))}
-            </div>
-            <p className="text-zinc-500 text-xs mt-3 italic">💡 {toString(content.facebook_post?.conseil)}</p>
-          </Section>
-
-          <Section label="Script TikTok / Reels">
-            <div className="space-y-3">
-              <div>
-                <p className="text-zinc-500 text-xs font-mono uppercase mb-1">Hook</p>
-                <p className="text-zinc-300 text-sm">{toString(content.tiktok_script?.hook)}</p>
+                ))}
               </div>
-              <div>
-                <p className="text-zinc-500 text-xs font-mono uppercase mb-1">Script</p>
-                <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-wrap">{toString(content.tiktok_script?.contenu)}</p>
-              </div>
-              <div>
-                <p className="text-zinc-500 text-xs font-mono uppercase mb-1">Call to action</p>
-                <p className="text-emerald-400 text-sm">{toString(content.tiktok_script?.cta)}</p>
-              </div>
-            </div>
-          </Section>
-
-          <Section label="Message WhatsApp">
-            <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-wrap">{toString(content.whatsapp_message?.texte)}</p>
-            <p className="text-zinc-500 text-xs mt-3 italic">💡 {toString(content.whatsapp_message?.conseil)}</p>
-          </Section>
-
+            </GlassCard>
+          )}
         </div>
+
+        {/* ══ 2. CANAUX ET DISTRIBUTION ══ */}
+        {(channels.canaux_principaux || strategy.canaux) && (
+          <>
+            <SectionDivider label="Distribution" />
+            <div className="space-y-4">
+              <GlassCard>
+                <CardLabel>Canaux Principaux</CardLabel>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {Array.isArray(channels.canaux_principaux || strategy.canaux) 
+                    ? (channels.canaux_principaux || strategy.canaux).map((c,i) => <Pill key={i} accent>{c}</Pill>)
+                    : <SmartValue value={channels.canaux_principaux || strategy.canaux} />
+                  }
+                </div>
+              </GlassCard>
+
+              {channels.budget_par_canal && Object.keys(channels.budget_par_canal).length > 0 && (
+                <GlassCard>
+                  <CardLabel>Budget Par Canal</CardLabel>
+                  <div className="flex flex-col gap-3 mt-4">
+                    {Object.entries(channels.budget_par_canal).map(([k,v]) => (
+                      <div key={k} className="bg-white/5 rounded-xl p-4 border border-white/10 hover:bg-white/10 transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <span className="block text-sm font-bold uppercase tracking-widest text-[#849495] sm:w-1/3 pt-0.5">{k.replace(/_/g," ")}</span>
+                        <div className="text-sm text-[#dae2fd] sm:w-2/3 flex sm:justify-end">
+                          <div className="text-left w-full sm:w-auto">
+                            <SmartValue value={v} />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </GlassCard>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* ══ 3. LIGNE ÉDITORIALE ══ */}
+        <SectionDivider label="Ligne Éditoriale" />
+        <div className="space-y-4">
+          <Collapsible title="Idées de contenu recommandées" defaultOpen>
+            <div className="pt-2">
+              <SmartValue value={strategy.idees_contenu} />
+            </div>
+          </Collapsible>
+          
+          {content_plan.formats_recommandes && (
+            <Collapsible title="Formats recommandés">
+              <div className="pt-2">
+                <SmartValue value={content_plan.formats_recommandes} />
+              </div>
+            </Collapsible>
+          )}
+        </div>
+
+        {/* ══ 4. PLANNING ══ */}
+        {((content_plan.plan_hebdomadaire && Object.keys(content_plan.plan_hebdomadaire).length > 0) || schedule.horaires_optimaux) && (
+          <>
+            <SectionDivider label="Planning de Publication" />
+            <div className="space-y-4">
+              {content_plan.plan_hebdomadaire && Object.keys(content_plan.plan_hebdomadaire).length > 0 && (
+                <Collapsible title="Plan Hebdomadaire" defaultOpen>
+                  <div className="space-y-6 pt-2">
+                    {Object.entries(content_plan.plan_hebdomadaire).map(([jour, actions]) => (
+                      <div key={jour} className="relative pl-4 border-l-2 border-white/10">
+                        <div className="absolute w-3 h-3 bg-[#00dbe9] rounded-full -left-[7px] top-1 shadow-[0_0_10px_rgba(0,219,233,0.5)]" />
+                        <h4 className="text-sm font-bold uppercase tracking-widest text-[#00dbe9] mb-3">{jour}</h4>
+                        <SmartValue value={actions} />
+                      </div>
+                    ))}
+                  </div>
+                </Collapsible>
+              )}
+
+              {schedule.horaires_optimaux && Object.keys(schedule.horaires_optimaux).length > 0 && (
+                <GlassCard>
+                  <CardLabel>Horaires Optimaux</CardLabel>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+                    {Object.entries(schedule.horaires_optimaux).map(([k,v]) => (
+                      <div key={k} className="bg-black/20 p-4 rounded-xl border border-white/5 flex flex-col gap-2">
+                        <span className="text-xs uppercase tracking-wider text-[#849495]">{k.replace(/_/g," ")}</span>
+                        <SmartValue value={v} color="#fff" />
+                      </div>
+                    ))}
+                  </div>
+                </GlassCard>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* ══ 5. EXEMPLES DE CONTENU ══ */}
+        {content && Object.keys(content).length > 0 && (
+          <>
+            <SectionDivider label="Exemples Prêts à Poster" />
+            <div className="space-y-6">
+              
+              {content.facebook_post && (
+                <GlassCard glow>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 rounded bg-[#1877F2]/20 flex items-center justify-center text-[#1877F2] font-bold">F</div>
+                    <h3 className="font-bold text-lg">Post Facebook / Instagram</h3>
+                  </div>
+                  <div className="bg-white/5 p-5 rounded-xl border border-white/10 whitespace-pre-wrap font-medium text-[15px] leading-relaxed">
+                    {content.facebook_post.texte || <SmartValue value={content.facebook_post} />}
+                  </div>
+                  {content.facebook_post.hashtags && Array.isArray(content.facebook_post.hashtags) && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {content.facebook_post.hashtags.map((h, i) => (
+                        <span key={i} className="text-[#00dbe9] text-sm font-semibold">#{String(h).replace(/^#+/, "")}</span>
+                      ))}
+                    </div>
+                  )}
+                  {content.facebook_post.conseil && (
+                    <div className="mt-4 p-3 rounded-lg bg-[#00dbe9]/10 border border-[#00dbe9]/20 text-sm text-[#00dbe9] flex gap-3 items-start">
+                      <span className="text-lg leading-none">💡</span>
+                      <p>{content.facebook_post.conseil}</p>
+                    </div>
+                  )}
+                </GlassCard>
+              )}
+
+              {content.tiktok_script && (
+                <GlassCard>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 rounded bg-black flex items-center justify-center text-white font-bold border border-white/20">T</div>
+                    <h3 className="font-bold text-lg">Script TikTok / Reels</h3>
+                  </div>
+                  <div className="space-y-4">
+                    {content.tiktok_script.hook && (
+                      <div>
+                        <span className="text-xs uppercase tracking-widest text-[#849495] font-semibold mb-1 block">Hook (Les 3 premières secondes)</span>
+                        <p className="bg-[#ff0050]/10 border border-[#ff0050]/20 p-3 rounded-xl text-white font-bold">
+                          {content.tiktok_script.hook}
+                        </p>
+                      </div>
+                    )}
+                    {content.tiktok_script.contenu && (
+                      <div>
+                        <span className="text-xs uppercase tracking-widest text-[#849495] font-semibold mb-1 block">Contenu principal</span>
+                        <p className="bg-white/5 border border-white/10 p-4 rounded-xl text-white/90 whitespace-pre-wrap leading-relaxed">
+                          {content.tiktok_script.contenu}
+                        </p>
+                      </div>
+                    )}
+                    {content.tiktok_script.cta && (
+                      <div>
+                        <span className="text-xs uppercase tracking-widest text-[#849495] font-semibold mb-1 block">Appel à l'action (CTA)</span>
+                        <p className="bg-[#00f2fe]/10 border border-[#00f2fe]/20 p-3 rounded-xl text-[#00f2fe] font-bold">
+                          {content.tiktok_script.cta}
+                        </p>
+                      </div>
+                    )}
+                    {!content.tiktok_script.hook && !content.tiktok_script.contenu && (
+                      <SmartValue value={content.tiktok_script} />
+                    )}
+                  </div>
+                </GlassCard>
+              )}
+
+              {content.whatsapp_message && (
+                <GlassCard>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 rounded bg-[#25D366]/20 flex items-center justify-center text-[#25D366] font-bold">W</div>
+                    <h3 className="font-bold text-lg">Message WhatsApp</h3>
+                  </div>
+                  <div className="bg-[#25D366]/5 p-5 rounded-xl border border-[#25D366]/20 whitespace-pre-wrap font-medium text-[15px] leading-relaxed">
+                    {content.whatsapp_message.texte || <SmartValue value={content.whatsapp_message} />}
+                  </div>
+                  {content.whatsapp_message.conseil && (
+                    <div className="mt-4 p-3 rounded-lg bg-[#25D366]/10 border border-[#25D366]/20 text-sm text-[#25D366] flex gap-3 items-start">
+                      <span className="text-lg leading-none">💡</span>
+                      <p>{content.whatsapp_message.conseil}</p>
+                    </div>
+                  )}
+                </GlassCard>
+              )}
+
+            </div>
+          </>
+        )}
+
+        {/* Footer actions */}
+        {!hideNewBriefButton && (
+          <div className="mt-20 text-center">
+            <button 
+              onClick={onReset}
+              className="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-base tracking-wide text-white transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(0,219,233,0.4)]"
+              style={{ background: "linear-gradient(135deg, #00dbe9, #7000ff)" }}
+            >
+              ← Lancer une nouvelle stratégie
+            </button>
+          </div>
+        )}
+
       </div>
     </div>
   )

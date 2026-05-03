@@ -1,20 +1,38 @@
 const API_URL = "http://127.0.0.1:8000"
 
+function getHeaders() {
+  const token = localStorage.getItem("token")
+  return {
+    "Content-Type": "application/json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  }
+}
+
 export async function generateStrategy(brief) {
   const response = await fetch(`${API_URL}/api/strategy`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify(brief),
   })
   if (!response.ok) throw new Error("Erreur serveur")
   const data = await response.json()
-  return data.strategy
+  return { id: data.id, strategy: data.strategy }
+}
+
+export async function saveFullStrategy(briefId, fullStrategy) {
+  const response = await fetch(`${API_URL}/api/strategy/${briefId}`, {
+    method: "PUT",
+    headers: getHeaders(),
+    body: JSON.stringify({ full_strategy: fullStrategy }),
+  })
+  if (!response.ok) throw new Error("Erreur sauvegarde finale")
+  return response.json()
 }
 
 export async function generateContent(strategy) {
   const response = await fetch(`${API_URL}/api/copywrite`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify({ strategy }),
   })
   if (!response.ok) throw new Error("Erreur copywriter")
@@ -25,7 +43,7 @@ export async function generateContent(strategy) {
 export async function generateChannels(strategy) {
   const response = await fetch(`${API_URL}/api/channels`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify({ strategy }),
   })
   if (!response.ok) throw new Error("Erreur channels")
@@ -36,7 +54,7 @@ export async function generateChannels(strategy) {
 export async function generateContentPlan(strategy, channels) {
   const response = await fetch(`${API_URL}/api/content-plan`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify({ strategy, channels }),
   })
   if (!response.ok) throw new Error("Erreur content plan")
@@ -47,10 +65,20 @@ export async function generateContentPlan(strategy, channels) {
 export async function generateSchedule(strategy, channels, content_plan) {
   const response = await fetch(`${API_URL}/api/schedule`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify({ strategy, channels, content_plan }),
   })
   if (!response.ok) throw new Error("Erreur schedule")
   const data = await response.json()
   return data.schedule
+}
+
+export async function getHistory() {
+  const response = await fetch(`${API_URL}/api/history`, {
+    method: "GET",
+    headers: getHeaders(),
+  })
+  if (!response.ok) throw new Error("Erreur lors de la récupération de l'historique")
+  const data = await response.json()
+  return data.briefs
 }

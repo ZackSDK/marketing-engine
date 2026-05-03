@@ -1,5 +1,5 @@
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams
+from qdrant_client.models import Distance, VectorParams, PayloadSchemaType
 from sentence_transformers import SentenceTransformer
 from core.config import QDRANT_URL, QDRANT_API_KEY
 
@@ -24,8 +24,18 @@ def init_collection():
             )
         )
         print(f"✓ Collection '{COLLECTION_NAME}' créée.")
+        
     else:
         print(f"✓ Collection '{COLLECTION_NAME}' déjà existante.")
+        
+    # Création de l'index de payload : garanti d'être exécuté (idempotent dans Qdrant)
+    # Si l'index existe déjà, Qdrant ignorera silencieusement ou mettra à jour.
+    client.create_payload_index(
+        collection_name=COLLECTION_NAME,
+        field_name='categorie',
+        field_schema=PayloadSchemaType.KEYWORD
+    )
+    print(f"✓ Index 'categorie' vérifié/créé.")
 
 def embed(text: str) -> list[float]:
     return embedder.encode(text).tolist()
@@ -43,12 +53,12 @@ def search(query: str, limit: int = 3, categorie: str = None) -> list[dict]:
             )]
         )
 
-    results = client.query_points(
+    results = client.search(
         collection_name=COLLECTION_NAME,
-        query=vector,
+        query_vector=vector,
         limit=limit,
         query_filter=query_filter,
-    ).points
+    )
 
     return [
         {

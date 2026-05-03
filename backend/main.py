@@ -1,16 +1,22 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.routes import router
+from api.auth import router as auth_router
 from core.config import check_config
 from core.database import engine, Base
 from core import models
 import traceback
 from fastapi import Request
 from fastapi.responses import JSONResponse
-# 💡 Astuce — importer models pour que
-                         # SQLAlchemy connaisse les tables à créer
 
 check_config()
+
+from core.vector_store import init_collection
+try:
+    init_collection()
+except Exception as e:
+    print(f"Warning: could not initialize vector store collection: {e}")
+
 
 # ⚠️ Important — crée les tables si elles n'existent pas encore
 # Inoffensif si elles existent déjà
@@ -34,6 +40,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
 app.include_router(router, prefix="/api")
 
 @app.get("/")

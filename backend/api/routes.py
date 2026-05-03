@@ -7,7 +7,9 @@ from agents.channel_selector import run_channel_selector
 from agents.content_planner import run_content_planner
 from agents.scheduler import run_scheduler
 from core.database import get_db
-from core.crud import create_brief, get_all_briefs
+from core.crud import create_brief, get_all_briefs, update_brief_strategy
+from core.models import User
+from api.auth import get_current_user
 
 router = APIRouter()
 
@@ -38,13 +40,26 @@ class SchedulerInput(BaseModel):
     channels: dict
     content_plan: dict
 
+class FullStrategyInput(BaseModel):
+    full_strategy: dict
+
 # Route 1 — Stratégie
 @router.post("/strategy")
-async def generate_strategy(brief: Brief, db: Session = Depends(get_db)):
+async def generate_strategy(brief: Brief, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     try:
         result = run_strategist(brief.model_dump())
-        saved = create_brief(db, brief.model_dump(), result)
+        saved = create_brief(db, brief.model_dump(), result, current_user.id)
         return {"success": True, "id": saved.id, "strategy": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.put("/strategy/{brief_id}")
+async def save_full_strategy(brief_id: int, input_data: FullStrategyInput, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    try:
+        updated = update_brief_strategy(db, brief_id, current_user.id, input_data.full_strategy)
+        if not updated:
+            raise HTTPException(status_code=404, detail="Brief not found or access denied")
+        return {"success": True}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -86,8 +101,8 @@ async def schedule_content(input: SchedulerInput):
 
 # Route bonus — Historique
 @router.get("/history")
-def get_history(db: Session = Depends(get_db)):
-    briefs = get_all_briefs(db)
+def get_history(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    briefs = get_all_briefs(db, current_user.id)
     return {
         "briefs": [
             {
@@ -96,6 +111,8 @@ def get_history(db: Session = Depends(get_db)):
                 "ville": b.ville,
                 "cible": b.cible,
                 "budget": b.budget,
+                "objectif": b.objectif,
+                "strategy": b.strategy,
                 "created_at": b.created_at,
             }
             for b in briefs

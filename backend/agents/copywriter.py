@@ -62,7 +62,7 @@ def run_copywriter(strategy: dict) -> dict:
     chain = prompt | llm
 
     response = chain.invoke(context)
-
+ 
     import json, re
     content = response.content
     # Enlève les balises ```json ... ```
