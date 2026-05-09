@@ -188,6 +188,7 @@ export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
       objectif: form.objectif.value,
       situation: form.situation.value,
       reseaux_existants: form.reseaux_existants.value,
+      description: form.description.value,
     })
   }
 
@@ -364,6 +365,17 @@ export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
                   style={{ resize: "none" }}
                 />
               </Field>
+
+             <Field label="Description détaillée" optional>
+  <textarea
+    name="description"
+    placeholder="Décrivez votre emplacement, vos points de différence, votre ambiance, vos services spéciaux, ce qui vous rend unique par rapport à la concurrence..."
+    rows={4}
+    className="glass-input"
+    style={{ resize: "none" }}
+  />
+</Field>
+      
 
               {/* Divider */}
               <div className="h-px" style={{ background: "rgba(255,255,255,0.06)" }} />

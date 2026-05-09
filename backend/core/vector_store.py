@@ -53,12 +53,12 @@ def search(query: str, limit: int = 3, categorie: str = None) -> list[dict]:
             )]
         )
 
-    results = client.search(
+    results = client.query_points(
         collection_name=COLLECTION_NAME,
-        query_vector=vector,
+        query=vector,
         limit=limit,
         query_filter=query_filter,
-    )
+    ).points
 
     return [
         {

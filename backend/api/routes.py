@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from agents.strategist import run_strategist
+from agents.researcher import run_researcher
 from agents.copywriter import run_copywriter
 from agents.channel_selector import run_channel_selector
 from agents.content_planner import run_content_planner
@@ -25,6 +26,7 @@ class Brief(BaseModel):
     objectif: str
     situation: str = ""
     reseaux_existants: str = ""
+    description: str = ""
 class StrategyInput(BaseModel):
     strategy: dict
 
@@ -43,25 +45,21 @@ class SchedulerInput(BaseModel):
 class FullStrategyInput(BaseModel):
     full_strategy: dict
 
+class ResearchInput(BaseModel):
+    brief: dict
+
 # Route 1 — Stratégie
 @router.post("/strategy")
 async def generate_strategy(brief: Brief, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     try:
-        result = run_strategist(brief.model_dump())
-        saved = create_brief(db, brief.model_dump(), result, current_user.id)
+        brief_dict = brief.model_dump()
+        research = brief_dict.pop("research", {})
+        result = run_strategist(brief_dict, research)
+        saved = create_brief(db, brief_dict, result, current_user.id)
         return {"success": True, "id": saved.id, "strategy": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@router.put("/strategy/{brief_id}")
-async def save_full_strategy(brief_id: int, input_data: FullStrategyInput, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    try:
-        updated = update_brief_strategy(db, brief_id, current_user.id, input_data.full_strategy)
-        if not updated:
-            raise HTTPException(status_code=404, detail="Brief not found or access denied")
-        return {"success": True}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
 # Route 2 — Copywriting
 @router.post("/copywrite")
@@ -118,3 +116,11 @@ def get_history(db: Session = Depends(get_db), current_user: User = Depends(get_
             for b in briefs
         ]
     }
+
+@router.post("/research")
+async def generate_research(input: ResearchInput):
+    try:
+        result = run_researcher(input.brief)
+        return {"success": True, "research": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

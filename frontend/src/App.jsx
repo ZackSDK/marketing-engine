@@ -3,9 +3,8 @@ import BriefForm from "./components/BriefForm"
 import StrategyResult from "./components/StrategyResult"
 import AuthScreen from "./components/AuthScreen"
 import HistoryScreen from "./components/HistoryScreen"
-import { generateStrategy, generateContent, generateChannels, generateContentPlan, generateSchedule, saveFullStrategy } from "./api/strategy"
 import { logout } from "./api/auth"
-
+import { generateStrategy, generateContent, generateChannels, generateContentPlan, generateSchedule, saveFullStrategy, generateResearch } from "./api/strategy"
 /* ── Mesh background (shared) ── */
 function MeshBackground() {
   return (
@@ -221,35 +220,30 @@ export default function App() {
     }
   }, [])
 
-  const handleSubmit = async (brief) => {
+const handleSubmit = async (brief) => {
     setLoading(true)
     setError(null)
     try {
-      setLoadingStep("Génération de la stratégie...")
-      const { id: briefId, strategy } = await generateStrategy(brief)
+      setLoadingStep("🔍 Analyse du marché algérien...")
+      const research = await generateResearch(brief)
 
-      setLoadingStep("Sélection des canaux...")
+      setLoadingStep("📊 Génération de la stratégie...")
+      const strategy = await generateStrategy(brief, research)
+
+      setLoadingStep("📱 Sélection des canaux...")
       const channels = await generateChannels(strategy)
 
-      setLoadingStep("Planification du contenu...")
+      setLoadingStep("📅 Planification du contenu...")
       const content_plan = await generateContentPlan(strategy, channels)
 
-      setLoadingStep("Programmation des horaires...")
+      setLoadingStep("⏰ Programmation des horaires...")
       const schedule = await generateSchedule(strategy, channels, content_plan)
 
-      setLoadingStep("Génération du contenu Darija...")
-      const content = await generateContent(strategy)
+      setLoadingStep("✍️ Génération du contenu Darija...")
+      const content = await generateContent(strategy, brief)
 
-      const finalResults = { strategy, channels, content_plan, schedule, content }
-      setResults(finalResults)
-      
-      // Save the complete strategy to the database
-      try {
-        await saveFullStrategy(briefId, finalResults)
-      } catch (saveErr) {
-        console.error("Erreur sauvegarde historique complet:", saveErr)
-      }
-      
+      setResults({ research, strategy, channels, content_plan, schedule, content })
+
     } catch (err) {
       setError("Erreur lors de la génération. Vérifie que le backend tourne.")
     } finally {

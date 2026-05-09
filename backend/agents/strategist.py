@@ -22,17 +22,19 @@ BRIEF CLIENT :
 - Objectif : {objectif}
 - Situation actuelle : {situation}
 - Réseaux sociaux existants : {reseaux_existants}
+- Description détaillée du business : {description}
 
-DONNÉES RÉELLES SUR LE MARCHÉ ALGÉRIEN :
-{contexte_macro}
-
-CAMPAGNES SIMILAIRES DÉJÀ RÉALISÉES :
-{campagnes_similaires}
+ANALYSE DE MARCHÉ :
+- Opportunités : {opportunites}
+- Défis : {defis}
+- Tendances secteur : {tendances_secteur}
+- Profil cible : {profil_cible}
+- Plateformes recommandées : {plateformes_recommandees}
+- Contexte local : {contexte_local}
+- Recommandations : {recommandations_strategiques}
 
 Génère une stratégie 100% personnalisée pour CE business spécifique.
 Utilise le nom du business dans tes recommandations.
-Adapte les conseils au type de business (physique/en ligne/service).
-Tiens compte de la situation actuelle (nouveau lancement vs existant).
 
 Réponds en JSON structuré avec exactement ce format :
 {{
@@ -51,43 +53,45 @@ Réponds en JSON structuré avec exactement ce format :
 }}
 """
 
-def run_strategist(brief: dict) -> dict:
-    # 1. Cherche les données macro économiques
-    query_macro = f"marketing algérie {brief.get('secteur', '')} {brief.get('ville', '')}"
-    resultats_macro = search(query_macro, limit=2, categorie="macro_economie")
-    contexte_macro = "\n".join([r["texte"][:300] for r in resultats_macro])
+def run_strategist(brief: dict, research: dict = {}) -> dict:
+    analyse_marche = research.get("analyse_marche", {})
+    analyse_audience = research.get("analyse_audience", {})
+    contexte_local = research.get("contexte_local", {})
 
-    # 2. Cherche les campagnes similaires
-    query_campagnes = f"{brief.get('secteur', '')} {brief.get('ville', '')} {brief.get('cible', '')} {brief.get('budget', '')} DZD"
-    resultats_campagnes = search(query_campagnes, limit=3, categorie="campagne_reelle")
-    campagnes_similaires = "\n---\n".join([r["texte"][:500] for r in resultats_campagnes])
-
-    # 3. Prépare le contexte complet
     context = {
         **brief,
-        "contexte_macro": contexte_macro if contexte_macro else "Données non disponibles",
-        "campagnes_similaires": campagnes_similaires if campagnes_similaires else "Aucune campagne similaire trouvée",
+        "description": brief.get("description", ""),
+        "opportunites": str(analyse_marche.get("opportunites", "Non disponible")),
+        "defis": str(analyse_marche.get("defis", "Non disponible")),
+        "tendances_secteur": analyse_marche.get("tendances_secteur", "Non disponible"),
+        "profil_cible": analyse_audience.get("profil_cible", "Non disponible"),
+        "plateformes_recommandees": str(analyse_audience.get("plateformes_recommandees", [])),
+        "contexte_local": str(contexte_local.get("specificites", "Non disponible")),
+        "recommandations_strategiques": str(research.get("recommandations_strategiques", [])),
     }
 
     llm = get_llm(temperature=0.3)
     prompt = ChatPromptTemplate.from_template(STRATEGIST_PROMPT)
     chain = prompt | llm
-
     response = chain.invoke(context)
 
     import json, re
     content = response.content
-    # Enlève les balises ```json ... ```
     content = re.sub(r'```json\s*', '', content)
     content = re.sub(r'```\s*', '', content)
     content = content.strip()
     try:
-        return json.loads(content)
-    except json.JSONDecodeError:
-        try:
-            decoder = json.JSONDecoder()
-            idx = content.index('{')
-            obj, _ = decoder.raw_decode(content, idx)
-            return obj
-        except Exception:
-            return {"erreur": "Format de réponse inattendu", "raw": content}
+        start = content.index('{')
+        count = 0
+        end = start
+        for i, char in enumerate(content[start:], start):
+            if char == '{':
+                count += 1
+            elif char == '}':
+                count -= 1
+            if count == 0:
+                end = i
+                break
+        return json.loads(content[start:end+1])
+    except Exception:
+        return {"erreur": "Format de réponse inattendu", "raw": content}

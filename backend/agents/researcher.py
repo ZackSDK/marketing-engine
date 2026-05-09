@@ -1,0 +1,106 @@
+from langchain_core.prompts import ChatPromptTemplate
+from core.llm import get_llm
+from core.vector_store import search
+
+RESEARCHER_PROMPT = """
+Tu es un analyste de marché expert spécialisé dans le marché algérien.
+Tu analyses les données économiques, digitales et sectorielles pour fournir
+un contexte précis avant l'élaboration d'une stratégie marketing.
+
+BRIEF CLIENT :
+- Nom du business : {nom_business}
+- Secteur : {secteur}
+- Type de business : {type_business}
+- Produits/Services : {produits}
+- Prix moyen : {prix_moyen}
+- Ville : {ville}
+- Cible : {cible}
+- Budget : {budget} DZD
+- Situation : {situation}
+- Description détaillée : {description}
+
+DONNÉES MACRO-ÉCONOMIQUES ALGÉRIE :
+{contexte_macro}
+
+COMPORTEMENT DIGITAL DES ALGÉRIENS :
+{contexte_digital}
+
+CAMPAGNES SIMILAIRES DANS CE SECTEUR :
+{campagnes_similaires}
+
+Sur la base de ces données réelles, produis une analyse de marché structurée.
+
+Réponds en JSON avec exactement ce format :
+{{
+    "analyse_marche": {{
+        "opportunites": ["...", "...", "..."],
+        "defis": ["...", "...", "..."],
+        "tendances_secteur": "...",
+        "positionnement_recommande": "..."
+    }},
+    "analyse_audience": {{
+        "profil_cible": "...",
+        "comportement_digital": "...",
+        "plateformes_recommandees": ["...", "..."],
+        "heures_activite": "..."
+    }},
+    "contexte_local": {{
+        "ville": "{ville}",
+        "specificites": "...",
+        "evenements_importants": ["...", "..."],
+        "concurrence": "..."
+    }},
+    "recommandations_strategiques": ["...", "...", "..."]
+}}
+"""
+
+def run_researcher(brief: dict) -> dict:
+    # 1. Données macro-économiques
+    query_macro = f"économie algérie marché {brief.get('secteur', '')} consommateur"
+    resultats_macro = search(query_macro, limit=1, categorie="macro_economie")
+    contexte_macro = resultats_macro[0]["texte"][:400] if resultats_macro else "Données non disponibles"
+
+    # 2. Comportement digital
+    query_digital = f"réseaux sociaux algérie {brief.get('cible', '')} comportement digital"
+    resultats_digital = search(query_digital, limit=1, categorie="digital_comportement")
+    contexte_digital = resultats_digital[0]["texte"][:400] if resultats_digital else "Données non disponibles"
+
+    # 3. Campagnes similaires
+    query_campagnes = f"{brief.get('secteur', '')} {brief.get('ville', '')} {brief.get('cible', '')}"
+    resultats_campagnes = search(query_campagnes, limit=2, categorie="campagne_reelle")
+    campagnes_similaires = "\n---\n".join([r["texte"][:300] for r in resultats_campagnes])
+
+    context = {
+        **brief,
+        "description": brief.get("description", ""),
+        "contexte_macro": contexte_macro,
+        "contexte_digital": contexte_digital,
+        "campagnes_similaires": campagnes_similaires if campagnes_similaires else "Aucune campagne similaire trouvée",
+    }
+
+    llm = get_llm(temperature=0.2)
+    prompt = ChatPromptTemplate.from_template(RESEARCHER_PROMPT)
+    chain = prompt | llm
+
+    response = chain.invoke(context)
+
+    import json, re
+    content = response.content
+    content = re.sub(r'```json\s*', '', content)
+    content = re.sub(r'```\s*', '', content)
+    content = content.strip()
+    try:
+        start = content.index('{')
+        count = 0
+        end = start
+        for i, char in enumerate(content[start:], start):
+            if char == '{':
+                count += 1
+            elif char == '}':
+                count -= 1
+            if count == 0:
+                end = i
+                break
+        return json.loads(content[start:end+1])
+    except Exception:
+        return {"erreur": "Format de réponse inattendu", "raw": content}

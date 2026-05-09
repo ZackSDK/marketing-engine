@@ -8,17 +8,16 @@ function getHeaders() {
   }
 }
 
-export async function generateStrategy(brief) {
+export async function generateStrategy(brief, research = {}) {
   const response = await fetch(`${API_URL}/api/strategy`, {
     method: "POST",
     headers: getHeaders(),
-    body: JSON.stringify(brief),
+    body: JSON.stringify({ ...brief, research }),
   })
   if (!response.ok) throw new Error("Erreur serveur")
   const data = await response.json()
-  return { id: data.id, strategy: data.strategy }
+  return data.strategy
 }
-
 export async function saveFullStrategy(briefId, fullStrategy) {
   const response = await fetch(`${API_URL}/api/strategy/${briefId}`, {
     method: "PUT",
@@ -81,4 +80,15 @@ export async function getHistory() {
   if (!response.ok) throw new Error("Erreur lors de la récupération de l'historique")
   const data = await response.json()
   return data.briefs
+}
+
+export async function generateResearch(brief) {
+  const response = await fetch(`${API_URL}/api/research`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ brief }),
+  })
+  if (!response.ok) throw new Error("Erreur researcher")
+  const data = await response.json()
+  return data.research
 }
