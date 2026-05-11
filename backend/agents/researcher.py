@@ -54,20 +54,34 @@ Réponds en JSON avec exactement ce format :
 }}
 """
 
+def rewrite_query(brief: dict, aspect: str) -> str:
+    secteur = brief.get('secteur', '')
+    ville = brief.get('ville', '')
+    cible = brief.get('cible', '')
+    description = brief.get('description', '')
+    
+    if aspect == "macro":
+        return f"économie marché algérie pouvoir achat consommateur {secteur} {ville} inflation chômage"
+    elif aspect == "digital":
+        return f"comportement digital réseaux sociaux algérie {cible} {secteur} plateformes heures activité"
+    elif aspect == "campagnes":
+        return f"campagne marketing {secteur} {ville} {cible} stratégie succès budget"
+    return f"{secteur} {ville} {cible}"
+
 def run_researcher(brief: dict) -> dict:
-    # 1. Données macro-économiques
-    query_macro = f"économie algérie marché {brief.get('secteur', '')} consommateur"
-    resultats_macro = search(query_macro, limit=1, categorie="macro_economie")
+    # 1. Query Rewriting — requêtes optimisées
+    query_macro = rewrite_query(brief, "macro")
+    query_digital = rewrite_query(brief, "digital")
+    query_campagnes = rewrite_query(brief, "campagnes")
+
+    # 2. Recherche avec reranking
+    resultats_macro = search(query_macro, limit=2, categorie="macro_economie")
     contexte_macro = resultats_macro[0]["texte"][:400] if resultats_macro else "Données non disponibles"
 
-    # 2. Comportement digital
-    query_digital = f"réseaux sociaux algérie {brief.get('cible', '')} comportement digital"
-    resultats_digital = search(query_digital, limit=1, categorie="digital_comportement")
+    resultats_digital = search(query_digital, limit=2, categorie="digital_comportement")
     contexte_digital = resultats_digital[0]["texte"][:400] if resultats_digital else "Données non disponibles"
 
-    # 3. Campagnes similaires
-    query_campagnes = f"{brief.get('secteur', '')} {brief.get('ville', '')} {brief.get('cible', '')}"
-    resultats_campagnes = search(query_campagnes, limit=2, categorie="campagne_reelle")
+    resultats_campagnes = search(query_campagnes, limit=3, categorie="campagne_reelle")
     campagnes_similaires = "\n---\n".join([r["texte"][:300] for r in resultats_campagnes])
 
     context = {
@@ -81,7 +95,6 @@ def run_researcher(brief: dict) -> dict:
     llm = get_llm(temperature=0.2)
     prompt = ChatPromptTemplate.from_template(RESEARCHER_PROMPT)
     chain = prompt | llm
-
     response = chain.invoke(context)
 
     import json, re

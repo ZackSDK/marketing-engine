@@ -52,11 +52,37 @@ Réponds en JSON structuré avec exactement ce format :
     }}
 }}
 """
+def rewrite_query_strategist(brief: dict) -> list[str]:
+    """Génère plusieurs requêtes pour enrichir le contexte"""
+    secteur = brief.get('secteur', '')
+    ville = brief.get('ville', '')
+    cible = brief.get('cible', '')
+    budget = brief.get('budget', '')
+    
+    return [
+        f"stratégie marketing {secteur} {ville} {cible}",
+        f"campagne {secteur} budget {budget} DZD algérie",
+        f"marketing digital {secteur} algérie succès",
+    ]
 
 def run_strategist(brief: dict, research: dict = {}) -> dict:
     analyse_marche = research.get("analyse_marche", {})
     analyse_audience = research.get("analyse_audience", {})
     contexte_local = research.get("contexte_local", {})
+
+    # Multi-Query RAG — plusieurs requêtes pour enrichir
+    queries = rewrite_query_strategist(brief)
+    all_campagnes = []
+    seen = set()
+
+    for query in queries:
+        resultats = search(query, limit=2, categorie="campagne_reelle")
+        for r in resultats:
+            if r["texte"] not in seen:
+                seen.add(r["texte"])
+                all_campagnes.append(r["texte"][:300])
+
+    campagnes_similaires = "\n---\n".join(all_campagnes[:4])
 
     context = {
         **brief,

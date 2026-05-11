@@ -53,12 +53,22 @@ def search(query: str, limit: int = 3, categorie: str = None) -> list[dict]:
             )]
         )
 
+    # On récupère plus de résultats pour reranker
     results = client.query_points(
         collection_name=COLLECTION_NAME,
         query=vector,
-        limit=limit,
+        limit=limit * 3,
         query_filter=query_filter,
     ).points
+
+    # Reranking par score de similarité
+    results = sorted(results, key=lambda x: x.score, reverse=True)
+
+    # Filtrage des résultats sous un seuil de pertinence
+    results = [r for r in results if r.score > 0.3]
+
+    # On retourne les limit meilleurs
+    results = results[:limit]
 
     return [
         {
