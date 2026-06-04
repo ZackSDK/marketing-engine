@@ -228,7 +228,7 @@ export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                en 30 secondes.
+                en quelques minutes.
               </span>
             </h1>
             <p className="text-sm" style={{ color: "#849495" }}>

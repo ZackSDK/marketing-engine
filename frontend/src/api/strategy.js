@@ -16,8 +16,9 @@ export async function generateStrategy(brief, research = {}) {
   })
   if (!response.ok) throw new Error("Erreur serveur")
   const data = await response.json()
-  return data.strategy
+  return { ...data.strategy, _id: data.id }
 }
+
 export async function saveFullStrategy(briefId, fullStrategy) {
   const response = await fetch(`${API_URL}/api/strategy/${briefId}`, {
     method: "PUT",
@@ -91,4 +92,24 @@ export async function generateResearch(brief) {
   if (!response.ok) throw new Error("Erreur researcher")
   const data = await response.json()
   return data.research
+}
+
+
+export async function deleteStrategy(briefId) {
+  const response = await fetch(`${API_URL}/api/strategy/${briefId}`, {
+    method: "DELETE",
+    headers: getHeaders(),
+  })
+  if (!response.ok) throw new Error("Erreur suppression")
+  return response.json()
+}
+
+export async function generateCampaign(brief) {
+  const response = await fetch(`${API_URL}/api/campaigns`, {
+    method: "POST",
+    headers: getHeaders(),
+    body: JSON.stringify(brief),
+  })
+  if (!response.ok) throw new Error("Erreur serveur")
+  return response.json()
 }

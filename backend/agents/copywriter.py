@@ -65,17 +65,33 @@ def run_copywriter(strategy: dict) -> dict:
  
     import json, re
     content = response.content
-    # Enlève les balises ```json ... ```
     content = re.sub(r'```json\s*', '', content)
     content = re.sub(r'```\s*', '', content)
     content = content.strip()
+    
+    # Tentative 1 — parsing direct
     try:
-        return json.loads(content)
-    except json.JSONDecodeError:
-        try:
-            decoder = json.JSONDecoder()
-            idx = content.index('{')
-            obj, _ = decoder.raw_decode(content, idx)
-            return obj
-        except Exception:
-            return {"erreur": "Format de réponse inattendu", "raw": content}
+        start = content.index('{')
+        count = 0
+        end = start
+        for i, char in enumerate(content[start:], start):
+            if char == '{': count += 1
+            elif char == '}': count -= 1
+            if count == 0:
+                end = i
+                break
+        return json.loads(content[start:end+1])
+    except Exception:
+        pass
+    
+    # Tentative 2 — Self-correction (retry avec instruction)
+    try:
+        correction_prompt = f"Le texte suivant contient du JSON mal formaté. Extrais uniquement le JSON valide et retourne-le sans rien d'autre :\n{content}"
+        llm2 = get_llm(temperature=0.1)
+        response2 = llm2.invoke(correction_prompt)
+        content2 = response2.content.strip()
+        content2 = re.sub(r'```json\s*', '', content2)
+        content2 = re.sub(r'```\s*', '', content2).strip()
+        return json.loads(content2)
+    except Exception:
+        return {"erreur": "Format de réponse inattendu", "raw": content}

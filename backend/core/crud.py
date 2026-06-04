@@ -57,3 +57,14 @@ def get_all_briefs(db: Session, user_id: int, limit: int = 20) -> list[Brief]:
 
 def get_brief_by_id(db: Session, brief_id: int) -> Brief | None:
     return db.query(Brief).filter(Brief.id == brief_id).first()
+
+def update_full_strategy(db: Session, brief_id: int, user_id: int, full_strategy: dict) -> Brief | None:
+    """
+    Sauvegarde le résultat complet (tous les agents) dans full_strategy.
+    """
+    db_brief = db.query(Brief).filter(Brief.id == brief_id, Brief.user_id == user_id).first()
+    if db_brief:
+        db_brief.full_strategy = full_strategy
+        db.commit()
+        db.refresh(db_brief)
+    return db_brief

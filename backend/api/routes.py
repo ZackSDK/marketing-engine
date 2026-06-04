@@ -8,9 +8,10 @@ from agents.channel_selector import run_channel_selector
 from agents.content_planner import run_content_planner
 from agents.scheduler import run_scheduler
 from core.database import get_db
-from core.crud import create_brief, get_all_briefs, update_brief_strategy
-from core.models import User
+from core.crud import create_brief, get_all_briefs, update_full_strategy
+from core.models import User, Brief as BriefModel
 from api.auth import get_current_user
+
 
 router = APIRouter()
 
@@ -105,12 +106,14 @@ def get_history(db: Session = Depends(get_db), current_user: User = Depends(get_
         "briefs": [
             {
                 "id": b.id,
+                "nom_business": (b.full_strategy or {}).get("nom_business") or b.secteur,
                 "secteur": b.secteur,
                 "ville": b.ville,
                 "cible": b.cible,
                 "budget": b.budget,
                 "objectif": b.objectif,
                 "strategy": b.strategy,
+                "full_strategy": b.full_strategy,
                 "created_at": b.created_at,
             }
             for b in briefs
@@ -124,3 +127,63 @@ async def generate_research(input: ResearchInput):
         return {"success": True, "research": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+@router.put("/strategy/{brief_id}")
+async def save_full_strategy(brief_id: int, input: FullStrategyInput, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    try:
+        update_full_strategy(db, brief_id, current_user.id, input.full_strategy)
+        return {"success": True, "id": brief_id}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete("/strategy/{brief_id}")
+async def delete_strategy(brief_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    brief = db.query(BriefModel).filter(BriefModel.id == brief_id, BriefModel.user_id == current_user.id).first()
+    if not brief:
+        raise HTTPException(status_code=404, detail="Stratégie non trouvée")
+    try:
+        db.delete(brief)
+        db.commit()
+        return {"success": True, "message": "Stratégie supprimée"}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@router.post("/campaigns")
+async def generate_campaign(brief: Brief, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    try:
+        brief_dict = brief.model_dump()
+        
+        # Pipeline complet côté backend
+        research = run_researcher(brief_dict)
+        
+        strategy = run_strategist(brief_dict, research)
+        saved = create_brief(db, brief_dict, strategy, current_user.id)
+        
+        channels = run_channel_selector(strategy)
+        content_plan = run_content_planner(strategy, channels)
+        schedule = run_scheduler(content_plan, channels, strategy)
+        content = run_copywriter(strategy)
+        
+        full_strategy = {
+            "nom_business": brief_dict.get("nom_business", ""),
+            "secteur": brief_dict.get("secteur", ""),
+            "ville": brief_dict.get("ville", ""),
+            "research": research,
+            "strategy": strategy,
+            "channels": channels,
+            "content_plan": content_plan,
+            "schedule": schedule,
+            "content": content
+        }
+        
+        update_full_strategy(db, saved.id, current_user.id, full_strategy)
+        
+        return {
+            "success": True,
+            "id": saved.id,
+            "results": full_strategy
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    

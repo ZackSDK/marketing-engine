@@ -150,12 +150,169 @@ function Collapsible({ title, defaultOpen=false, children }) {
    MAIN
 ══════════════════════════════════════════ */
 export default function StrategyResult({ results, onReset, hideNewBriefButton = false }) {
+  const [exporting, setExporting] = useState(false)
+
   const isOldRecord = results && !results.strategy && results.positionnement
   const strategy = isOldRecord ? results : (results?.strategy || {})
   const channels = results?.channels || {}
   const content_plan = results?.content_plan || {}
   const schedule = results?.schedule || {}
   const content = results?.content || {}
+  const research = results?.research || {}
+  const nom_business = results?.nom_business || ""
+
+  const handleExportPDF = async () => {
+    setExporting(true)
+    try {
+      const { jsPDF } = await import("jspdf")
+      const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" })
+
+      const pageW = doc.internal.pageSize.getWidth()
+      const pageH = doc.internal.pageSize.getHeight()
+      const margin = 15
+      const cW = pageW - 2 * margin
+      let y = margin
+
+      const checkBreak = (needed = 12) => { if (y + needed > pageH - 16) { doc.addPage(); y = margin + 4 } }
+
+      const setStyle = (size, style, r, g, b) => {
+        doc.setFont("helvetica", style)
+        doc.setFontSize(size)
+        doc.setTextColor(r, g, b)
+      }
+
+      const writeText = (text, x = margin, lineH = 5) => {
+        const lines = doc.splitTextToSize(String(text).replace(/[^\x00-\x7FÀ-öø-ÿ]/g, ""), cW - (x - margin))
+        checkBreak(lines.length * lineH + 2)
+        doc.text(lines, x, y)
+        y += lines.length * lineH + 1
+      }
+
+      const toStr = (value) => {
+        if (!value && value !== 0) return ""
+        if (typeof value === "string" || typeof value === "number") return String(value)
+        if (Array.isArray(value)) return value.map((v, i) => `${i + 1}. ${typeof v === "object" ? Object.entries(v).map(([k, val]) => `${k.replace(/_/g, " ")}: ${val}`).join(", ") : v}`).join("\n")
+        if (typeof value === "object") return Object.entries(value).map(([k, v]) => `${k.replace(/_/g, " ")}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join("\n")
+        return String(value)
+      }
+
+      const addField = (label, value) => {
+        const str = toStr(value)
+        if (!str.trim()) return
+        checkBreak(16)
+        setStyle(8, "bold", 132, 148, 149)
+        doc.text(label.toUpperCase(), margin, y); y += 4
+        setStyle(10, "normal", 45, 55, 72)
+        writeText(str, margin, 4.5)
+        y += 2
+      }
+
+      const addSection = (title) => {
+        checkBreak(16)
+        doc.setFillColor(245, 245, 255)
+        doc.rect(margin, y - 3, cW, 9, "F")
+        doc.setFillColor(0, 219, 233)
+        doc.rect(margin, y - 3, 3, 9, "F")
+        setStyle(10, "bold", 112, 0, 255)
+        doc.text(title.toUpperCase(), margin + 6, y + 4)
+        y += 11
+      }
+
+      // ── Header ──
+      doc.setFillColor(0, 219, 233); doc.rect(0, 0, pageW / 2, 2, "F")
+      doc.setFillColor(112, 0, 255); doc.rect(pageW / 2, 0, pageW / 2, 2, "F")
+      y = 10
+      setStyle(8, "normal", 0, 219, 233); doc.text("MARKETING ENGINE DZ", margin, y); y += 6
+      setStyle(20, "bold", 11, 19, 38); doc.text("Strategie Marketing Complete", margin, y); y += 8
+      if (nom_business) { setStyle(14, "bold", 112, 0, 255); doc.text(nom_business, margin, y); y += 7 }
+      setStyle(9, "normal", 132, 148, 149)
+      const info = [new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), results?.ville, results?.secteur].filter(Boolean)
+      info.forEach(t => { doc.text(String(t), pageW - margin, y, { align: "right" }); y += 4 })
+      y += 3
+      doc.setDrawColor(220, 220, 220); doc.line(margin, y, pageW - margin, y); y += 8
+
+      // ── Stratégie ──
+      addSection("Stratégie")
+      addField("Positionnement", strategy.positionnement)
+      addField("Cible détaillée", strategy.cible_detaillee)
+      addField("Angle marketing", strategy.angle_marketing)
+      addField("Ton", strategy.ton)
+      addField("Timing", strategy.timing)
+      addField("Idées de contenu", strategy.idees_contenu)
+      if (strategy.budget_repartition) addField("Répartition du budget", strategy.budget_repartition)
+      y += 3
+
+      // ── Canaux ──
+      if (channels.canaux_principaux || strategy.canaux) {
+        addSection("Canaux de Distribution")
+        addField("Canaux principaux", channels.canaux_principaux || strategy.canaux)
+        if (channels.canaux_secondaires) addField("Canaux secondaires", channels.canaux_secondaires)
+        if (channels.budget_par_canal) addField("Budget par canal", channels.budget_par_canal)
+        if (channels.conseil) addField("Conseil", channels.conseil)
+        y += 3
+      }
+
+      // ── Plan de contenu ──
+      if (content_plan.themes_contenu || content_plan.plan_hebdomadaire || content_plan.formats_recommandes) {
+        addSection("Plan de Contenu")
+        if (content_plan.themes_contenu) addField("Thèmes", content_plan.themes_contenu)
+        if (content_plan.formats_recommandes) addField("Formats recommandés", content_plan.formats_recommandes)
+        if (content_plan.plan_hebdomadaire) addField("Plan hebdomadaire", content_plan.plan_hebdomadaire)
+        y += 3
+      }
+
+      // ── Horaires ──
+      if (schedule.horaires_optimaux) {
+        addSection("Calendrier & Horaires")
+        addField("Horaires optimaux", schedule.horaires_optimaux)
+        if (schedule.jours_optimaux) addField("Jours optimaux", schedule.jours_optimaux)
+        if (schedule.conseils_timing) addField("Conseils timing", schedule.conseils_timing)
+        y += 3
+      }
+
+      // ── Exemples ──
+      if (content && Object.keys(content).length > 0) {
+        addSection("Exemples Prêts à Poster")
+        if (content.facebook_post?.texte) addField("Post Facebook / Instagram", content.facebook_post.texte)
+        if (content.facebook_post?.hashtags) addField("Hashtags", content.facebook_post.hashtags.join("  "))
+        if (content.tiktok_script?.hook) addField("TikTok — Hook", content.tiktok_script.hook)
+        if (content.tiktok_script?.contenu) addField("TikTok — Contenu", content.tiktok_script.contenu)
+        if (content.tiktok_script?.cta) addField("TikTok — CTA", content.tiktok_script.cta)
+        if (content.whatsapp_message?.texte) addField("WhatsApp", content.whatsapp_message.texte)
+        y += 3
+      }
+
+      // ── Analyse marché ──
+      if (research.analyse_marche) {
+        addSection("Analyse de Marché")
+        if (research.analyse_marche.opportunites) addField("Opportunités", research.analyse_marche.opportunites)
+        if (research.analyse_marche.defis) addField("Défis", research.analyse_marche.defis)
+        if (research.recommandations_strategiques) addField("Recommandations", research.recommandations_strategiques)
+      }
+
+      // ── Footer on every page ──
+      const pageCount = doc.getNumberOfPages()
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i)
+        doc.setDrawColor(220, 220, 220); doc.line(margin, pageH - 12, pageW - margin, pageH - 12)
+        setStyle(7, "normal", 170, 170, 170)
+        doc.text("Marketing Engine DZ — Mistral · LangGraph · Qdrant", margin, pageH - 7)
+        doc.text(`${i} / ${pageCount}`, pageW - margin, pageH - 7, { align: "right" })
+        if (i > 1) {
+          doc.setFillColor(0, 219, 233); doc.rect(0, 0, pageW / 2, 1.5, "F")
+          doc.setFillColor(112, 0, 255); doc.rect(pageW / 2, 0, pageW / 2, 1.5, "F")
+        }
+      }
+
+      const safeName = nom_business.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "strategie"
+      const date = new Date().toLocaleDateString("fr-FR").replace(/\//g, "-")
+      doc.save(`strategie_${safeName}_${date}.pdf`)
+    } catch (err) {
+      console.error("PDF export error:", err)
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <div className="min-h-screen font-sans text-white pb-20">
@@ -176,13 +333,30 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
             </h1>
           </div>
           
-          <button 
-            onClick={onReset} 
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:bg-white/10 hover:text-white group border border-white/10 bg-white/5 text-[#b9cacb]"
-          >
-            <span className="group-hover:-translate-x-1 transition-transform">←</span>
-            {hideNewBriefButton ? "Retour" : "Nouveau brief"}
-          </button>
+          <div className="flex flex-wrap gap-3 items-center">
+            <button
+              onClick={handleExportPDF}
+              disabled={exporting}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ background: "linear-gradient(135deg, #00dbe9, #7000ff)", color: "#fff" }}
+            >
+              {exporting ? (
+                <>
+                  <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" strokeOpacity=".25"/><path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round"/></svg>
+                  Export...
+                </>
+              ) : (
+                <>↓ Exporter PDF</>
+              )}
+            </button>
+            <button
+              onClick={onReset}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:bg-white/10 hover:text-white group border border-white/10 bg-white/5 text-[#b9cacb]"
+            >
+              <span className="group-hover:-translate-x-1 transition-transform">←</span>
+              {hideNewBriefButton ? "Retour" : "Nouveau brief"}
+            </button>
+          </div>
         </div>
 
         {/* ══ 1. VUE D'ENSEMBLE ══ */}
@@ -430,7 +604,7 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
         {/* Footer actions */}
         {!hideNewBriefButton && (
           <div className="mt-20 text-center">
-            <button 
+            <button
               onClick={onReset}
               className="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-base tracking-wide text-white transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(0,219,233,0.4)]"
               style={{ background: "linear-gradient(135deg, #00dbe9, #7000ff)" }}
@@ -441,6 +615,7 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
         )}
 
       </div>
+
     </div>
   )
 }
