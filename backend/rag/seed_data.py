@@ -296,25 +296,122 @@ def seed_campaigns():
     print(f"  ✓ Campagnes réelles : {len(points)} points insérés")
 
 # ============================================================
+# 5. SOCIAL MEDIA ENGAGEMENT — données engagement
+# ============================================================
+def seed_social_engagement():
+    """Indexe les données d'engagement social media algérien"""
+    filepath = os.path.join(os.path.dirname(__file__), "data", "social_media_engagement_2000.json")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    points = []
+    for i, item in enumerate(data[:500]):
+        texte = (
+            f"Engagement {item.get('platform', '')} en Algérie — "
+            f"Secteur : {item.get('sector', '').replace('_', ' ')} — "
+            f"Ville : {item.get('city', '')} — "
+            f"Type de contenu : {item.get('content_type', '').replace('_', ' ')} — "
+            f"Jour : {item.get('day', '')} à {item.get('hour', '')}h — "
+            f"Heure de pointe : {'oui' if item.get('is_peak_hour') else 'non'} — "
+            f"Hook : {item.get('hook_type', '').replace('_', ' ')} — "
+            f"CTA : {item.get('cta_type', '')} — "
+            f"Darija : {'oui' if item.get('has_darija') else 'non'} — "
+            f"Performance : {item.get('performance_label', '')} — "
+            f"Taux engagement : {item.get('engagement_rate', 0)}% — "
+            f"Portée : {item.get('reach', 0)} — "
+            f"Période : {item.get('period', '').replace('_', ' ')}"
+        )
+
+        vector = embedder.encode(texte).tolist()
+        points.append(PointStruct(
+            id=3000 + i,
+            vector=vector,
+            payload={
+                "texte": texte,
+                "categorie": "social_engagement",
+                "platform": item.get("platform", ""),
+                "sector": item.get("sector", ""),
+                "city": item.get("city", ""),
+                "performance": item.get("performance_label", ""),
+            }
+        ))
+
+    client.upsert(collection_name=COLLECTION_NAME, points=points)
+    print(f"  ✓ Social Engagement : {len(points)} points insérés")
+
+
+# ============================================================
+# 6. ADS PERFORMANCE — données publicitaires
+# ============================================================
+def seed_ads_performance():
+    """Indexe les données de performance publicitaire algérienne"""
+    filepath = os.path.join(os.path.dirname(__file__), "data", "ads_performance_3000.json")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    points = []
+    for i, item in enumerate(data[:500]):
+        texte = (
+            f"Performance publicitaire Algérie — "
+            f"Plateforme : {item.get('platform', '')} — "
+            f"Format : {item.get('ad_format', '').replace('_', ' ')} — "
+            f"Secteur : {item.get('sector', '').replace('_', ' ')} — "
+            f"Budget total : {item.get('budget_total_da', 0)} DA — "
+            f"Durée : {item.get('duration_days', 0)} jours — "
+            f"Impressions : {item.get('impressions', 0)} — "
+            f"CTR : {item.get('ctr_pct', 0)}% — "
+            f"CPC : {item.get('cpc_da', 0)} DA — "
+            f"Conversions : {item.get('conversions', 0)} — "
+            f"CPA : {item.get('cpa_da', 0)} DA — "
+            f"ROAS : {item.get('roas', 0)} — "
+            f"Note performance : {item.get('performance_grade', '')}"
+        )
+
+        vector = embedder.encode(texte).tolist()
+        points.append(PointStruct(
+            id=4000 + i,
+            vector=vector,
+            payload={
+                "texte": texte,
+                "categorie": "ads_performance",
+                "platform": item.get("platform", ""),
+                "sector": item.get("sector", ""),
+                "budget": item.get("budget_total_da", 0),
+                "performance_grade": item.get("performance_grade", ""),
+            }
+        ))
+
+    client.upsert(collection_name=COLLECTION_NAME, points=points)
+    print(f"  ✓ Ads Performance : {len(points)} points insérés")
+
+
+# ============================================================
 # MAIN
 # ============================================================
 if __name__ == "__main__":
     print("🚀 Démarrage du seed Qdrant...\n")
 
-    print("📊 1/4 — World Bank (macro économie)...")
+    print("📊 1/6 — World Bank (macro économie)...")
     seed_world_bank()
 
-    print("📱 2/4 — DataReportal (comportement digital)...")
+    print("📱 2/6 — DataReportal (comportement digital)...")
     seed_datareportal()
 
-    print("🗣️  3/4 — Darija Lexicon (expressions marketing)...")
+    print("🗣️  3/6 — Darija Lexicon (expressions marketing)...")
     seed_darija_lexicon()
 
-    print("📋 4/4 — Campagnes réelles (dataset)...")
+    print("📋 4/6 — Campagnes réelles (dataset)...")
     seed_campaigns()
+
+    print("📈 5/6 — Social Engagement...")
+    seed_social_engagement()
+
+    print("📣 6/6 — Ads Performance...")
+    seed_ads_performance()
 
     print("\n✅ Seed terminé !")
 
-    # Vérifie le nombre total de points dans Qdrant
     info = client.get_collection(COLLECTION_NAME)
     print(f"📦 Total dans Qdrant : {info.points_count} points")
