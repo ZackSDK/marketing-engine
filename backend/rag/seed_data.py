@@ -253,47 +253,46 @@ def seed_darija_lexicon():
 # 4. CAMPAIGN DATASET — 500 campagnes réelles
 # ============================================================
 def seed_campaigns():
-    records = load_jsonl("campaign_strategy_dataset.jsonl")
-    points = []
+    """Indexe les campagnes marketing algériennes réelles"""
+    filepath = os.path.join(os.path.dirname(__file__), "data", "campaign_strategy_dataset.jsonl")
 
-    for record in records:
-        inp = record.get("input", {})
-        thought = record.get("thought", {})
-        output = record.get("output", {})
+    with open(filepath, "r", encoding="utf-8") as f:
+        lines = f.readlines()
 
-        # 💡 Astuce — on construit un texte qui résume toute la campagne
-        # pour que la recherche sémantique soit efficace
-        texte = f"""
-        Campagne : {output.get('campaign_name', '')}
-        Secteur : {inp.get('business', '')} | Ville : {inp.get('city', '')}
-        Cible : {inp.get('target', '')} | Budget : {inp.get('budget_dzd', 0)} DZD
-        Période : {inp.get('period', '')} | Objectif : {inp.get('objective', '')}
-        
-        Analyse marché : {thought.get('market_analysis', '')}
-        Insight audience : {thought.get('audience_insight', '')}
-        Justification plateformes : {thought.get('platform_rationale', '')}
-        
-        Hooks : {' | '.join(output.get('hooks', []))}
-        Durée : {output.get('duration_days', 0)} jours
-        """.strip()
+    all_points = []
+    for i, line in enumerate(lines[:500]):
+        try:
+            item = json.loads(line.strip())
+            texte = (
+                f"Campagne marketing algérienne — "
+                f"Secteur : {item.get('sector', item.get('secteur', ''))} — "
+                f"Ville : {item.get('city', item.get('ville', ''))} — "
+                f"Cible : {item.get('target', item.get('cible', ''))} — "
+                f"Budget : {item.get('budget', '')} DZD — "
+                f"Plateforme : {item.get('platform', item.get('plateforme', ''))} — "
+                f"Stratégie : {str(item.get('strategy', item.get('strategie', '')))[:300]}"
+            )
+            vector = embedder.encode(texte).tolist()
+            all_points.append(PointStruct(
+                id=1000 + i,
+                vector=vector,
+                payload={
+                    "texte": texte,
+                    "categorie": "campagne_reelle",
+                    "sector": item.get('sector', item.get('secteur', '')),
+                    "city": item.get('city', item.get('ville', '')),
+                }
+            ))
+        except Exception:
+            continue
 
-        points.append(make_point(
-            texte=texte,
-            categorie="campagne_reelle",
-            metadata={
-                "business": inp.get("business", ""),
-                "city": inp.get("city", ""),
-                "target": inp.get("target", ""),
-                "budget": inp.get("budget_dzd", 0),
-                "period": inp.get("period", ""),
-                "campaign_name": output.get("campaign_name", ""),
-                "hooks": output.get("hooks", []),
-                "platforms": list(output.get("platforms", {}).keys()),
-            }
-        ))
+    batch_size = 50
+    for start in range(0, len(all_points), batch_size):
+        batch = all_points[start:start + batch_size]
+        client.upsert(collection_name=COLLECTION_NAME, points=batch)
+        print(f"  → Batch {start//batch_size + 1}/{(len(all_points)-1)//batch_size + 1} envoyé")
 
-    client.upsert(collection_name=COLLECTION_NAME, points=points)
-    print(f"  ✓ Campagnes réelles : {len(points)} points insérés")
+    print(f"  ✓ Campagnes réelles : {len(all_points)} points insérés")
 
 # ============================================================
 # 5. SOCIAL MEDIA ENGAGEMENT — données engagement
@@ -305,26 +304,20 @@ def seed_social_engagement():
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    points = []
+    all_points = []
     for i, item in enumerate(data[:500]):
         texte = (
             f"Engagement {item.get('platform', '')} en Algérie — "
             f"Secteur : {item.get('sector', '').replace('_', ' ')} — "
             f"Ville : {item.get('city', '')} — "
-            f"Type de contenu : {item.get('content_type', '').replace('_', ' ')} — "
+            f"Type : {item.get('content_type', '').replace('_', ' ')} — "
             f"Jour : {item.get('day', '')} à {item.get('hour', '')}h — "
-            f"Heure de pointe : {'oui' if item.get('is_peak_hour') else 'non'} — "
-            f"Hook : {item.get('hook_type', '').replace('_', ' ')} — "
-            f"CTA : {item.get('cta_type', '')} — "
-            f"Darija : {'oui' if item.get('has_darija') else 'non'} — "
             f"Performance : {item.get('performance_label', '')} — "
-            f"Taux engagement : {item.get('engagement_rate', 0)}% — "
-            f"Portée : {item.get('reach', 0)} — "
+            f"Engagement : {item.get('engagement_rate', 0)}% — "
             f"Période : {item.get('period', '').replace('_', ' ')}"
         )
-
         vector = embedder.encode(texte).tolist()
-        points.append(PointStruct(
+        all_points.append(PointStruct(
             id=3000 + i,
             vector=vector,
             payload={
@@ -337,8 +330,13 @@ def seed_social_engagement():
             }
         ))
 
-    client.upsert(collection_name=COLLECTION_NAME, points=points)
-    print(f"  ✓ Social Engagement : {len(points)} points insérés")
+    batch_size = 50
+    for start in range(0, len(all_points), batch_size):
+        batch = all_points[start:start + batch_size]
+        client.upsert(collection_name=COLLECTION_NAME, points=batch)
+        print(f"  → Batch {start//batch_size + 1}/{(len(all_points)-1)//batch_size + 1} envoyé")
+
+    print(f"  ✓ Social Engagement : {len(all_points)} points insérés")
 
 
 # ============================================================
@@ -351,26 +349,21 @@ def seed_ads_performance():
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    points = []
+    all_points = []
     for i, item in enumerate(data[:500]):
         texte = (
             f"Performance publicitaire Algérie — "
             f"Plateforme : {item.get('platform', '')} — "
             f"Format : {item.get('ad_format', '').replace('_', ' ')} — "
             f"Secteur : {item.get('sector', '').replace('_', ' ')} — "
-            f"Budget total : {item.get('budget_total_da', 0)} DA — "
+            f"Budget : {item.get('budget_total_da', 0)} DA — "
             f"Durée : {item.get('duration_days', 0)} jours — "
-            f"Impressions : {item.get('impressions', 0)} — "
             f"CTR : {item.get('ctr_pct', 0)}% — "
-            f"CPC : {item.get('cpc_da', 0)} DA — "
-            f"Conversions : {item.get('conversions', 0)} — "
-            f"CPA : {item.get('cpa_da', 0)} DA — "
             f"ROAS : {item.get('roas', 0)} — "
-            f"Note performance : {item.get('performance_grade', '')}"
+            f"Note : {item.get('performance_grade', '')}"
         )
-
         vector = embedder.encode(texte).tolist()
-        points.append(PointStruct(
+        all_points.append(PointStruct(
             id=4000 + i,
             vector=vector,
             payload={
@@ -378,40 +371,228 @@ def seed_ads_performance():
                 "categorie": "ads_performance",
                 "platform": item.get("platform", ""),
                 "sector": item.get("sector", ""),
-                "budget": item.get("budget_total_da", 0),
                 "performance_grade": item.get("performance_grade", ""),
             }
         ))
 
-    client.upsert(collection_name=COLLECTION_NAME, points=points)
-    print(f"  ✓ Ads Performance : {len(points)} points insérés")
+    batch_size = 50
+    for start in range(0, len(all_points), batch_size):
+        batch = all_points[start:start + batch_size]
+        client.upsert(collection_name=COLLECTION_NAME, points=batch)
+        print(f"  → Batch {start//batch_size + 1}/{(len(all_points)-1)//batch_size + 1} envoyé")
+
+    print(f"  ✓ Ads Performance : {len(all_points)} points insérés")
+
+
+# ============================================================
+# 7. GOOGLE TRENDS — tendances par secteur
+# ============================================================
+def seed_google_trends():
+    """Indexe les tendances Google Trends algériennes par secteur"""
+    filepath = os.path.join(os.path.dirname(__file__), "data", "google_trends_all.json")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    points = []
+    i = 0
+
+    if isinstance(data, dict):
+        for secteur, tendances in data.items():
+            if isinstance(tendances, dict):
+                mots_cles = list(tendances.keys())[:10]
+                valeurs = [f"{k}: {v}" for k, v in list(tendances.items())[:10]]
+                texte = (
+                    f"Tendances Google Algérie — Secteur : {secteur} — "
+                    f"Mots-clés populaires : {', '.join(mots_cles)} — "
+                    f"Données : {', '.join(valeurs)}"
+                )
+            else:
+                texte = f"Tendances Google Algérie — Secteur : {secteur} — Données : {str(tendances)[:300]}"
+
+            vector = embedder.encode(texte).tolist()
+            points.append(PointStruct(
+                id=5000 + i,
+                vector=vector,
+                payload={
+                    "texte": texte,
+                    "categorie": "tendances_marche",
+                    "secteur": secteur,
+                }
+            ))
+            i += 1
+    elif isinstance(data, list):
+        for item in data[:50]:
+            texte = f"Tendances Google Algérie — {str(item)[:400]}"
+            vector = embedder.encode(texte).tolist()
+            points.append(PointStruct(
+                id=5000 + i,
+                vector=vector,
+                payload={
+                    "texte": texte,
+                    "categorie": "tendances_marche",
+                }
+            ))
+            i += 1
+
+    if points:
+        client.upsert(collection_name=COLLECTION_NAME, points=points)
+        print(f"  ✓ Google Trends : {len(points)} points insérés")
+    else:
+        print("  ⚠️ Aucun point Google Trends indexé")
+
+
+# ============================================================
+# 8. DARIJA SENTIMENT — phrases marketing positives
+# ============================================================
+def seed_darija_sentiment():
+    """Indexe les phrases Darija avec sentiment"""
+    filepath = os.path.join(os.path.dirname(__file__), "data", "msac_darija_sentiment.json")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        raw = json.load(f)
+
+    data = raw.get("data", [])
+
+    all_points = []
+    count = 0
+    for item in data:
+        if count >= 200:
+            break
+
+        if isinstance(item, dict):
+            texte_darija = item.get("text", item.get("sentence", item.get("texte", str(item)[:200])))
+            sentiment = item.get("label", item.get("sentiment", "neutre"))
+        else:
+            texte_darija = str(item)[:200]
+            sentiment = "neutre"
+
+        if str(sentiment).lower() in ["positive", "positif", "pos", "1"]:
+            texte = f"Expression Darija algérienne — Sentiment : positif — Phrase : {texte_darija}"
+            vector = embedder.encode(texte).tolist()
+            all_points.append(PointStruct(
+                id=6000 + count,
+                vector=vector,
+                payload={
+                    "texte": texte,
+                    "categorie": "darija_lexique",
+                    "sentiment": "positif",
+                    "phrase_darija": texte_darija,
+                }
+            ))
+            count += 1
+
+    if all_points:
+        batch_size = 50
+        for start in range(0, len(all_points), batch_size):
+            batch = all_points[start:start + batch_size]
+            client.upsert(collection_name=COLLECTION_NAME, points=batch)
+        print(f"  ✓ Darija Sentiment : {len(all_points)} points insérés")
+    else:
+        if data:
+            print(f"  ⚠️ Structure item exemple : {data[0]}")
+        else:
+            print("  ⚠️ Aucune donnée trouvée dans la clé 'data'")
+
+
+# ============================================================
+# 9. CONTENT TEMPLATES — templates par plateforme
+# ============================================================
+def seed_content_templates():
+    """Indexe les templates de contenu par plateforme"""
+    filepath = os.path.join(os.path.dirname(__file__), "data", "platform_content_templates.json")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    points = []
+    i = 0
+
+    if isinstance(data, dict):
+        for plateforme, templates in data.items():
+            if isinstance(templates, dict):
+                for format_type, details in templates.items():
+                    texte = (
+                        f"Template de contenu — Plateforme : {plateforme} — "
+                        f"Format : {format_type} — "
+                        f"Détails : {str(details)[:400]}"
+                    )
+                    vector = embedder.encode(texte).tolist()
+                    points.append(PointStruct(
+                        id=7000 + i,
+                        vector=vector,
+                        payload={
+                            "texte": texte,
+                            "categorie": "content_templates",
+                            "plateforme": plateforme,
+                            "format": format_type,
+                        }
+                    ))
+                    i += 1
+            elif isinstance(templates, list):
+                for template in templates[:5]:
+                    texte = (
+                        f"Template de contenu — Plateforme : {plateforme} — "
+                        f"Structure : {str(template)[:400]}"
+                    )
+                    vector = embedder.encode(texte).tolist()
+                    points.append(PointStruct(
+                        id=7000 + i,
+                        vector=vector,
+                        payload={
+                            "texte": texte,
+                            "categorie": "content_templates",
+                            "plateforme": plateforme,
+                        }
+                    ))
+                    i += 1
+    elif isinstance(data, list):
+        for item in data[:30]:
+            texte = f"Template de contenu — {str(item)[:400]}"
+            vector = embedder.encode(texte).tolist()
+            points.append(PointStruct(
+                id=7000 + i,
+                vector=vector,
+                payload={
+                    "texte": texte,
+                    "categorie": "content_templates",
+                }
+            ))
+            i += 1
+
+    if points:
+        client.upsert(collection_name=COLLECTION_NAME, points=points)
+        print(f"  ✓ Content Templates : {len(points)} points insérés")
+    else:
+        print("  ⚠️ Aucun point content_templates indexé")
 
 
 # ============================================================
 # MAIN
 # ============================================================
-if __name__ == "__main__":
-    print("🚀 Démarrage du seed Qdrant...\n")
-
-    print("📊 1/6 — World Bank (macro économie)...")
+def seed_all():
+    print("🚀 Démarrage du seed Qdrant...")
+    print("📊 1/7 — World Bank (macro économie)...")
     seed_world_bank()
-
-    print("📱 2/6 — DataReportal (comportement digital)...")
+    print("📱 2/7 — DataReportal (comportement digital)...")
     seed_datareportal()
-
-    print("🗣️  3/6 — Darija Lexicon (expressions marketing)...")
+    print("🗣️  3/7 — Darija Lexicon (expressions marketing)...")
     seed_darija_lexicon()
-
-    print("📋 4/6 — Campagnes réelles (dataset)...")
+    print("📋 4/7 — Campagnes réelles (dataset)...")
     seed_campaigns()
-
-    print("📈 5/6 — Social Engagement...")
+    print("📈 5/7 — Social Engagement...")
     seed_social_engagement()
-
-    print("📣 6/6 — Ads Performance...")
+    print("📣 6/7 — Ads Performance...")
     seed_ads_performance()
+    print("🔍 7/7 — Google Trends + Darija Sentiment + Content Templates...")
+    seed_google_trends()
+    seed_darija_sentiment()
+    seed_content_templates()
 
-    print("\n✅ Seed terminé !")
+    total = client.count(collection_name=COLLECTION_NAME).count
+    print(f"✅ Seed terminé !")
+    print(f"📦 Total dans Qdrant : {total} points")
 
-    info = client.get_collection(COLLECTION_NAME)
-    print(f"📦 Total dans Qdrant : {info.points_count} points")
+
+if __name__ == "__main__":
+    seed_all()

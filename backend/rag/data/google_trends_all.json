@@ -1,0 +1,4437 @@
+[
+  {
+    "category": "commerce",
+    "keywords": [
+      "promotion",
+      "solde",
+      "livraison",
+      "achat en ligne",
+      "prix"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 1,
+        "achat en ligne": 0,
+        "prix": 76
+      },
+      {
+        "date": "2025-04-06",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 89
+      },
+      {
+        "date": "2025-04-13",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 81
+      },
+      {
+        "date": "2025-04-20",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 77
+      },
+      {
+        "date": "2025-04-27",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 77
+      },
+      {
+        "date": "2025-05-04",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 73
+      },
+      {
+        "date": "2025-05-11",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 69
+      },
+      {
+        "date": "2025-05-18",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 73
+      },
+      {
+        "date": "2025-05-25",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 80
+      },
+      {
+        "date": "2025-06-01",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 73
+      },
+      {
+        "date": "2025-06-08",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 80
+      },
+      {
+        "date": "2025-06-15",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 76
+      },
+      {
+        "date": "2025-06-22",
+        "promotion": 3,
+        "solde": 2,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 83
+      },
+      {
+        "date": "2025-06-29",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 83
+      },
+      {
+        "date": "2025-07-06",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 92
+      },
+      {
+        "date": "2025-07-13",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 94
+      },
+      {
+        "date": "2025-07-20",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 93
+      },
+      {
+        "date": "2025-07-27",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 96
+      },
+      {
+        "date": "2025-08-03",
+        "promotion": 4,
+        "solde": 2,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 100
+      },
+      {
+        "date": "2025-08-10",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 92
+      },
+      {
+        "date": "2025-08-17",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 90
+      },
+      {
+        "date": "2025-08-24",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 85
+      },
+      {
+        "date": "2025-08-31",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 85
+      },
+      {
+        "date": "2025-09-07",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 86
+      },
+      {
+        "date": "2025-09-14",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 87
+      },
+      {
+        "date": "2025-09-21",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 83
+      },
+      {
+        "date": "2025-09-28",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 84
+      },
+      {
+        "date": "2025-10-05",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 90
+      },
+      {
+        "date": "2025-10-12",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 80
+      },
+      {
+        "date": "2025-10-19",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 80
+      },
+      {
+        "date": "2025-10-26",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 76
+      },
+      {
+        "date": "2025-11-02",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 75
+      },
+      {
+        "date": "2025-11-09",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 84
+      },
+      {
+        "date": "2025-11-16",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 77
+      },
+      {
+        "date": "2025-11-23",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 77
+      },
+      {
+        "date": "2025-11-30",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 71
+      },
+      {
+        "date": "2025-12-07",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 66
+      },
+      {
+        "date": "2025-12-14",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 72
+      },
+      {
+        "date": "2025-12-21",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 68
+      },
+      {
+        "date": "2025-12-28",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 70
+      },
+      {
+        "date": "2026-01-04",
+        "promotion": 2,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 60
+      },
+      {
+        "date": "2026-01-11",
+        "promotion": 3,
+        "solde": 2,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 69
+      },
+      {
+        "date": "2026-01-18",
+        "promotion": 3,
+        "solde": 2,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 70
+      },
+      {
+        "date": "2026-01-25",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 73
+      },
+      {
+        "date": "2026-02-01",
+        "promotion": 4,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 73
+      },
+      {
+        "date": "2026-02-08",
+        "promotion": 4,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 66
+      },
+      {
+        "date": "2026-02-15",
+        "promotion": 4,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 66
+      },
+      {
+        "date": "2026-02-22",
+        "promotion": 5,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 72
+      },
+      {
+        "date": "2026-03-01",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 82
+      },
+      {
+        "date": "2026-03-08",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 3,
+        "achat en ligne": 0,
+        "prix": 85
+      },
+      {
+        "date": "2026-03-15",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 86
+      },
+      {
+        "date": "2026-03-22",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 85
+      },
+      {
+        "date": "2026-03-29",
+        "promotion": 3,
+        "solde": 1,
+        "livraison": 2,
+        "achat en ligne": 0,
+        "prix": 88
+      }
+    ],
+    "related_queries": {
+      "promotion": [
+        {
+          "query": "promotion immobilière",
+          "value": 100
+        },
+        {
+          "query": "bessa promotion",
+          "value": 24
+        },
+        {
+          "query": "promotion immobiliere",
+          "value": 23
+        },
+        {
+          "query": "promotion immobilière alger",
+          "value": 12
+        },
+        {
+          "query": "promotion immobilière oran",
+          "value": 7
+        },
+        {
+          "query": "ministère du commerce et de la promotion des exportations",
+          "value": 7
+        },
+        {
+          "query": "air algerie promotion",
+          "value": 7
+        },
+        {
+          "query": "promotion air algérie",
+          "value": 6
+        },
+        {
+          "query": "promotion en arabe",
+          "value": 5
+        },
+        {
+          "query": "eharmony promotion code",
+          "value": 5
+        }
+      ],
+      "solde": [
+        {
+          "query": "ooredoo solde",
+          "value": 100
+        },
+        {
+          "query": "ccp solde",
+          "value": 86
+        },
+        {
+          "query": "consulter solde ccp",
+          "value": 66
+        },
+        {
+          "query": "solde algerie",
+          "value": 60
+        },
+        {
+          "query": "solde mobilis",
+          "value": 50
+        },
+        {
+          "query": "solde france",
+          "value": 45
+        },
+        {
+          "query": "attestation de solde",
+          "value": 44
+        },
+        {
+          "query": "consulter solde ooredoo",
+          "value": 36
+        },
+        {
+          "query": "solde 2026",
+          "value": 31
+        },
+        {
+          "query": "choof.ooredoo.dz solde",
+          "value": 29
+        }
+      ],
+      "livraison": [
+        {
+          "query": "livraison alger",
+          "value": 100
+        },
+        {
+          "query": "livraison express",
+          "value": 96
+        },
+        {
+          "query": "la livraison",
+          "value": 96
+        },
+        {
+          "query": "livraison yalidine",
+          "value": 72
+        },
+        {
+          "query": "bon livraison",
+          "value": 46
+        },
+        {
+          "query": "bon de livraison",
+          "value": 42
+        },
+        {
+          "query": "service livraison",
+          "value": 35
+        },
+        {
+          "query": "société de livraison",
+          "value": 34
+        },
+        {
+          "query": "livraison à domicile",
+          "value": 23
+        },
+        {
+          "query": "pizza livraison",
+          "value": 20
+        }
+      ],
+      "achat en ligne": [
+        {
+          "query": "achat en ligne algérie",
+          "value": 100
+        },
+        {
+          "query": "site achat en ligne",
+          "value": 23
+        },
+        {
+          "query": "jumia achat en ligne",
+          "value": 11
+        },
+        {
+          "query": "shein achat en ligne",
+          "value": 3
+        }
+      ],
+      "prix": [
+        {
+          "query": "prix baril",
+          "value": 100
+        },
+        {
+          "query": "prix euro",
+          "value": 95
+        },
+        {
+          "query": "prix du baril",
+          "value": 93
+        },
+        {
+          "query": "prix or",
+          "value": 48
+        },
+        {
+          "query": "pétrole prix",
+          "value": 26
+        },
+        {
+          "query": "iphone 17 prix",
+          "value": 25
+        },
+        {
+          "query": "iphone 16 prix",
+          "value": 23
+        },
+        {
+          "query": "iphone 13 prix",
+          "value": 23
+        },
+        {
+          "query": "prix petrole",
+          "value": 22
+        },
+        {
+          "query": "prix iphone 17 pro max",
+          "value": 19
+        }
+      ]
+    },
+    "data_points": 53
+  },
+  {
+    "category": "food",
+    "keywords": [
+      "restaurant",
+      "fast food",
+      "pizza",
+      "tacos",
+      "livraison repas"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "restaurant": 39,
+        "fast food": 6,
+        "pizza": 26,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-04-06",
+        "restaurant": 48,
+        "fast food": 5,
+        "pizza": 22,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-04-13",
+        "restaurant": 47,
+        "fast food": 3,
+        "pizza": 18,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-04-20",
+        "restaurant": 46,
+        "fast food": 4,
+        "pizza": 21,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-04-27",
+        "restaurant": 51,
+        "fast food": 3,
+        "pizza": 19,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-05-04",
+        "restaurant": 41,
+        "fast food": 3,
+        "pizza": 18,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-05-11",
+        "restaurant": 36,
+        "fast food": 3,
+        "pizza": 15,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-05-18",
+        "restaurant": 40,
+        "fast food": 2,
+        "pizza": 18,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-05-25",
+        "restaurant": 48,
+        "fast food": 2,
+        "pizza": 22,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-06-01",
+        "restaurant": 39,
+        "fast food": 4,
+        "pizza": 20,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-06-08",
+        "restaurant": 43,
+        "fast food": 5,
+        "pizza": 26,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-06-15",
+        "restaurant": 45,
+        "fast food": 4,
+        "pizza": 22,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-06-22",
+        "restaurant": 51,
+        "fast food": 4,
+        "pizza": 21,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-06-29",
+        "restaurant": 52,
+        "fast food": 4,
+        "pizza": 26,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-07-06",
+        "restaurant": 57,
+        "fast food": 4,
+        "pizza": 24,
+        "tacos": 5,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-07-13",
+        "restaurant": 61,
+        "fast food": 6,
+        "pizza": 23,
+        "tacos": 5,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-07-20",
+        "restaurant": 73,
+        "fast food": 6,
+        "pizza": 25,
+        "tacos": 5,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-07-27",
+        "restaurant": 77,
+        "fast food": 4,
+        "pizza": 25,
+        "tacos": 5,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-08-03",
+        "restaurant": 90,
+        "fast food": 6,
+        "pizza": 26,
+        "tacos": 6,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-08-10",
+        "restaurant": 89,
+        "fast food": 5,
+        "pizza": 29,
+        "tacos": 6,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-08-17",
+        "restaurant": 76,
+        "fast food": 4,
+        "pizza": 24,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-08-24",
+        "restaurant": 62,
+        "fast food": 4,
+        "pizza": 27,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-08-31",
+        "restaurant": 53,
+        "fast food": 4,
+        "pizza": 21,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-09-07",
+        "restaurant": 49,
+        "fast food": 3,
+        "pizza": 20,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-09-14",
+        "restaurant": 43,
+        "fast food": 3,
+        "pizza": 20,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-09-21",
+        "restaurant": 43,
+        "fast food": 3,
+        "pizza": 16,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-09-28",
+        "restaurant": 39,
+        "fast food": 3,
+        "pizza": 17,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-10-05",
+        "restaurant": 40,
+        "fast food": 4,
+        "pizza": 18,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-10-12",
+        "restaurant": 39,
+        "fast food": 2,
+        "pizza": 13,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-10-19",
+        "restaurant": 47,
+        "fast food": 2,
+        "pizza": 15,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-10-26",
+        "restaurant": 52,
+        "fast food": 3,
+        "pizza": 20,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-11-02",
+        "restaurant": 51,
+        "fast food": 3,
+        "pizza": 18,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-11-09",
+        "restaurant": 56,
+        "fast food": 4,
+        "pizza": 19,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-11-16",
+        "restaurant": 56,
+        "fast food": 4,
+        "pizza": 18,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-11-23",
+        "restaurant": 51,
+        "fast food": 4,
+        "pizza": 26,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-11-30",
+        "restaurant": 51,
+        "fast food": 4,
+        "pizza": 19,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-12-07",
+        "restaurant": 50,
+        "fast food": 5,
+        "pizza": 21,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-12-14",
+        "restaurant": 52,
+        "fast food": 5,
+        "pizza": 21,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-12-21",
+        "restaurant": 43,
+        "fast food": 4,
+        "pizza": 20,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2025-12-28",
+        "restaurant": 50,
+        "fast food": 4,
+        "pizza": 23,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-01-04",
+        "restaurant": 35,
+        "fast food": 3,
+        "pizza": 19,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-01-11",
+        "restaurant": 47,
+        "fast food": 3,
+        "pizza": 21,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-01-18",
+        "restaurant": 47,
+        "fast food": 4,
+        "pizza": 24,
+        "tacos": 5,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-01-25",
+        "restaurant": 51,
+        "fast food": 4,
+        "pizza": 30,
+        "tacos": 6,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-02-01",
+        "restaurant": 66,
+        "fast food": 5,
+        "pizza": 49,
+        "tacos": 11,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-02-08",
+        "restaurant": 64,
+        "fast food": 5,
+        "pizza": 100,
+        "tacos": 32,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-02-15",
+        "restaurant": 52,
+        "fast food": 5,
+        "pizza": 92,
+        "tacos": 27,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-02-22",
+        "restaurant": 50,
+        "fast food": 5,
+        "pizza": 78,
+        "tacos": 23,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-03-01",
+        "restaurant": 28,
+        "fast food": 2,
+        "pizza": 13,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-03-08",
+        "restaurant": 29,
+        "fast food": 2,
+        "pizza": 14,
+        "tacos": 3,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-03-15",
+        "restaurant": 28,
+        "fast food": 2,
+        "pizza": 16,
+        "tacos": 2,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-03-22",
+        "restaurant": 49,
+        "fast food": 6,
+        "pizza": 29,
+        "tacos": 4,
+        "livraison repas": 0
+      },
+      {
+        "date": "2026-03-29",
+        "restaurant": 44,
+        "fast food": 4,
+        "pizza": 23,
+        "tacos": 4,
+        "livraison repas": 0
+      }
+    ],
+    "related_queries": {
+      "restaurant": [
+        {
+          "query": "restaurant alger",
+          "value": 100
+        },
+        {
+          "query": "restaurant oran",
+          "value": 55
+        },
+        {
+          "query": "menu restaurant",
+          "value": 27
+        },
+        {
+          "query": "restaurant near me",
+          "value": 16
+        },
+        {
+          "query": "restaurant bejaia",
+          "value": 13
+        },
+        {
+          "query": "restaurant poisson",
+          "value": 13
+        },
+        {
+          "query": "restaurant hydra",
+          "value": 10
+        },
+        {
+          "query": "restaurant annaba",
+          "value": 9
+        },
+        {
+          "query": "restaurant tizi ouzou",
+          "value": 9
+        },
+        {
+          "query": "restaurant traditionnel",
+          "value": 8
+        }
+      ],
+      "fast food": [
+        {
+          "query": "fast food alger",
+          "value": 100
+        },
+        {
+          "query": "restaurant",
+          "value": 91
+        },
+        {
+          "query": "fast food near me",
+          "value": 38
+        },
+        {
+          "query": "fast food menu",
+          "value": 37
+        },
+        {
+          "query": "fast food ouvert",
+          "value": 34
+        },
+        {
+          "query": "fast food oran",
+          "value": 31
+        },
+        {
+          "query": "fast food simulator",
+          "value": 19
+        },
+        {
+          "query": "logo fast food",
+          "value": 18
+        },
+        {
+          "query": "fast food a proximité",
+          "value": 17
+        },
+        {
+          "query": "fast food ouvert actuellement",
+          "value": 15
+        }
+      ],
+      "pizza": [
+        {
+          "query": "pizza near me",
+          "value": 100
+        },
+        {
+          "query": "mega pizza",
+          "value": 26
+        },
+        {
+          "query": "pizza alger",
+          "value": 17
+        },
+        {
+          "query": "menu pizza",
+          "value": 13
+        },
+        {
+          "query": "pizza home",
+          "value": 12
+        },
+        {
+          "query": "pizza oran",
+          "value": 12
+        },
+        {
+          "query": "pizza hut",
+          "value": 9
+        },
+        {
+          "query": "four pizza",
+          "value": 9
+        },
+        {
+          "query": "pizza time",
+          "value": 8
+        },
+        {
+          "query": "pizza pepperoni",
+          "value": 8
+        }
+      ],
+      "tacos": [
+        {
+          "query": "tacos near me",
+          "value": 100
+        },
+        {
+          "query": "best tacos near me",
+          "value": 20
+        },
+        {
+          "query": "los tacos",
+          "value": 18
+        },
+        {
+          "query": "mexican tacos",
+          "value": 17
+        },
+        {
+          "query": "breakfast tacos near me",
+          "value": 15
+        },
+        {
+          "query": "tacos de pescado near me",
+          "value": 13
+        },
+        {
+          "query": "best tacos in los angeles",
+          "value": 12
+        },
+        {
+          "query": "pizza",
+          "value": 8
+        },
+        {
+          "query": "el tacos",
+          "value": 7
+        },
+        {
+          "query": "tacos alger",
+          "value": 7
+        }
+      ]
+    },
+    "data_points": 53
+  },
+  {
+    "category": "tech",
+    "keywords": [
+      "smartphone",
+      "iPhone",
+      "Samsung",
+      "ordinateur",
+      "tablette"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "smartphone": 2,
+        "iPhone": 26,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-04-06",
+        "smartphone": 1,
+        "iPhone": 27,
+        "Samsung": 34,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-04-13",
+        "smartphone": 1,
+        "iPhone": 24,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-04-20",
+        "smartphone": 1,
+        "iPhone": 24,
+        "Samsung": 30,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-04-27",
+        "smartphone": 1,
+        "iPhone": 24,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-05-04",
+        "smartphone": 1,
+        "iPhone": 21,
+        "Samsung": 28,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-05-11",
+        "smartphone": 1,
+        "iPhone": 21,
+        "Samsung": 28,
+        "ordinateur": 1,
+        "tablette": 1
+      },
+      {
+        "date": "2025-05-18",
+        "smartphone": 1,
+        "iPhone": 21,
+        "Samsung": 29,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-05-25",
+        "smartphone": 1,
+        "iPhone": 23,
+        "Samsung": 33,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-06-01",
+        "smartphone": 1,
+        "iPhone": 25,
+        "Samsung": 30,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-06-08",
+        "smartphone": 1,
+        "iPhone": 26,
+        "Samsung": 33,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-06-15",
+        "smartphone": 1,
+        "iPhone": 25,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-06-22",
+        "smartphone": 2,
+        "iPhone": 27,
+        "Samsung": 33,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-06-29",
+        "smartphone": 1,
+        "iPhone": 30,
+        "Samsung": 37,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-07-06",
+        "smartphone": 1,
+        "iPhone": 33,
+        "Samsung": 38,
+        "ordinateur": 1,
+        "tablette": 3
+      },
+      {
+        "date": "2025-07-13",
+        "smartphone": 2,
+        "iPhone": 33,
+        "Samsung": 39,
+        "ordinateur": 1,
+        "tablette": 3
+      },
+      {
+        "date": "2025-07-20",
+        "smartphone": 1,
+        "iPhone": 33,
+        "Samsung": 38,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-07-27",
+        "smartphone": 1,
+        "iPhone": 34,
+        "Samsung": 44,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-08-03",
+        "smartphone": 2,
+        "iPhone": 34,
+        "Samsung": 40,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-08-10",
+        "smartphone": 2,
+        "iPhone": 34,
+        "Samsung": 39,
+        "ordinateur": 1,
+        "tablette": 3
+      },
+      {
+        "date": "2025-08-17",
+        "smartphone": 2,
+        "iPhone": 31,
+        "Samsung": 37,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-08-24",
+        "smartphone": 2,
+        "iPhone": 29,
+        "Samsung": 35,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-08-31",
+        "smartphone": 1,
+        "iPhone": 29,
+        "Samsung": 34,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-09-07",
+        "smartphone": 3,
+        "iPhone": 44,
+        "Samsung": 35,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-09-14",
+        "smartphone": 2,
+        "iPhone": 37,
+        "Samsung": 34,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-09-21",
+        "smartphone": 1,
+        "iPhone": 36,
+        "Samsung": 34,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-09-28",
+        "smartphone": 1,
+        "iPhone": 29,
+        "Samsung": 32,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-10-05",
+        "smartphone": 2,
+        "iPhone": 27,
+        "Samsung": 30,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-10-12",
+        "smartphone": 1,
+        "iPhone": 27,
+        "Samsung": 29,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-10-19",
+        "smartphone": 1,
+        "iPhone": 27,
+        "Samsung": 29,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-10-26",
+        "smartphone": 2,
+        "iPhone": 29,
+        "Samsung": 32,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-11-02",
+        "smartphone": 2,
+        "iPhone": 32,
+        "Samsung": 32,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-11-09",
+        "smartphone": 2,
+        "iPhone": 34,
+        "Samsung": 36,
+        "ordinateur": 2,
+        "tablette": 3
+      },
+      {
+        "date": "2025-11-16",
+        "smartphone": 2,
+        "iPhone": 34,
+        "Samsung": 33,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-11-23",
+        "smartphone": 3,
+        "iPhone": 34,
+        "Samsung": 35,
+        "ordinateur": 2,
+        "tablette": 2
+      },
+      {
+        "date": "2025-11-30",
+        "smartphone": 3,
+        "iPhone": 33,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-12-07",
+        "smartphone": 3,
+        "iPhone": 38,
+        "Samsung": 30,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-12-14",
+        "smartphone": 2,
+        "iPhone": 38,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-12-21",
+        "smartphone": 1,
+        "iPhone": 31,
+        "Samsung": 28,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2025-12-28",
+        "smartphone": 1,
+        "iPhone": 43,
+        "Samsung": 29,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-01-04",
+        "smartphone": 1,
+        "iPhone": 57,
+        "Samsung": 25,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-01-11",
+        "smartphone": 2,
+        "iPhone": 67,
+        "Samsung": 29,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-01-18",
+        "smartphone": 2,
+        "iPhone": 42,
+        "Samsung": 28,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-01-25",
+        "smartphone": 3,
+        "iPhone": 83,
+        "Samsung": 31,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-02-01",
+        "smartphone": 3,
+        "iPhone": 47,
+        "Samsung": 30,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-02-08",
+        "smartphone": 3,
+        "iPhone": 99,
+        "Samsung": 29,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-02-15",
+        "smartphone": 3,
+        "iPhone": 100,
+        "Samsung": 30,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-02-22",
+        "smartphone": 3,
+        "iPhone": 85,
+        "Samsung": 34,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-03-01",
+        "smartphone": 2,
+        "iPhone": 28,
+        "Samsung": 27,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-03-08",
+        "smartphone": 2,
+        "iPhone": 27,
+        "Samsung": 26,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-03-15",
+        "smartphone": 2,
+        "iPhone": 27,
+        "Samsung": 27,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-03-22",
+        "smartphone": 2,
+        "iPhone": 30,
+        "Samsung": 32,
+        "ordinateur": 1,
+        "tablette": 2
+      },
+      {
+        "date": "2026-03-29",
+        "smartphone": 1,
+        "iPhone": 31,
+        "Samsung": 29,
+        "ordinateur": 1,
+        "tablette": 2
+      }
+    ],
+    "related_queries": {
+      "smartphone": [
+        {
+          "query": "samsung smartphone",
+          "value": 100
+        },
+        {
+          "query": "le smartphone",
+          "value": 72
+        },
+        {
+          "query": "meilleur smartphone",
+          "value": 40
+        },
+        {
+          "query": "smartphone deals",
+          "value": 36
+        },
+        {
+          "query": "top smartphone",
+          "value": 33
+        },
+        {
+          "query": "xiaomi",
+          "value": 32
+        },
+        {
+          "query": "realme",
+          "value": 30
+        },
+        {
+          "query": "ouedkniss smartphone",
+          "value": 29
+        },
+        {
+          "query": "smartphone prix algerie",
+          "value": 27
+        },
+        {
+          "query": "smartphone infinix",
+          "value": 21
+        }
+      ],
+      "iPhone": [
+        {
+          "query": "iphone 16",
+          "value": 100
+        },
+        {
+          "query": "iphone 13",
+          "value": 97
+        },
+        {
+          "query": "iphone 17",
+          "value": 89
+        },
+        {
+          "query": "iphone to buy",
+          "value": 85
+        },
+        {
+          "query": "iphone 15",
+          "value": 72
+        },
+        {
+          "query": "iphone 14",
+          "value": 70
+        },
+        {
+          "query": "iphone 12",
+          "value": 55
+        },
+        {
+          "query": "iphone 11",
+          "value": 55
+        },
+        {
+          "query": "iphone 17 pro",
+          "value": 53
+        },
+        {
+          "query": "iphone 13 pro",
+          "value": 52
+        }
+      ],
+      "Samsung": [
+        {
+          "query": "samsung galaxy",
+          "value": 100
+        },
+        {
+          "query": "samsung ultra",
+          "value": 69
+        },
+        {
+          "query": "samsung a16",
+          "value": 33
+        },
+        {
+          "query": "samsung s25",
+          "value": 26
+        },
+        {
+          "query": "samsung a56",
+          "value": 24
+        },
+        {
+          "query": "samsung a15",
+          "value": 23
+        },
+        {
+          "query": "samsung s24",
+          "value": 19
+        },
+        {
+          "query": "samsung s25 ultra",
+          "value": 17
+        },
+        {
+          "query": "samsung s22",
+          "value": 16
+        },
+        {
+          "query": "samsung s23",
+          "value": 15
+        }
+      ],
+      "ordinateur": [
+        {
+          "query": "ordinateur portable",
+          "value": 100
+        },
+        {
+          "query": "micro ordinateur",
+          "value": 53
+        },
+        {
+          "query": "tukif com effacer historique ordinateur apple",
+          "value": 52
+        },
+        {
+          "query": "ordinateur hp",
+          "value": 36
+        },
+        {
+          "query": "gmail ordinateur",
+          "value": 34
+        },
+        {
+          "query": "tukif com effacer historique ordinateur apple mac",
+          "value": 29
+        },
+        {
+          "query": "ordinateur de bureau",
+          "value": 25
+        },
+        {
+          "query": "youtube ordinateur",
+          "value": 24
+        },
+        {
+          "query": "clavier ordinateur",
+          "value": 23
+        },
+        {
+          "query": "whatsapp ordinateur",
+          "value": 19
+        }
+      ],
+      "tablette": [
+        {
+          "query": "samsung",
+          "value": 100
+        },
+        {
+          "query": "samsung tablette",
+          "value": 100
+        },
+        {
+          "query": "tablette prix",
+          "value": 79
+        },
+        {
+          "query": "la tablette",
+          "value": 42
+        },
+        {
+          "query": "tablette algerie",
+          "value": 39
+        },
+        {
+          "query": "tablette android",
+          "value": 36
+        },
+        {
+          "query": "tablette samsung prix",
+          "value": 27
+        },
+        {
+          "query": "une tablette",
+          "value": 27
+        },
+        {
+          "query": "tablette ouedkniss",
+          "value": 25
+        },
+        {
+          "query": "tablette a9",
+          "value": 24
+        }
+      ]
+    },
+    "data_points": 53
+  },
+  {
+    "category": "mode",
+    "keywords": [
+      "vêtements",
+      "hijab",
+      "robe",
+      "chaussures",
+      "mode"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "vêtements": 5,
+        "hijab": 45,
+        "robe": 22,
+        "chaussures": 13,
+        "mode": 49
+      },
+      {
+        "date": "2025-04-06",
+        "vêtements": 7,
+        "hijab": 32,
+        "robe": 31,
+        "chaussures": 13,
+        "mode": 50
+      },
+      {
+        "date": "2025-04-13",
+        "vêtements": 7,
+        "hijab": 30,
+        "robe": 25,
+        "chaussures": 10,
+        "mode": 46
+      },
+      {
+        "date": "2025-04-20",
+        "vêtements": 5,
+        "hijab": 31,
+        "robe": 30,
+        "chaussures": 8,
+        "mode": 46
+      },
+      {
+        "date": "2025-04-27",
+        "vêtements": 5,
+        "hijab": 32,
+        "robe": 28,
+        "chaussures": 12,
+        "mode": 46
+      },
+      {
+        "date": "2025-05-04",
+        "vêtements": 8,
+        "hijab": 35,
+        "robe": 28,
+        "chaussures": 11,
+        "mode": 47
+      },
+      {
+        "date": "2025-05-11",
+        "vêtements": 6,
+        "hijab": 27,
+        "robe": 26,
+        "chaussures": 10,
+        "mode": 46
+      },
+      {
+        "date": "2025-05-18",
+        "vêtements": 7,
+        "hijab": 29,
+        "robe": 28,
+        "chaussures": 12,
+        "mode": 45
+      },
+      {
+        "date": "2025-05-25",
+        "vêtements": 6,
+        "hijab": 32,
+        "robe": 33,
+        "chaussures": 11,
+        "mode": 50
+      },
+      {
+        "date": "2025-06-01",
+        "vêtements": 7,
+        "hijab": 30,
+        "robe": 28,
+        "chaussures": 11,
+        "mode": 57
+      },
+      {
+        "date": "2025-06-08",
+        "vêtements": 5,
+        "hijab": 36,
+        "robe": 31,
+        "chaussures": 9,
+        "mode": 53
+      },
+      {
+        "date": "2025-06-15",
+        "vêtements": 5,
+        "hijab": 33,
+        "robe": 34,
+        "chaussures": 12,
+        "mode": 55
+      },
+      {
+        "date": "2025-06-22",
+        "vêtements": 7,
+        "hijab": 32,
+        "robe": 31,
+        "chaussures": 10,
+        "mode": 57
+      },
+      {
+        "date": "2025-06-29",
+        "vêtements": 7,
+        "hijab": 33,
+        "robe": 37,
+        "chaussures": 10,
+        "mode": 58
+      },
+      {
+        "date": "2025-07-06",
+        "vêtements": 10,
+        "hijab": 36,
+        "robe": 37,
+        "chaussures": 9,
+        "mode": 61
+      },
+      {
+        "date": "2025-07-13",
+        "vêtements": 5,
+        "hijab": 34,
+        "robe": 38,
+        "chaussures": 10,
+        "mode": 56
+      },
+      {
+        "date": "2025-07-20",
+        "vêtements": 8,
+        "hijab": 34,
+        "robe": 32,
+        "chaussures": 11,
+        "mode": 50
+      },
+      {
+        "date": "2025-07-27",
+        "vêtements": 9,
+        "hijab": 37,
+        "robe": 33,
+        "chaussures": 14,
+        "mode": 53
+      },
+      {
+        "date": "2025-08-03",
+        "vêtements": 6,
+        "hijab": 35,
+        "robe": 32,
+        "chaussures": 11,
+        "mode": 59
+      },
+      {
+        "date": "2025-08-10",
+        "vêtements": 6,
+        "hijab": 30,
+        "robe": 34,
+        "chaussures": 13,
+        "mode": 56
+      },
+      {
+        "date": "2025-08-17",
+        "vêtements": 8,
+        "hijab": 31,
+        "robe": 31,
+        "chaussures": 11,
+        "mode": 53
+      },
+      {
+        "date": "2025-08-24",
+        "vêtements": 8,
+        "hijab": 35,
+        "robe": 29,
+        "chaussures": 13,
+        "mode": 51
+      },
+      {
+        "date": "2025-08-31",
+        "vêtements": 7,
+        "hijab": 32,
+        "robe": 26,
+        "chaussures": 13,
+        "mode": 51
+      },
+      {
+        "date": "2025-09-07",
+        "vêtements": 8,
+        "hijab": 32,
+        "robe": 26,
+        "chaussures": 12,
+        "mode": 52
+      },
+      {
+        "date": "2025-09-14",
+        "vêtements": 8,
+        "hijab": 34,
+        "robe": 26,
+        "chaussures": 13,
+        "mode": 53
+      },
+      {
+        "date": "2025-09-21",
+        "vêtements": 6,
+        "hijab": 32,
+        "robe": 25,
+        "chaussures": 11,
+        "mode": 46
+      },
+      {
+        "date": "2025-09-28",
+        "vêtements": 7,
+        "hijab": 30,
+        "robe": 16,
+        "chaussures": 13,
+        "mode": 51
+      },
+      {
+        "date": "2025-10-05",
+        "vêtements": 7,
+        "hijab": 26,
+        "robe": 18,
+        "chaussures": 13,
+        "mode": 48
+      },
+      {
+        "date": "2025-10-12",
+        "vêtements": 8,
+        "hijab": 31,
+        "robe": 19,
+        "chaussures": 11,
+        "mode": 49
+      },
+      {
+        "date": "2025-10-19",
+        "vêtements": 8,
+        "hijab": 28,
+        "robe": 19,
+        "chaussures": 14,
+        "mode": 49
+      },
+      {
+        "date": "2025-10-26",
+        "vêtements": 8,
+        "hijab": 28,
+        "robe": 19,
+        "chaussures": 9,
+        "mode": 54
+      },
+      {
+        "date": "2025-11-02",
+        "vêtements": 7,
+        "hijab": 30,
+        "robe": 19,
+        "chaussures": 13,
+        "mode": 62
+      },
+      {
+        "date": "2025-11-09",
+        "vêtements": 7,
+        "hijab": 28,
+        "robe": 19,
+        "chaussures": 14,
+        "mode": 65
+      },
+      {
+        "date": "2025-11-16",
+        "vêtements": 10,
+        "hijab": 30,
+        "robe": 22,
+        "chaussures": 16,
+        "mode": 60
+      },
+      {
+        "date": "2025-11-23",
+        "vêtements": 8,
+        "hijab": 28,
+        "robe": 19,
+        "chaussures": 15,
+        "mode": 65
+      },
+      {
+        "date": "2025-11-30",
+        "vêtements": 8,
+        "hijab": 25,
+        "robe": 18,
+        "chaussures": 14,
+        "mode": 62
+      },
+      {
+        "date": "2025-12-07",
+        "vêtements": 6,
+        "hijab": 24,
+        "robe": 17,
+        "chaussures": 12,
+        "mode": 71
+      },
+      {
+        "date": "2025-12-14",
+        "vêtements": 8,
+        "hijab": 26,
+        "robe": 20,
+        "chaussures": 11,
+        "mode": 75
+      },
+      {
+        "date": "2025-12-21",
+        "vêtements": 6,
+        "hijab": 29,
+        "robe": 21,
+        "chaussures": 11,
+        "mode": 71
+      },
+      {
+        "date": "2025-12-28",
+        "vêtements": 7,
+        "hijab": 30,
+        "robe": 17,
+        "chaussures": 13,
+        "mode": 71
+      },
+      {
+        "date": "2026-01-04",
+        "vêtements": 5,
+        "hijab": 26,
+        "robe": 19,
+        "chaussures": 17,
+        "mode": 55
+      },
+      {
+        "date": "2026-01-11",
+        "vêtements": 8,
+        "hijab": 30,
+        "robe": 23,
+        "chaussures": 13,
+        "mode": 74
+      },
+      {
+        "date": "2026-01-18",
+        "vêtements": 8,
+        "hijab": 24,
+        "robe": 18,
+        "chaussures": 13,
+        "mode": 75
+      },
+      {
+        "date": "2026-01-25",
+        "vêtements": 8,
+        "hijab": 26,
+        "robe": 17,
+        "chaussures": 12,
+        "mode": 76
+      },
+      {
+        "date": "2026-02-01",
+        "vêtements": 8,
+        "hijab": 28,
+        "robe": 20,
+        "chaussures": 10,
+        "mode": 75
+      },
+      {
+        "date": "2026-02-08",
+        "vêtements": 9,
+        "hijab": 23,
+        "robe": 19,
+        "chaussures": 12,
+        "mode": 90
+      },
+      {
+        "date": "2026-02-15",
+        "vêtements": 8,
+        "hijab": 21,
+        "robe": 23,
+        "chaussures": 11,
+        "mode": 95
+      },
+      {
+        "date": "2026-02-22",
+        "vêtements": 10,
+        "hijab": 20,
+        "robe": 26,
+        "chaussures": 15,
+        "mode": 100
+      },
+      {
+        "date": "2026-03-01",
+        "vêtements": 7,
+        "hijab": 22,
+        "robe": 22,
+        "chaussures": 13,
+        "mode": 65
+      },
+      {
+        "date": "2026-03-08",
+        "vêtements": 10,
+        "hijab": 20,
+        "robe": 25,
+        "chaussures": 15,
+        "mode": 67
+      },
+      {
+        "date": "2026-03-15",
+        "vêtements": 8,
+        "hijab": 29,
+        "robe": 21,
+        "chaussures": 14,
+        "mode": 72
+      },
+      {
+        "date": "2026-03-22",
+        "vêtements": 7,
+        "hijab": 38,
+        "robe": 21,
+        "chaussures": 10,
+        "mode": 68
+      },
+      {
+        "date": "2026-03-29",
+        "vêtements": 6,
+        "hijab": 32,
+        "robe": 22,
+        "chaussures": 10,
+        "mode": 80
+      }
+    ],
+    "related_queries": {
+      "vêtements": [
+        {
+          "query": "les vêtements",
+          "value": 100
+        },
+        {
+          "query": "des vêtements",
+          "value": 79
+        },
+        {
+          "query": "vêtements femme",
+          "value": 63
+        },
+        {
+          "query": "vêtements homme",
+          "value": 42
+        },
+        {
+          "query": "sous vêtements",
+          "value": 41
+        },
+        {
+          "query": "vêtements enfants",
+          "value": 23
+        },
+        {
+          "query": "magasin de vêtements",
+          "value": 23
+        },
+        {
+          "query": "vêtements sexy",
+          "value": 14
+        },
+        {
+          "query": "vêtements bébé",
+          "value": 13
+        },
+        {
+          "query": "vêtements enfant",
+          "value": 12
+        }
+      ],
+      "hijab": [
+        {
+          "query": "hijab girl",
+          "value": 100
+        },
+        {
+          "query": "telegram hijab",
+          "value": 85
+        },
+        {
+          "query": "photo hijab",
+          "value": 61
+        },
+        {
+          "query": "robe hijab",
+          "value": 43
+        },
+        {
+          "query": "nik hijab",
+          "value": 41
+        },
+        {
+          "query": "hijab style",
+          "value": 34
+        },
+        {
+          "query": "photo de profil hijab",
+          "value": 22
+        },
+        {
+          "query": "arab hijab telegram",
+          "value": 21
+        },
+        {
+          "query": "hijab char3i",
+          "value": 13
+        },
+        {
+          "query": "photo de profil fille hijab",
+          "value": 9
+        }
+      ],
+      "robe": [
+        {
+          "query": "robe kabyle",
+          "value": 100
+        },
+        {
+          "query": "la robe",
+          "value": 87
+        },
+        {
+          "query": "robe femme",
+          "value": 85
+        },
+        {
+          "query": "robe soirée",
+          "value": 84
+        },
+        {
+          "query": "une robe",
+          "value": 57
+        },
+        {
+          "query": "robe blanche",
+          "value": 53
+        },
+        {
+          "query": "robe fille",
+          "value": 52
+        },
+        {
+          "query": "robe de soirée",
+          "value": 42
+        },
+        {
+          "query": "robe longue",
+          "value": 42
+        },
+        {
+          "query": "robe zara",
+          "value": 29
+        }
+      ],
+      "chaussures": [
+        {
+          "query": "chaussures homme",
+          "value": 100
+        },
+        {
+          "query": "chaussures femme",
+          "value": 62
+        },
+        {
+          "query": "les chaussures",
+          "value": 55
+        },
+        {
+          "query": "des chaussures",
+          "value": 43
+        },
+        {
+          "query": "chaussure",
+          "value": 32
+        },
+        {
+          "query": "porte chaussures",
+          "value": 21
+        },
+        {
+          "query": "nike chaussures",
+          "value": 17
+        },
+        {
+          "query": "zara chaussures",
+          "value": 17
+        },
+        {
+          "query": "chaussures sécurité",
+          "value": 17
+        },
+        {
+          "query": "chaussures de sécurité",
+          "value": 14
+        }
+      ],
+      "mode": [
+        {
+          "query": "happy mode happy mode happy mode happy mode",
+          "value": 100
+        },
+        {
+          "query": "la mode",
+          "value": 44
+        },
+        {
+          "query": "mode d'emploi",
+          "value": 34
+        },
+        {
+          "query": "apk mode",
+          "value": 30
+        },
+        {
+          "query": "ai mode",
+          "value": 27
+        },
+        {
+          "query": "play mode",
+          "value": 25
+        },
+        {
+          "query": "dark mode",
+          "value": 20
+        },
+        {
+          "query": "recovery mode",
+          "value": 20
+        },
+        {
+          "query": "safe mode",
+          "value": 15
+        },
+        {
+          "query": "mode ia",
+          "value": 14
+        }
+      ]
+    },
+    "data_points": 53
+  },
+  {
+    "category": "services",
+    "keywords": [
+      "coiffeur",
+      "plombier",
+      "médecin",
+      "avocat",
+      "école"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "coiffeur": 12,
+        "plombier": 20,
+        "médecin": 45,
+        "avocat": 29,
+        "école": 31
+      },
+      {
+        "date": "2025-04-06",
+        "coiffeur": 17,
+        "plombier": 22,
+        "médecin": 55,
+        "avocat": 30,
+        "école": 54
+      },
+      {
+        "date": "2025-04-13",
+        "coiffeur": 11,
+        "plombier": 22,
+        "médecin": 50,
+        "avocat": 35,
+        "école": 62
+      },
+      {
+        "date": "2025-04-20",
+        "coiffeur": 9,
+        "plombier": 26,
+        "médecin": 47,
+        "avocat": 38,
+        "école": 61
+      },
+      {
+        "date": "2025-04-27",
+        "coiffeur": 18,
+        "plombier": 22,
+        "médecin": 58,
+        "avocat": 41,
+        "école": 52
+      },
+      {
+        "date": "2025-05-04",
+        "coiffeur": 8,
+        "plombier": 22,
+        "médecin": 47,
+        "avocat": 44,
+        "école": 57
+      },
+      {
+        "date": "2025-05-11",
+        "coiffeur": 9,
+        "plombier": 22,
+        "médecin": 47,
+        "avocat": 31,
+        "école": 46
+      },
+      {
+        "date": "2025-05-18",
+        "coiffeur": 11,
+        "plombier": 20,
+        "médecin": 45,
+        "avocat": 32,
+        "école": 55
+      },
+      {
+        "date": "2025-05-25",
+        "coiffeur": 13,
+        "plombier": 26,
+        "médecin": 49,
+        "avocat": 37,
+        "école": 54
+      },
+      {
+        "date": "2025-06-01",
+        "coiffeur": 21,
+        "plombier": 17,
+        "médecin": 41,
+        "avocat": 27,
+        "école": 44
+      },
+      {
+        "date": "2025-06-08",
+        "coiffeur": 15,
+        "plombier": 26,
+        "médecin": 38,
+        "avocat": 32,
+        "école": 50
+      },
+      {
+        "date": "2025-06-15",
+        "coiffeur": 13,
+        "plombier": 24,
+        "médecin": 51,
+        "avocat": 30,
+        "école": 64
+      },
+      {
+        "date": "2025-06-22",
+        "coiffeur": 17,
+        "plombier": 34,
+        "médecin": 47,
+        "avocat": 36,
+        "école": 62
+      },
+      {
+        "date": "2025-06-29",
+        "coiffeur": 14,
+        "plombier": 28,
+        "médecin": 48,
+        "avocat": 30,
+        "école": 57
+      },
+      {
+        "date": "2025-07-06",
+        "coiffeur": 21,
+        "plombier": 26,
+        "médecin": 49,
+        "avocat": 37,
+        "école": 54
+      },
+      {
+        "date": "2025-07-13",
+        "coiffeur": 24,
+        "plombier": 24,
+        "médecin": 58,
+        "avocat": 41,
+        "école": 61
+      },
+      {
+        "date": "2025-07-20",
+        "coiffeur": 24,
+        "plombier": 26,
+        "médecin": 52,
+        "avocat": 33,
+        "école": 81
+      },
+      {
+        "date": "2025-07-27",
+        "coiffeur": 24,
+        "plombier": 28,
+        "médecin": 59,
+        "avocat": 34,
+        "école": 59
+      },
+      {
+        "date": "2025-08-03",
+        "coiffeur": 31,
+        "plombier": 28,
+        "médecin": 57,
+        "avocat": 38,
+        "école": 71
+      },
+      {
+        "date": "2025-08-10",
+        "coiffeur": 30,
+        "plombier": 30,
+        "médecin": 54,
+        "avocat": 39,
+        "école": 53
+      },
+      {
+        "date": "2025-08-17",
+        "coiffeur": 26,
+        "plombier": 18,
+        "médecin": 56,
+        "avocat": 42,
+        "école": 58
+      },
+      {
+        "date": "2025-08-24",
+        "coiffeur": 30,
+        "plombier": 23,
+        "médecin": 52,
+        "avocat": 30,
+        "école": 50
+      },
+      {
+        "date": "2025-08-31",
+        "coiffeur": 17,
+        "plombier": 20,
+        "médecin": 62,
+        "avocat": 38,
+        "école": 77
+      },
+      {
+        "date": "2025-09-07",
+        "coiffeur": 20,
+        "plombier": 23,
+        "médecin": 56,
+        "avocat": 41,
+        "école": 78
+      },
+      {
+        "date": "2025-09-14",
+        "coiffeur": 19,
+        "plombier": 23,
+        "médecin": 48,
+        "avocat": 36,
+        "école": 98
+      },
+      {
+        "date": "2025-09-21",
+        "coiffeur": 12,
+        "plombier": 18,
+        "médecin": 53,
+        "avocat": 38,
+        "école": 100
+      },
+      {
+        "date": "2025-09-28",
+        "coiffeur": 14,
+        "plombier": 22,
+        "médecin": 42,
+        "avocat": 45,
+        "école": 87
+      },
+      {
+        "date": "2025-10-05",
+        "coiffeur": 19,
+        "plombier": 24,
+        "médecin": 63,
+        "avocat": 35,
+        "école": 80
+      },
+      {
+        "date": "2025-10-12",
+        "coiffeur": 14,
+        "plombier": 20,
+        "médecin": 58,
+        "avocat": 39,
+        "école": 75
+      },
+      {
+        "date": "2025-10-19",
+        "coiffeur": 14,
+        "plombier": 18,
+        "médecin": 60,
+        "avocat": 41,
+        "école": 68
+      },
+      {
+        "date": "2025-10-26",
+        "coiffeur": 14,
+        "plombier": 26,
+        "médecin": 58,
+        "avocat": 39,
+        "école": 73
+      },
+      {
+        "date": "2025-11-02",
+        "coiffeur": 11,
+        "plombier": 23,
+        "médecin": 55,
+        "avocat": 38,
+        "école": 79
+      },
+      {
+        "date": "2025-11-09",
+        "coiffeur": 16,
+        "plombier": 22,
+        "médecin": 64,
+        "avocat": 44,
+        "école": 81
+      },
+      {
+        "date": "2025-11-16",
+        "coiffeur": 11,
+        "plombier": 22,
+        "médecin": 61,
+        "avocat": 32,
+        "école": 65
+      },
+      {
+        "date": "2025-11-23",
+        "coiffeur": 13,
+        "plombier": 22,
+        "médecin": 47,
+        "avocat": 32,
+        "école": 71
+      },
+      {
+        "date": "2025-11-30",
+        "coiffeur": 10,
+        "plombier": 22,
+        "médecin": 53,
+        "avocat": 31,
+        "école": 66
+      },
+      {
+        "date": "2025-12-07",
+        "coiffeur": 10,
+        "plombier": 20,
+        "médecin": 56,
+        "avocat": 30,
+        "école": 58
+      },
+      {
+        "date": "2025-12-14",
+        "coiffeur": 12,
+        "plombier": 23,
+        "médecin": 42,
+        "avocat": 33,
+        "école": 56
+      },
+      {
+        "date": "2025-12-21",
+        "coiffeur": 13,
+        "plombier": 19,
+        "médecin": 46,
+        "avocat": 28,
+        "école": 49
+      },
+      {
+        "date": "2025-12-28",
+        "coiffeur": 19,
+        "plombier": 22,
+        "médecin": 42,
+        "avocat": 33,
+        "école": 36
+      },
+      {
+        "date": "2026-01-04",
+        "coiffeur": 10,
+        "plombier": 22,
+        "médecin": 52,
+        "avocat": 28,
+        "école": 59
+      },
+      {
+        "date": "2026-01-11",
+        "coiffeur": 8,
+        "plombier": 24,
+        "médecin": 53,
+        "avocat": 35,
+        "école": 53
+      },
+      {
+        "date": "2026-01-18",
+        "coiffeur": 10,
+        "plombier": 20,
+        "médecin": 54,
+        "avocat": 29,
+        "école": 54
+      },
+      {
+        "date": "2026-01-25",
+        "coiffeur": 8,
+        "plombier": 18,
+        "médecin": 50,
+        "avocat": 32,
+        "école": 63
+      },
+      {
+        "date": "2026-02-01",
+        "coiffeur": 12,
+        "plombier": 21,
+        "médecin": 56,
+        "avocat": 38,
+        "école": 58
+      },
+      {
+        "date": "2026-02-08",
+        "coiffeur": 12,
+        "plombier": 22,
+        "médecin": 48,
+        "avocat": 33,
+        "école": 48
+      },
+      {
+        "date": "2026-02-15",
+        "coiffeur": 11,
+        "plombier": 18,
+        "médecin": 50,
+        "avocat": 29,
+        "école": 60
+      },
+      {
+        "date": "2026-02-22",
+        "coiffeur": 9,
+        "plombier": 14,
+        "médecin": 45,
+        "avocat": 36,
+        "école": 55
+      },
+      {
+        "date": "2026-03-01",
+        "coiffeur": 11,
+        "plombier": 12,
+        "médecin": 39,
+        "avocat": 36,
+        "école": 41
+      },
+      {
+        "date": "2026-03-08",
+        "coiffeur": 21,
+        "plombier": 13,
+        "médecin": 43,
+        "avocat": 30,
+        "école": 50
+      },
+      {
+        "date": "2026-03-15",
+        "coiffeur": 22,
+        "plombier": 17,
+        "médecin": 39,
+        "avocat": 30,
+        "école": 40
+      },
+      {
+        "date": "2026-03-22",
+        "coiffeur": 13,
+        "plombier": 25,
+        "médecin": 48,
+        "avocat": 32,
+        "école": 47
+      },
+      {
+        "date": "2026-03-29",
+        "coiffeur": 11,
+        "plombier": 25,
+        "médecin": 53,
+        "avocat": 35,
+        "école": 48
+      }
+    ],
+    "related_queries": {
+      "coiffeur": [
+        {
+          "query": "coiffeur homme",
+          "value": 100
+        },
+        {
+          "query": "coiffeur oran",
+          "value": 69
+        },
+        {
+          "query": "coiffeur femme",
+          "value": 66
+        },
+        {
+          "query": "coiffure",
+          "value": 47
+        },
+        {
+          "query": "salon de coiffeur",
+          "value": 32
+        },
+        {
+          "query": "coiffeuse",
+          "value": 24
+        },
+        {
+          "query": "ali coiffeur oran",
+          "value": 23
+        },
+        {
+          "query": "coiffeur autour de moi",
+          "value": 21
+        },
+        {
+          "query": "coiffeur enfant",
+          "value": 19
+        },
+        {
+          "query": "boutique du coiffeur",
+          "value": 18
+        }
+      ],
+      "plombier": [
+        {
+          "query": "le plombier",
+          "value": 100
+        },
+        {
+          "query": "un plombier",
+          "value": 69
+        },
+        {
+          "query": "plombier alger",
+          "value": 44
+        },
+        {
+          "query": "plombier chauffagiste",
+          "value": 18
+        },
+        {
+          "query": "offre d'emploi plombier",
+          "value": 13
+        },
+        {
+          "query": "plombier en arabe",
+          "value": 11
+        },
+        {
+          "query": "plombier بالعربية",
+          "value": 8
+        },
+        {
+          "query": "plombier autour de moi",
+          "value": 5
+        },
+        {
+          "query": "plombier en anglais",
+          "value": 3
+        },
+        {
+          "query": "plombier in english",
+          "value": 3
+        }
+      ],
+      "médecin": [
+        {
+          "query": "le médecin",
+          "value": 100
+        },
+        {
+          "query": "un médecin",
+          "value": 73
+        },
+        {
+          "query": "médecin généraliste",
+          "value": 61
+        },
+        {
+          "query": "une médecin",
+          "value": 36
+        },
+        {
+          "query": "médecin spécialiste",
+          "value": 32
+        },
+        {
+          "query": "medecin",
+          "value": 25
+        },
+        {
+          "query": "médecin femme",
+          "value": 22
+        },
+        {
+          "query": "médecin interne",
+          "value": 20
+        },
+        {
+          "query": "médecine",
+          "value": 15
+        },
+        {
+          "query": "médecin orl",
+          "value": 12
+        }
+      ],
+      "avocat": [
+        {
+          "query": "un avocat",
+          "value": 100
+        },
+        {
+          "query": "avocat alger",
+          "value": 88
+        },
+        {
+          "query": "maitre avocat",
+          "value": 58
+        },
+        {
+          "query": "avocat algerie",
+          "value": 55
+        },
+        {
+          "query": "fruit avocat",
+          "value": 47
+        },
+        {
+          "query": "maître avocat",
+          "value": 28
+        },
+        {
+          "query": "avocat en arabe",
+          "value": 20
+        },
+        {
+          "query": "ultra doux avocat",
+          "value": 17
+        },
+        {
+          "query": "salade avocat",
+          "value": 12
+        },
+        {
+          "query": "recette avocat",
+          "value": 12
+        }
+      ],
+      "école": [
+        {
+          "query": "école privée",
+          "value": 100
+        },
+        {
+          "query": "ecole",
+          "value": 68
+        },
+        {
+          "query": "école primaire",
+          "value": 56
+        },
+        {
+          "query": "auto école",
+          "value": 51
+        },
+        {
+          "query": "une école",
+          "value": 42
+        },
+        {
+          "query": "école privé",
+          "value": 24
+        },
+        {
+          "query": "école de langue",
+          "value": 17
+        },
+        {
+          "query": "école polytechnique",
+          "value": 16
+        },
+        {
+          "query": "école privée alger",
+          "value": 14
+        },
+        {
+          "query": "école de langues",
+          "value": 10
+        }
+      ]
+    },
+    "data_points": 53
+  },
+  {
+    "category": "saisons",
+    "keywords": [
+      "ramadan",
+      "aid",
+      "rentrée scolaire",
+      "été",
+      "vacances"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "ramadan": 6,
+        "aid": 31,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 3
+      },
+      {
+        "date": "2025-04-06",
+        "ramadan": 1,
+        "aid": 5,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-04-13",
+        "ramadan": 2,
+        "aid": 4,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 2
+      },
+      {
+        "date": "2025-04-20",
+        "ramadan": 1,
+        "aid": 5,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-04-27",
+        "ramadan": 1,
+        "aid": 5,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-05-04",
+        "ramadan": 1,
+        "aid": 7,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-05-11",
+        "ramadan": 1,
+        "aid": 6,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-05-18",
+        "ramadan": 1,
+        "aid": 8,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-05-25",
+        "ramadan": 1,
+        "aid": 11,
+        "rentrée scolaire": 0,
+        "été": 4,
+        "vacances": 3
+      },
+      {
+        "date": "2025-06-01",
+        "ramadan": 1,
+        "aid": 24,
+        "rentrée scolaire": 0,
+        "été": 4,
+        "vacances": 2
+      },
+      {
+        "date": "2025-06-08",
+        "ramadan": 1,
+        "aid": 3,
+        "rentrée scolaire": 0,
+        "été": 4,
+        "vacances": 3
+      },
+      {
+        "date": "2025-06-15",
+        "ramadan": 1,
+        "aid": 1,
+        "rentrée scolaire": 0,
+        "été": 4,
+        "vacances": 2
+      },
+      {
+        "date": "2025-06-22",
+        "ramadan": 1,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 4,
+        "vacances": 3
+      },
+      {
+        "date": "2025-06-29",
+        "ramadan": 1,
+        "aid": 1,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 3
+      },
+      {
+        "date": "2025-07-06",
+        "ramadan": 1,
+        "aid": 1,
+        "rentrée scolaire": 1,
+        "été": 4,
+        "vacances": 4
+      },
+      {
+        "date": "2025-07-13",
+        "ramadan": 1,
+        "aid": 1,
+        "rentrée scolaire": 1,
+        "été": 4,
+        "vacances": 3
+      },
+      {
+        "date": "2025-07-20",
+        "ramadan": 1,
+        "aid": 1,
+        "rentrée scolaire": 1,
+        "été": 3,
+        "vacances": 4
+      },
+      {
+        "date": "2025-07-27",
+        "ramadan": 1,
+        "aid": 1,
+        "rentrée scolaire": 2,
+        "été": 4,
+        "vacances": 4
+      },
+      {
+        "date": "2025-08-03",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 2,
+        "été": 3,
+        "vacances": 4
+      },
+      {
+        "date": "2025-08-10",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 4,
+        "été": 3,
+        "vacances": 5
+      },
+      {
+        "date": "2025-08-17",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 2,
+        "été": 3,
+        "vacances": 4
+      },
+      {
+        "date": "2025-08-24",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 2,
+        "été": 3,
+        "vacances": 3
+      },
+      {
+        "date": "2025-08-31",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 2,
+        "été": 2,
+        "vacances": 3
+      },
+      {
+        "date": "2025-09-07",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 1,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-09-14",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 1,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-09-21",
+        "ramadan": 3,
+        "aid": 1,
+        "rentrée scolaire": 1,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-09-28",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-10-05",
+        "ramadan": 2,
+        "aid": 1,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 2
+      },
+      {
+        "date": "2025-10-12",
+        "ramadan": 3,
+        "aid": 1,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 3
+      },
+      {
+        "date": "2025-10-19",
+        "ramadan": 3,
+        "aid": 1,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 3
+      },
+      {
+        "date": "2025-10-26",
+        "ramadan": 2,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 3
+      },
+      {
+        "date": "2025-11-02",
+        "ramadan": 3,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-11-09",
+        "ramadan": 4,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-11-16",
+        "ramadan": 4,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-11-23",
+        "ramadan": 4,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 2
+      },
+      {
+        "date": "2025-11-30",
+        "ramadan": 4,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-12-07",
+        "ramadan": 4,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2025-12-14",
+        "ramadan": 5,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 3
+      },
+      {
+        "date": "2025-12-21",
+        "ramadan": 4,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 2
+      },
+      {
+        "date": "2025-12-28",
+        "ramadan": 7,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 2,
+        "vacances": 3
+      },
+      {
+        "date": "2026-01-04",
+        "ramadan": 6,
+        "aid": 2,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-01-11",
+        "ramadan": 8,
+        "aid": 3,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-01-18",
+        "ramadan": 8,
+        "aid": 3,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-01-25",
+        "ramadan": 9,
+        "aid": 4,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-02-01",
+        "ramadan": 12,
+        "aid": 5,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-02-08",
+        "ramadan": 17,
+        "aid": 6,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-02-15",
+        "ramadan": 100,
+        "aid": 8,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-02-22",
+        "ramadan": 28,
+        "aid": 10,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-03-01",
+        "ramadan": 21,
+        "aid": 8,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-03-08",
+        "ramadan": 22,
+        "aid": 11,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-03-15",
+        "ramadan": 18,
+        "aid": 45,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-03-22",
+        "ramadan": 3,
+        "aid": 6,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      },
+      {
+        "date": "2026-03-29",
+        "ramadan": 2,
+        "aid": 4,
+        "rentrée scolaire": 0,
+        "été": 3,
+        "vacances": 2
+      }
+    ],
+    "related_queries": {
+      "ramadan": [
+        {
+          "query": "ramadan 2026",
+          "value": 100
+        },
+        {
+          "query": "ramadan algerie",
+          "value": 16
+        },
+        {
+          "query": "le ramadan",
+          "value": 14
+        },
+        {
+          "query": "date ramadan",
+          "value": 13
+        },
+        {
+          "query": "ramadan 2025",
+          "value": 13
+        },
+        {
+          "query": "algerie ramadan 2026",
+          "value": 12
+        },
+        {
+          "query": "date ramadan 2026",
+          "value": 9
+        },
+        {
+          "query": "ramadan algérie",
+          "value": 9
+        },
+        {
+          "query": "ramadan 2026 algérie",
+          "value": 6
+        },
+        {
+          "query": "رمضان",
+          "value": 5
+        }
+      ],
+      "aid": [
+        {
+          "query": "aid 2025",
+          "value": 100
+        },
+        {
+          "query": "aid 2026",
+          "value": 96
+        },
+        {
+          "query": "aid adha",
+          "value": 90
+        },
+        {
+          "query": "aid fitr",
+          "value": 71
+        },
+        {
+          "query": "aid el fitr",
+          "value": 60
+        },
+        {
+          "query": "aid adha 2025",
+          "value": 50
+        },
+        {
+          "query": "aid fitr 2026",
+          "value": 48
+        },
+        {
+          "query": "aid 2026 el fitr",
+          "value": 44
+        },
+        {
+          "query": "aid algerie",
+          "value": 43
+        },
+        {
+          "query": "aid el adha",
+          "value": 41
+        }
+      ],
+      "rentrée scolaire": [
+        {
+          "query": "rentrée scolaire 2025",
+          "value": 100
+        },
+        {
+          "query": "rentrée scolaire algérie",
+          "value": 72
+        },
+        {
+          "query": "la rentrée scolaire",
+          "value": 68
+        },
+        {
+          "query": "rentrée scolaire 2025 algérie",
+          "value": 55
+        },
+        {
+          "query": "la rentrée scolaire 2025",
+          "value": 41
+        },
+        {
+          "query": "rentrée scolaire 2026",
+          "value": 38
+        },
+        {
+          "query": "rentrée scolaire 2025 2026",
+          "value": 23
+        },
+        {
+          "query": "rentrée scolaire france",
+          "value": 22
+        },
+        {
+          "query": "rentrée scolaire algerie",
+          "value": 17
+        },
+        {
+          "query": "rentrée scolaire algérie 2025 2026",
+          "value": 14
+        }
+      ],
+      "été": [
+        {
+          "query": "ont été",
+          "value": 100
+        },
+        {
+          "query": "il a été",
+          "value": 70
+        },
+        {
+          "query": "été 2025",
+          "value": 53
+        },
+        {
+          "query": "été en arabe",
+          "value": 37
+        },
+        {
+          "query": "elle a été",
+          "value": 26
+        },
+        {
+          "query": "en quelle année",
+          "value": 20
+        },
+        {
+          "query": "ça a été",
+          "value": 15
+        },
+        {
+          "query": "robe été",
+          "value": 9
+        },
+        {
+          "query": "parfum été homme",
+          "value": 4
+        },
+        {
+          "query": "soldes été 2025",
+          "value": 4
+        }
+      ],
+      "vacances": [
+        {
+          "query": "vacances scolaires",
+          "value": 100
+        },
+        {
+          "query": "les vacances",
+          "value": 73
+        },
+        {
+          "query": "vacances 2026",
+          "value": 72
+        },
+        {
+          "query": "vacances scolaires 2025",
+          "value": 58
+        },
+        {
+          "query": "location",
+          "value": 53
+        },
+        {
+          "query": "location vacances",
+          "value": 52
+        },
+        {
+          "query": "vacances scolaires 2026",
+          "value": 47
+        },
+        {
+          "query": "vacances scolaires algérie",
+          "value": 43
+        },
+        {
+          "query": "vacances france",
+          "value": 34
+        },
+        {
+          "query": "vacances scolaire",
+          "value": 20
+        }
+      ]
+    },
+    "data_points": 53
+  },
+  {
+    "category": "immobilier",
+    "keywords": [
+      "appartement",
+      "location",
+      "vente maison",
+      "terrain",
+      "loyer"
+    ],
+    "geo": "DZ",
+    "timeframe": "today 12-m",
+    "interest_over_time": [
+      {
+        "date": "2025-03-30",
+        "appartement": 21,
+        "location": 32,
+        "vente maison": 0,
+        "terrain": 5,
+        "loyer": 1
+      },
+      {
+        "date": "2025-04-06",
+        "appartement": 23,
+        "location": 35,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 0
+      },
+      {
+        "date": "2025-04-13",
+        "appartement": 23,
+        "location": 39,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2025-04-20",
+        "appartement": 22,
+        "location": 39,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-04-27",
+        "appartement": 21,
+        "location": 39,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 0
+      },
+      {
+        "date": "2025-05-04",
+        "appartement": 23,
+        "location": 36,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 0
+      },
+      {
+        "date": "2025-05-11",
+        "appartement": 20,
+        "location": 34,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-05-18",
+        "appartement": 21,
+        "location": 39,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-05-25",
+        "appartement": 23,
+        "location": 42,
+        "vente maison": 1,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2025-06-01",
+        "appartement": 18,
+        "location": 38,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-06-08",
+        "appartement": 24,
+        "location": 49,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-06-15",
+        "appartement": 25,
+        "location": 47,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 0
+      },
+      {
+        "date": "2025-06-22",
+        "appartement": 23,
+        "location": 49,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 0
+      },
+      {
+        "date": "2025-06-29",
+        "appartement": 27,
+        "location": 59,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 2
+      },
+      {
+        "date": "2025-07-06",
+        "appartement": 31,
+        "location": 59,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-07-13",
+        "appartement": 29,
+        "location": 64,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 0
+      },
+      {
+        "date": "2025-07-20",
+        "appartement": 31,
+        "location": 60,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-07-27",
+        "appartement": 31,
+        "location": 59,
+        "vente maison": 0,
+        "terrain": 10,
+        "loyer": 1
+      },
+      {
+        "date": "2025-08-03",
+        "appartement": 34,
+        "location": 65,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2025-08-10",
+        "appartement": 33,
+        "location": 65,
+        "vente maison": 0,
+        "terrain": 9,
+        "loyer": 2
+      },
+      {
+        "date": "2025-08-17",
+        "appartement": 32,
+        "location": 56,
+        "vente maison": 0,
+        "terrain": 9,
+        "loyer": 2
+      },
+      {
+        "date": "2025-08-24",
+        "appartement": 29,
+        "location": 50,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2025-08-31",
+        "appartement": 26,
+        "location": 48,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 2
+      },
+      {
+        "date": "2025-09-07",
+        "appartement": 27,
+        "location": 46,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-09-14",
+        "appartement": 24,
+        "location": 44,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-09-21",
+        "appartement": 27,
+        "location": 41,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 2
+      },
+      {
+        "date": "2025-09-28",
+        "appartement": 22,
+        "location": 35,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 0
+      },
+      {
+        "date": "2025-10-05",
+        "appartement": 21,
+        "location": 34,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-10-12",
+        "appartement": 19,
+        "location": 33,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 0
+      },
+      {
+        "date": "2025-10-19",
+        "appartement": 19,
+        "location": 32,
+        "vente maison": 0,
+        "terrain": 9,
+        "loyer": 1
+      },
+      {
+        "date": "2025-10-26",
+        "appartement": 19,
+        "location": 40,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-11-02",
+        "appartement": 20,
+        "location": 47,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2025-11-09",
+        "appartement": 22,
+        "location": 50,
+        "vente maison": 1,
+        "terrain": 9,
+        "loyer": 1
+      },
+      {
+        "date": "2025-11-16",
+        "appartement": 19,
+        "location": 45,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-11-23",
+        "appartement": 18,
+        "location": 51,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-11-30",
+        "appartement": 16,
+        "location": 50,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 2
+      },
+      {
+        "date": "2025-12-07",
+        "appartement": 15,
+        "location": 51,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2025-12-14",
+        "appartement": 16,
+        "location": 57,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-12-21",
+        "appartement": 16,
+        "location": 39,
+        "vente maison": 1,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2025-12-28",
+        "appartement": 14,
+        "location": 38,
+        "vente maison": 1,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2026-01-04",
+        "appartement": 14,
+        "location": 34,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2026-01-11",
+        "appartement": 17,
+        "location": 43,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2026-01-18",
+        "appartement": 16,
+        "location": 50,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2026-01-25",
+        "appartement": 17,
+        "location": 61,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2026-02-01",
+        "appartement": 16,
+        "location": 100,
+        "vente maison": 0,
+        "terrain": 9,
+        "loyer": 1
+      },
+      {
+        "date": "2026-02-08",
+        "appartement": 14,
+        "location": 86,
+        "vente maison": 0,
+        "terrain": 9,
+        "loyer": 1
+      },
+      {
+        "date": "2026-02-15",
+        "appartement": 13,
+        "location": 79,
+        "vente maison": 0,
+        "terrain": 10,
+        "loyer": 2
+      },
+      {
+        "date": "2026-02-22",
+        "appartement": 14,
+        "location": 79,
+        "vente maison": 0,
+        "terrain": 8,
+        "loyer": 1
+      },
+      {
+        "date": "2026-03-01",
+        "appartement": 13,
+        "location": 32,
+        "vente maison": 0,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2026-03-08",
+        "appartement": 12,
+        "location": 34,
+        "vente maison": 0,
+        "terrain": 5,
+        "loyer": 1
+      },
+      {
+        "date": "2026-03-15",
+        "appartement": 13,
+        "location": 30,
+        "vente maison": 0,
+        "terrain": 6,
+        "loyer": 1
+      },
+      {
+        "date": "2026-03-22",
+        "appartement": 19,
+        "location": 38,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 1
+      },
+      {
+        "date": "2026-03-29",
+        "appartement": 19,
+        "location": 37,
+        "vente maison": 1,
+        "terrain": 7,
+        "loyer": 1
+      }
+    ],
+    "related_queries": {
+      "appartement": [
+        {
+          "query": "location appartement",
+          "value": 100
+        },
+        {
+          "query": "location",
+          "value": 91
+        },
+        {
+          "query": "ouedkniss appartement",
+          "value": 51
+        },
+        {
+          "query": "vente appartement",
+          "value": 43
+        },
+        {
+          "query": "appartement alger",
+          "value": 34
+        },
+        {
+          "query": "location appartement ouedkniss",
+          "value": 19
+        },
+        {
+          "query": "appartement oran",
+          "value": 16
+        },
+        {
+          "query": "location appartement alger",
+          "value": 15
+        },
+        {
+          "query": "appartement a vendre",
+          "value": 13
+        },
+        {
+          "query": "vente appartement ouedkniss",
+          "value": 12
+        }
+      ],
+      "location": [
+        {
+          "query": "location appartement",
+          "value": 100
+        },
+        {
+          "query": "appartement",
+          "value": 100
+        },
+        {
+          "query": "ouedkniss location",
+          "value": 58
+        },
+        {
+          "query": "location alger",
+          "value": 57
+        },
+        {
+          "query": "location voiture",
+          "value": 49
+        },
+        {
+          "query": "location appartement ouedkniss",
+          "value": 21
+        },
+        {
+          "query": "location oran",
+          "value": 20
+        },
+        {
+          "query": "location de voiture",
+          "value": 19
+        },
+        {
+          "query": "location studio",
+          "value": 19
+        },
+        {
+          "query": "location appartement alger",
+          "value": 17
+        }
+      ],
+      "vente maison": [
+        {
+          "query": "vente maison espagne",
+          "value": 100
+        }
+      ],
+      "terrain": [
+        {
+          "query": "terrain ouedkniss",
+          "value": 100
+        },
+        {
+          "query": "vente terrain",
+          "value": 84
+        },
+        {
+          "query": "un terrain",
+          "value": 60
+        },
+        {
+          "query": "le terrain",
+          "value": 58
+        },
+        {
+          "query": "terrain a vendre",
+          "value": 49
+        },
+        {
+          "query": "terrain agricole",
+          "value": 49
+        },
+        {
+          "query": "lot terrain",
+          "value": 45
+        },
+        {
+          "query": "ouedkniss vente terrain",
+          "value": 24
+        },
+        {
+          "query": "tout terrain",
+          "value": 24
+        },
+        {
+          "query": "terrain à vendre",
+          "value": 23
+        }
+      ],
+      "loyer": [
+        {
+          "query": "le loyer",
+          "value": 100
+        },
+        {
+          "query": "paiement loyer aadl en ligne",
+          "value": 42
+        },
+        {
+          "query": "loyer paris",
+          "value": 31
+        },
+        {
+          "query": "loyer en france",
+          "value": 26
+        },
+        {
+          "query": "loyer en arabe",
+          "value": 14
+        }
+      ]
+    },
+    "data_points": 53
+  }
+]

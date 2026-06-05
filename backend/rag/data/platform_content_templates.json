@@ -1,0 +1,247 @@
+{
+  "instagram": {
+    "reels": {
+      "hooks": [
+        {
+          "text": "POV: tu découvres {business} pour la première fois 🤩",
+          "type": "pov",
+          "engagement": "high"
+        },
+        {
+          "text": "Ce que personne te dit sur {sector} à {city} 🤫",
+          "type": "secret",
+          "engagement": "viral"
+        },
+        {
+          "text": "Avant / Après — Le résultat parle de lui-même ✨",
+          "type": "transformation",
+          "engagement": "high"
+        },
+        {
+          "text": "3 raisons de choisir {business} 🔥",
+          "type": "listicle",
+          "engagement": "medium"
+        },
+        {
+          "text": "On a testé {product} pendant 30 jours... Voici le verdict 📊",
+          "type": "review",
+          "engagement": "high"
+        },
+        {
+          "text": "Tu payes combien pour ça? Nous c'est {price} DA 😱",
+          "type": "price_shock",
+          "engagement": "viral"
+        },
+        {
+          "text": "Qui veut gagner {prize}? 🎁 Règles en description!",
+          "type": "giveaway",
+          "engagement": "viral"
+        },
+        {
+          "text": "La recette secrète de notre chef 👨‍🍳🔥",
+          "type": "behind_scenes",
+          "engagement": "high"
+        }
+      ],
+      "captions_template": "{hook}\n\n{details}\n\n{cta}\n\n{hashtags}",
+      "optimal_duration_sec": [
+        15,
+        30,
+        60,
+        90
+      ],
+      "best_hashtag_count": "8-15"
+    },
+    "carousel": {
+      "hooks": [
+        {
+          "text": "Swipe pour voir la transformation 👉",
+          "type": "curiosity",
+          "engagement": "high"
+        },
+        {
+          "text": "5 erreurs que tout le monde fait en {sector} ❌",
+          "type": "educational",
+          "engagement": "high"
+        },
+        {
+          "text": "Guide complet: comment {action} en {city} 📋",
+          "type": "guide",
+          "engagement": "medium"
+        },
+        {
+          "text": "Notre menu de la semaine 🍽️ Swipe!",
+          "type": "menu",
+          "engagement": "medium"
+        }
+      ],
+      "optimal_slides": "5-10"
+    },
+    "stories": {
+      "formats": [
+        "sondage",
+        "question_box",
+        "quiz",
+        "countdown",
+        "behind_scenes",
+        "promo_flash"
+      ],
+      "cta_options": [
+        "Swipe up",
+        "Lien en bio",
+        "DM pour commander",
+        "Répondez à ce sondage"
+      ]
+    }
+  },
+  "tiktok": {
+    "videos": {
+      "hooks_first_3sec": [
+        {
+          "text": "Attendez la fin... 😱",
+          "type": "suspense",
+          "engagement": "viral"
+        },
+        {
+          "text": "مستحيل تشوف هاد الشي 🤯",
+          "type": "darija_shock",
+          "engagement": "viral"
+        },
+        {
+          "text": "POV: tu es client chez nous 😅",
+          "type": "pov_humor",
+          "engagement": "viral"
+        },
+        {
+          "text": "Personne ne fait ça à {city}... sauf nous 🔥",
+          "type": "exclusivity",
+          "engagement": "high"
+        },
+        {
+          "text": "Répondre à @user — Oui on livre jusqu'à chez toi! 🚚",
+          "type": "reply",
+          "engagement": "high"
+        },
+        {
+          "text": "واش عرفتو هاد الأستوس؟ 🤔",
+          "type": "darija_question",
+          "engagement": "high"
+        },
+        {
+          "text": "3 astuces pour {action} comme un pro 💪",
+          "type": "tips",
+          "engagement": "medium"
+        },
+        {
+          "text": "Day in the life: {business} owner à {city} 🏙️",
+          "type": "vlog",
+          "engagement": "high"
+        }
+      ],
+      "trending_formats": [
+        "get_ready_with_me",
+        "day_in_life",
+        "pov",
+        "storytime",
+        "transition",
+        "before_after",
+        "tutorial",
+        "behind_scenes"
+      ],
+      "optimal_duration_sec": [
+        15,
+        30,
+        60
+      ],
+      "caption_max_chars": 150
+    },
+    "sounds": {
+      "strategy": "Utiliser des sons trending DZ ou internationaux. Vérifier la page 'Discover' chaque semaine.",
+      "darija_sounds": [
+        "ya lmeqdem",
+        "wah sahbi",
+        "zid zid",
+        "3la slama"
+      ]
+    }
+  },
+  "facebook": {
+    "posts": {
+      "hooks": [
+        {
+          "text": "🔥 OFFRE LIMITÉE: {product} à {price} DA au lieu de {old_price} DA!",
+          "type": "promo",
+          "engagement": "high"
+        },
+        {
+          "text": "📞 Appelez maintenant: {phone}\n📍 {address}\n🚚 Livraison gratuite {city}",
+          "type": "info",
+          "engagement": "medium"
+        },
+        {
+          "text": "⭐ Merci à nos +{count} clients satisfaits! Voici ce qu'ils disent...",
+          "type": "social_proof",
+          "engagement": "medium"
+        },
+        {
+          "text": "🎉 CONCOURS: Gagnez {prize}!\n✅ Likez cette publication\n✅ Taguez 2 amis\n✅ Partagez en story",
+          "type": "contest",
+          "engagement": "viral"
+        },
+        {
+          "text": "Nouveau: {product} est enfin disponible! 🆕\nCommandez via WhatsApp: {whatsapp}",
+          "type": "launch",
+          "engagement": "high"
+        },
+        {
+          "text": "صح عيدكم 🎉 Profitez de -30% sur tout le magasin!",
+          "type": "seasonal_darija",
+          "engagement": "high"
+        }
+      ],
+      "conversion_ctas": [
+        "📱 WhatsApp: 05XX XX XX XX",
+        "📞 Appelez: 05XX XX XX XX",
+        "📍 Visitez-nous: {address}",
+        "🔗 Commandez en ligne: {link}",
+        "💬 Envoyez 'INFO' en message privé"
+      ]
+    },
+    "ads": {
+      "formats": [
+        "image_single",
+        "carousel",
+        "video",
+        "collection",
+        "lead_form"
+      ],
+      "objectives_mapping": {
+        "awareness": {
+          "format": "video",
+          "budget_min_da": 500,
+          "duration_days": 7
+        },
+        "traffic": {
+          "format": "image_single",
+          "budget_min_da": 300,
+          "duration_days": 5
+        },
+        "engagement": {
+          "format": "carousel",
+          "budget_min_da": 200,
+          "duration_days": 3
+        },
+        "conversion": {
+          "format": "collection",
+          "budget_min_da": 1000,
+          "duration_days": 14
+        },
+        "leads": {
+          "format": "lead_form",
+          "budget_min_da": 500,
+          "duration_days": 7
+        }
+      }
+    }
+  }
+}
