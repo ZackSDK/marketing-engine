@@ -1,6 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from core.llm import get_llm
 from core.vector_store import search
+from core.utils import parse_json_response
 
 SCHEDULER_PROMPT = """
 Tu es un expert en scheduling de contenu pour les réseaux sociaux algériens.
@@ -18,6 +19,12 @@ INFORMATIONS :
 
 DONNÉES RÉELLES SUR LES HEURES DE POINTE EN ALGÉRIE :
 {peak_hours_context}
+
+TENDANCES DU MARCHÉ ALGÉRIEN :
+{tendances_context}
+
+DONNÉES ENGAGEMENT PAR HEURE ET JOUR :
+{social_context}
 
 Utilise ces données pour optimiser les horaires de publication.
 
@@ -44,11 +51,19 @@ Réponds en JSON structuré avec exactement ce format :
 }}
 """
 
+
 def run_scheduler(content_plan: dict, channels: dict, strategy: dict) -> dict:
-    # Cherche les heures de pointe algériennes
     query_peaks = "heures de pointe algériens en ligne réseaux sociaux"
     resultats_peaks = search(query_peaks, limit=2, categorie="digital_comportement")
     peak_hours_context = "\n".join([r["texte"] for r in resultats_peaks])
+
+    query_tendances = f"tendances marché {strategy.get('secteur', '')} {strategy.get('ville', '')}"
+    resultats_tendances = search(query_tendances, limit=2, categorie="tendances_marche")
+    tendances_context = "\n".join([r["texte"][:300] for r in resultats_tendances])
+
+    query_horaires = f"engagement horaires {str(channels.get('canaux_principaux', ''))} algérie"
+    resultats_social = search(query_horaires, limit=3, categorie="social_engagement")
+    social_context = "\n".join([r["texte"][:300] for r in resultats_social])
 
     context = {
         "plan_hebdomadaire": str(content_plan.get("plan_hebdomadaire", "")),
@@ -56,43 +71,12 @@ def run_scheduler(content_plan: dict, channels: dict, strategy: dict) -> dict:
         "canaux_principaux": str(channels.get("canaux_principaux", "")),
         "timing": strategy.get("timing", ""),
         "peak_hours_context": peak_hours_context if peak_hours_context else "Heures de pointe : 12h-14h et 20h-00h en semaine",
+        "tendances_context": tendances_context if tendances_context else "Tendances non disponibles",
+        "social_context": social_context if social_context else "Données engagement non disponibles",
     }
 
     llm = get_llm(temperature=0.2)
     prompt = ChatPromptTemplate.from_template(SCHEDULER_PROMPT)
     chain = prompt | llm
-
     response = chain.invoke(context)
-
-    import json, re
-    content = response.content
-    content = re.sub(r'```json\s*', '', content)
-    content = re.sub(r'```\s*', '', content)
-    content = content.strip()
-    
-    # Tentative 1 — parsing direct
-    try:
-        start = content.index('{')
-        count = 0
-        end = start
-        for i, char in enumerate(content[start:], start):
-            if char == '{': count += 1
-            elif char == '}': count -= 1
-            if count == 0:
-                end = i
-                break
-        return json.loads(content[start:end+1])
-    except Exception:
-        pass
-    
-    # Tentative 2 — Self-correction (retry avec instruction)
-    try:
-        correction_prompt = f"Le texte suivant contient du JSON mal formaté. Extrais uniquement le JSON valide et retourne-le sans rien d'autre :\n{content}"
-        llm2 = get_llm(temperature=0.1)
-        response2 = llm2.invoke(correction_prompt)
-        content2 = response2.content.strip()
-        content2 = re.sub(r'```json\s*', '', content2)
-        content2 = re.sub(r'```\s*', '', content2).strip()
-        return json.loads(content2)
-    except Exception:
-        return {"erreur": "Format de réponse inattendu", "raw": content}
+    return parse_json_response(response.content, llm)

@@ -1,6 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from core.llm import get_llm
 from core.vector_store import search
+from core.utils import parse_json_response
 
 STRATEGIST_PROMPT = """
 Tu es un expert en marketing digital algérien.
@@ -32,6 +33,12 @@ ANALYSE DE MARCHÉ :
 - Contexte local : {contexte_local}
 - Recommandations : {recommandations_strategiques}
 
+DONNÉES ENGAGEMENT RÉSEAUX SOCIAUX (marché algérien) :
+{social_context}
+
+DONNÉES PERFORMANCE PUBLICITAIRE (marché algérien) :
+{ads_context}
+
 Génère une stratégie 100% personnalisée pour CE business spécifique.
 Utilise le nom du business dans tes recommandations.
 
@@ -51,25 +58,26 @@ Réponds en JSON structuré avec exactement ce format :
     }}
 }}
 """
+
+
 def rewrite_query_strategist(brief: dict) -> list[str]:
-    """Génère plusieurs requêtes pour enrichir le contexte"""
     secteur = brief.get('secteur', '')
     ville = brief.get('ville', '')
     cible = brief.get('cible', '')
     budget = brief.get('budget', '')
-    
+
     return [
         f"stratégie marketing {secteur} {ville} {cible}",
         f"campagne {secteur} budget {budget} DZD algérie",
         f"marketing digital {secteur} algérie succès",
     ]
 
+
 def run_strategist(brief: dict, research: dict = {}) -> dict:
     analyse_marche = research.get("analyse_marche", {})
     analyse_audience = research.get("analyse_audience", {})
     contexte_local = research.get("contexte_local", {})
 
-    # Multi-Query RAG — plusieurs requêtes pour enrichir
     queries = rewrite_query_strategist(brief)
     all_campagnes = []
     seen = set()
@@ -81,7 +89,13 @@ def run_strategist(brief: dict, research: dict = {}) -> dict:
                 seen.add(r["texte"])
                 all_campagnes.append(r["texte"][:300])
 
-    campagnes_similaires = "\n---\n".join(all_campagnes[:4])
+    query_social = f"engagement {brief.get('secteur', '')} {brief.get('cible', '')} algérie"
+    resultats_social = search(query_social, limit=2, categorie="social_engagement")
+    social_context = "\n".join([r["texte"][:300] for r in resultats_social])
+
+    query_ads = f"performance publicitaire {brief.get('secteur', '')} algérie"
+    resultats_ads = search(query_ads, limit=2, categorie="ads_performance")
+    ads_context = "\n".join([r["texte"][:300] for r in resultats_ads])
 
     context = {
         **brief,
@@ -93,42 +107,12 @@ def run_strategist(brief: dict, research: dict = {}) -> dict:
         "plateformes_recommandees": str(analyse_audience.get("plateformes_recommandees", [])),
         "contexte_local": str(contexte_local.get("specificites", "Non disponible")),
         "recommandations_strategiques": str(research.get("recommandations_strategiques", [])),
+        "social_context": social_context if social_context else "Données engagement non disponibles",
+        "ads_context": ads_context if ads_context else "Données performance non disponibles",
     }
 
     llm = get_llm(temperature=0.3)
     prompt = ChatPromptTemplate.from_template(STRATEGIST_PROMPT)
     chain = prompt | llm
     response = chain.invoke(context)
-
-    import json, re
-    content = response.content
-    content = re.sub(r'```json\s*', '', content)
-    content = re.sub(r'```\s*', '', content)
-    content = content.strip()
-    
-    # Tentative 1 — parsing direct
-    try:
-        start = content.index('{')
-        count = 0
-        end = start
-        for i, char in enumerate(content[start:], start):
-            if char == '{': count += 1
-            elif char == '}': count -= 1
-            if count == 0:
-                end = i
-                break
-        return json.loads(content[start:end+1])
-    except Exception:
-        pass
-    
-    # Tentative 2 — Self-correction (retry avec instruction)
-    try:
-        correction_prompt = f"Le texte suivant contient du JSON mal formaté. Extrais uniquement le JSON valide et retourne-le sans rien d'autre :\n{content}"
-        llm2 = get_llm(temperature=0.1)
-        response2 = llm2.invoke(correction_prompt)
-        content2 = response2.content.strip()
-        content2 = re.sub(r'```json\s*', '', content2)
-        content2 = re.sub(r'```\s*', '', content2).strip()
-        return json.loads(content2)
-    except Exception:
-        return {"erreur": "Format de réponse inattendu", "raw": content}
+    return parse_json_response(response.content, llm)

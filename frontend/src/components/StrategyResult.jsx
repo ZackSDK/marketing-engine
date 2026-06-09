@@ -1,4 +1,5 @@
 import { useState } from "react"
+import ChatBot from "./ChatBot"
 
 /* ══ Helpers ══ */
 const isObject = (v) => v && typeof v === "object" && !Array.isArray(v)
@@ -149,7 +150,7 @@ function Collapsible({ title, defaultOpen=false, children }) {
 /* ══════════════════════════════════════════
    MAIN
 ══════════════════════════════════════════ */
-export default function StrategyResult({ results, onReset, hideNewBriefButton = false }) {
+export default function StrategyResult({ results, brief = {}, onReset, hideNewBriefButton = false }) {
   const [exporting, setExporting] = useState(false)
 
   const isOldRecord = results && !results.strategy && results.positionnement
@@ -315,6 +316,7 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
   }
 
   return (
+    <>
     <div className="min-h-screen font-sans text-white pb-20">
       <MeshBackground />
       
@@ -420,7 +422,94 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
           )}
         </div>
 
-        {/* ══ 2. CANAUX ET DISTRIBUTION ══ */}
+        {/* ══ 2. ANALYSE DE MARCHÉ ══ */}
+        {(research.analyse_marche || research.analyse_audience || research.contexte_local || research.recommandations_strategiques) && (
+          <>
+            <SectionDivider label="Analyse de Marché" />
+            <div className="space-y-4">
+
+              {(research.analyse_marche?.opportunites || research.analyse_marche?.defis) && (
+                <Collapsible title="Opportunités & Défis" defaultOpen>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                    {research.analyse_marche?.opportunites && (
+                      <div>
+                        <CardLabel>Opportunités</CardLabel>
+                        <div className="bg-[#00dbe9]/5 border border-[#00dbe9]/15 rounded-xl p-4 mt-2">
+                          <SmartValue value={research.analyse_marche.opportunites} color="#00dbe9" />
+                        </div>
+                      </div>
+                    )}
+                    {research.analyse_marche?.defis && (
+                      <div>
+                        <CardLabel>Défis</CardLabel>
+                        <div className="bg-[#7000ff]/5 border border-[#7000ff]/15 rounded-xl p-4 mt-2">
+                          <SmartValue value={research.analyse_marche.defis} color="#d1bcff" />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </Collapsible>
+              )}
+
+              {research.analyse_marche?.tendances_secteur && (
+                <GlassCard>
+                  <CardLabel>Tendances du Secteur</CardLabel>
+                  <div className="mt-3">
+                    <SmartValue value={research.analyse_marche.tendances_secteur} />
+                  </div>
+                </GlassCard>
+              )}
+
+              {research.analyse_audience && (
+                <GlassCard>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {research.analyse_audience.profil_cible && (
+                      <div>
+                        <CardLabel>Profil de la Cible</CardLabel>
+                        <div className="mt-2">
+                          <SmartValue value={research.analyse_audience.profil_cible} />
+                        </div>
+                      </div>
+                    )}
+                    {research.analyse_audience.plateformes_recommandees && (
+                      <div>
+                        <CardLabel>Plateformes Recommandées</CardLabel>
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          {Array.isArray(research.analyse_audience.plateformes_recommandees)
+                            ? research.analyse_audience.plateformes_recommandees.map((p, i) => <Pill key={i} accent>{p}</Pill>)
+                            : <SmartValue value={research.analyse_audience.plateformes_recommandees} color="#00dbe9" />
+                          }
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </GlassCard>
+              )}
+
+              {(research.contexte_local || research.recommandations_strategiques) && (
+                <Collapsible title="Contexte Local & Recommandations">
+                  <div className="space-y-5 pt-2">
+                    {research.contexte_local && (
+                      <div>
+                        <CardLabel>Spécificités Locales</CardLabel>
+                        <SmartValue value={research.contexte_local.specificites || research.contexte_local} />
+                      </div>
+                    )}
+                    {research.recommandations_strategiques && (
+                      <div>
+                        <CardLabel>Recommandations Stratégiques</CardLabel>
+                        <SmartValue value={research.recommandations_strategiques} />
+                      </div>
+                    )}
+                  </div>
+                </Collapsible>
+              )}
+
+            </div>
+          </>
+        )}
+
+        {/* ══ 3. CANAUX ET DISTRIBUTION ══ */}
         {(channels.canaux_principaux || strategy.canaux) && (
           <>
             <SectionDivider label="Distribution" />
@@ -456,7 +545,7 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
           </>
         )}
 
-        {/* ══ 3. LIGNE ÉDITORIALE ══ */}
+        {/* ══ 4. LIGNE ÉDITORIALE ══ */}
         <SectionDivider label="Ligne Éditoriale" />
         <div className="space-y-4">
           <Collapsible title="Idées de contenu recommandées" defaultOpen>
@@ -474,7 +563,7 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
           )}
         </div>
 
-        {/* ══ 4. PLANNING ══ */}
+        {/* ══ 5. PLANNING ══ */}
         {((content_plan.plan_hebdomadaire && Object.keys(content_plan.plan_hebdomadaire).length > 0) || schedule.horaires_optimaux) && (
           <>
             <SectionDivider label="Planning de Publication" />
@@ -510,7 +599,7 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
           </>
         )}
 
-        {/* ══ 5. EXEMPLES DE CONTENU ══ */}
+        {/* ══ 6. EXEMPLES DE CONTENU ══ */}
         {content && Object.keys(content).length > 0 && (
           <>
             <SectionDivider label="Exemples Prêts à Poster" />
@@ -617,5 +706,17 @@ export default function StrategyResult({ results, onReset, hideNewBriefButton = 
       </div>
 
     </div>
+
+    <ChatBot
+      strategy={results?.strategy || {}}
+      brief={brief}
+      nomBusiness={
+        results?.nom_business ||
+        results?.strategy?.nom_business ||
+        brief?.nom_business ||
+        "votre business"
+      }
+    />
+    </>
   )
 }

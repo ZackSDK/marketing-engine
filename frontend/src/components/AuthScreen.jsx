@@ -62,7 +62,7 @@ function MeshBackground() {
   )
 }
 
-export default function AuthScreen({ onAuthSuccess }) {
+export default function AuthScreen({ onAuthSuccess, onBack }) {
   const [isLogin, setIsLogin] = useState(true)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -78,11 +78,13 @@ export default function AuthScreen({ onAuthSuccess }) {
       if (isLogin) {
         const data = await login(email, password)
         localStorage.setItem("token", data.access_token)
+        localStorage.setItem("userEmail", email)
         onAuthSuccess()
       } else {
         await register(email, password)
         const data = await login(email, password)
         localStorage.setItem("token", data.access_token)
+        localStorage.setItem("userEmail", email)
         onAuthSuccess()
       }
     } catch (err) {
@@ -100,6 +102,17 @@ export default function AuthScreen({ onAuthSuccess }) {
         <div className="w-full max-w-md">
           
           <div className="text-center mb-10">
+            {onBack && (
+              <button
+                onClick={onBack}
+                className="mb-6 inline-flex items-center gap-1 text-sm transition-colors"
+                style={{ color: "#546668", background: "none", border: "none", cursor: "pointer" }}
+                onMouseEnter={e => e.currentTarget.style.color = "#849495"}
+                onMouseLeave={e => e.currentTarget.style.color = "#546668"}
+              >
+                ← Retour
+              </button>
+            )}
             <p className="text-xs mb-4 uppercase tracking-widest" style={{ fontFamily: "'Space Grotesk', monospace", color: "#00dbe9", letterSpacing: "0.14em" }}>
               Marketing Engine DZ
             </p>

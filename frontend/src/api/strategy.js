@@ -113,3 +113,19 @@ export async function generateCampaign(brief) {
   if (!response.ok) throw new Error("Erreur serveur")
   return response.json()
 }
+
+export async function sendChatMessage(message, history, strategyContext, briefContext) {
+  const response = await fetch(`${API_URL}/api/chat`, {
+    method: "POST",
+    headers: getHeaders(),
+    body: JSON.stringify({
+      message,
+      conversation_history: history,
+      strategy_context: strategyContext,
+      brief_context: briefContext,
+    }),
+  })
+  if (!response.ok) throw new Error("Erreur chatbot")
+  const data = await response.json()
+  return data.response
+}

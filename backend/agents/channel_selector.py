@@ -1,6 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from core.llm import get_llm
 from core.vector_store import search
+from core.utils import parse_json_response
 
 CHANNEL_SELECTOR_PROMPT = """
 Tu es un expert en marketing digital algérien.
@@ -17,6 +18,12 @@ STRATÉGIE :
 
 DONNÉES RÉELLES SUR LES PLATEFORMES EN ALGÉRIE :
 {digital_context}
+
+PERFORMANCE PUBLICITAIRE PAR PLATEFORME :
+{ads_context}
+
+ENGAGEMENT RÉEL PAR SECTEUR :
+{social_context}
 
 Utilise ces données pour justifier tes choix de plateformes.
 
@@ -39,11 +46,18 @@ Réponds en JSON structuré avec exactement ce format :
 }}
 """
 
+
 def run_channel_selector(strategy: dict) -> dict:
-    # Cherche les données sur les plateformes algériennes
     query_digital = f"plateformes réseaux sociaux algérie {strategy.get('cible_detaillee', '')} {strategy.get('positionnement', '')}"
     resultats_digital = search(query_digital, limit=2, categorie="digital_comportement")
-    digital_context = "\n".join([r["texte"][:500]  for r in resultats_digital])
+    digital_context = "\n".join([r["texte"][:500] for r in resultats_digital])
+
+    query_canaux = f"performance publicité {strategy.get('positionnement', '')} {strategy.get('angle_marketing', '')}"
+    resultats_ads = search(query_canaux, limit=3, categorie="ads_performance")
+    ads_context = "\n".join([r["texte"][:300] for r in resultats_ads])
+
+    resultats_social = search(query_canaux, limit=2, categorie="social_engagement")
+    social_context = "\n".join([r["texte"][:300] for r in resultats_social])
 
     context = {
         "positionnement": strategy.get("positionnement", ""),
@@ -51,43 +65,12 @@ def run_channel_selector(strategy: dict) -> dict:
         "angle_marketing": strategy.get("angle_marketing", ""),
         "budget_repartition": str(strategy.get("budget_repartition", "")),
         "digital_context": digital_context if digital_context else "Utilise tes connaissances sur les plateformes algériennes",
+        "ads_context": ads_context if ads_context else "Données performance non disponibles",
+        "social_context": social_context if social_context else "Données engagement non disponibles",
     }
 
     llm = get_llm(temperature=0.3)
     prompt = ChatPromptTemplate.from_template(CHANNEL_SELECTOR_PROMPT)
     chain = prompt | llm
-
     response = chain.invoke(context)
-
-    import json, re
-    content = response.content
-    content = re.sub(r'```json\s*', '', content)
-    content = re.sub(r'```\s*', '', content)
-    content = content.strip()
-    
-    # Tentative 1 — parsing direct
-    try:
-        start = content.index('{')
-        count = 0
-        end = start
-        for i, char in enumerate(content[start:], start):
-            if char == '{': count += 1
-            elif char == '}': count -= 1
-            if count == 0:
-                end = i
-                break
-        return json.loads(content[start:end+1])
-    except Exception:
-        pass
-    
-    # Tentative 2 — Self-correction (retry avec instruction)
-    try:
-        correction_prompt = f"Le texte suivant contient du JSON mal formaté. Extrais uniquement le JSON valide et retourne-le sans rien d'autre :\n{content}"
-        llm2 = get_llm(temperature=0.1)
-        response2 = llm2.invoke(correction_prompt)
-        content2 = response2.content.strip()
-        content2 = re.sub(r'```json\s*', '', content2)
-        content2 = re.sub(r'```\s*', '', content2).strip()
-        return json.loads(content2)
-    except Exception:
-        return {"erreur": "Format de réponse inattendu", "raw": content}
+    return parse_json_response(response.content, llm)

@@ -73,6 +73,7 @@ export default function HistoryScreen({ onBack }) {
         </button>
         <StrategyResult
           results={results}
+          brief={selectedBrief}
           onReset={() => setSelectedBrief(null)}
           hideNewBriefButton={true}
         />

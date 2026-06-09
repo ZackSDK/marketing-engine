@@ -172,11 +172,24 @@ function OrbitalLoader({ step }) {
 /* ══════════════════════════════════════════
    MAIN COMPONENT
 ══════════════════════════════════════════ */
+const validateForm = (data) => {
+  const errors = []
+  if (!data.secteur) errors.push("Le secteur est obligatoire")
+  if (!data.nom_business) errors.push("Le nom du business est obligatoire")
+  if (!data.ville) errors.push("La ville est obligatoire")
+  if (!data.cible) errors.push("La cible est obligatoire")
+  if (!data.budget || data.budget < 1000) errors.push("Le budget minimum est 1000 DZD")
+  if (!data.objectif) errors.push("L'objectif est obligatoire")
+  return errors
+}
+
 export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
+  const [formErrors, setFormErrors] = useState([])
+
   const handleSubmit = (e) => {
     e.preventDefault()
     const form = e.target
-    onSubmit({
+    const data = {
       secteur: form.secteur.value,
       nom_business: form.nom_business.value,
       type_business: form.type_business.value,
@@ -189,7 +202,14 @@ export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
       situation: form.situation.value,
       reseaux_existants: form.reseaux_existants.value,
       description: form.description.value,
-    })
+    }
+    const errors = validateForm(data)
+    if (errors.length > 0) {
+      setFormErrors(errors)
+      return
+    }
+    setFormErrors([])
+    onSubmit(data)
   }
 
   if (loading) return <OrbitalLoader step={loadingStep} />
@@ -379,6 +399,14 @@ export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
 
               {/* Divider */}
               <div className="h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
+
+              {formErrors.length > 0 && (
+                <div style={{ background: "rgba(255,60,60,0.08)", border: "1px solid rgba(255,60,60,0.2)", borderRadius: "10px", padding: "12px 16px" }}>
+                  {formErrors.map((err, i) => (
+                    <p key={i} className="text-sm" style={{ color: "#ff6b6b", fontFamily: "'Space Grotesk', monospace" }}>• {err}</p>
+                  ))}
+                </div>
+              )}
 
               <button type="submit" className="btn-primary">
                 Générer la stratégie →

@@ -7,6 +7,7 @@ from agents.copywriter import run_copywriter
 from agents.channel_selector import run_channel_selector
 from agents.content_planner import run_content_planner
 from agents.scheduler import run_scheduler
+from agents.chatbot import run_chatbot
 from core.database import get_db
 from core.crud import create_brief, get_all_briefs, update_full_strategy
 from core.models import User, Brief as BriefModel
@@ -48,6 +49,12 @@ class FullStrategyInput(BaseModel):
 
 class ResearchInput(BaseModel):
     brief: dict
+
+class ChatInput(BaseModel):
+    message: str
+    conversation_history: list = []
+    strategy_context: dict = {}
+    brief_context: dict = {}
 
 # Route 1 — Stratégie
 @router.post("/strategy")
@@ -106,7 +113,11 @@ def get_history(db: Session = Depends(get_db), current_user: User = Depends(get_
         "briefs": [
             {
                 "id": b.id,
-                "nom_business": (b.full_strategy or {}).get("nom_business") or b.secteur,
+                "nom_business": (
+                    (b.full_strategy or {}).get("nom_business") or
+                    (b.full_strategy or {}).get("brief", {}).get("nom_business") or
+                    b.secteur
+                ),
                 "secteur": b.secteur,
                 "ville": b.ville,
                 "cible": b.cible,
@@ -119,6 +130,19 @@ def get_history(db: Session = Depends(get_db), current_user: User = Depends(get_
             for b in briefs
         ]
     }
+
+@router.post("/chat")
+async def chat(input: ChatInput, _current_user: User = Depends(get_current_user)):
+    try:
+        result = run_chatbot(
+            message=input.message,
+            history=input.conversation_history,
+            strategy=input.strategy_context,
+            brief=input.brief_context,
+        )
+        return {"success": True, "response": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/research")
 async def generate_research(input: ResearchInput):
@@ -163,7 +187,13 @@ async def generate_campaign(brief: Brief, db: Session = Depends(get_db), current
         channels = run_channel_selector(strategy)
         content_plan = run_content_planner(strategy, channels)
         schedule = run_scheduler(content_plan, channels, strategy)
-        content = run_copywriter(strategy)
+        # Enrichir la stratégie avec les champs du brief avant le copywriter
+        strategy_for_copy = {
+            **strategy,
+            "nom_business": brief_dict.get("nom_business", ""),
+            "produits": brief_dict.get("produits", ""),
+        }
+        content = run_copywriter(strategy_for_copy)
         
         full_strategy = {
             "nom_business": brief_dict.get("nom_business", ""),
