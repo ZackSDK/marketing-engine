@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 
+
 // ── Particles canvas ──────────────────────────────────────────────
 function ParticlesCanvas() {
   const ref = useRef(null)
@@ -250,7 +251,7 @@ function ChatPreview() {
 const TESTIMONIALS = [
   {
     name: "Karim B.", role: "Restaurateur, Oran", avatar: "K",
-    text: "En 2 mois, mes réservations ont doublé. La stratégie était parfaitement adaptée à mon quartier et à ma clientèle. Marketing Engine DZ comprend vraiment le marché algérien.",
+    text: "En 2 mois, mes réservations ont doublé. La stratégie était parfaitement adaptée à mon quartier et à ma clientèle. MIRA comprend vraiment le marché algérien.",
   },
   {
     name: "Yasmine D.", role: "Boutique Mode, Alger", avatar: "Y",
@@ -326,6 +327,28 @@ export default function LandingPage({ onStart }) {
         .lp-price:hover { transform:scale(1.02) !important; }
         .lp-cta-primary:hover { transform:translateY(-2px) !important; box-shadow:0 8px 30px rgba(0,219,233,0.4),0 4px 20px rgba(112,0,255,0.3) !important; }
         .lp-cta-secondary:hover { background:rgba(255,255,255,0.08) !important; }
+
+        .mira-scene { width:100%; min-height:320px; background:transparent; display:flex; align-items:center; justify-content:center; position:relative; overflow:visible; }
+        .mira-glow-ring { position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle,rgba(20,100,255,0.10) 0%,transparent 70%); animation:mira-pulse 3s ease-in-out infinite; }
+        @keyframes mira-pulse { 0%,100%{opacity:0.5;transform:scale(0.9)} 50%{opacity:1;transform:scale(1.1)} }
+        .mira-star { position:absolute; bottom:20px; right:24px; color:#4a80b0; font-size:14px; animation:mira-twinkle 2.5s ease-in-out infinite; }
+        @keyframes mira-twinkle { 0%,100%{opacity:0.3} 50%{opacity:1} }
+        .mira-logo-group { transform-origin:60px 45px; animation:mira-logoIn 1.2s cubic-bezier(0.22,1,0.36,1) forwards; opacity:0; }
+        @keyframes mira-logoIn { 0%{opacity:0;transform:scale(0.4) rotate(-8deg)} 60%{opacity:1;transform:scale(1.08) rotate(2deg)} 100%{opacity:1;transform:scale(1) rotate(0deg)} }
+        .mira-face-ll { animation:mira-faceIn 0.6s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+        .mira-face-ld { animation:mira-faceIn 0.6s 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+        .mira-face-rd { animation:mira-faceIn 0.6s 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+        .mira-face-rl { animation:mira-faceIn 0.6s 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+        .mira-face-cp { animation:mira-faceIn 0.5s 0.75s cubic-bezier(0.22,1,0.36,1) both; }
+        .mira-face-hl { animation:mira-faceIn 0.4s 0.85s ease both; }
+        .mira-face-hr { animation:mira-faceIn 0.4s 0.9s ease both; }
+        .mira-face-wave { animation:mira-waveIn 0.6s 1s ease both; }
+        .mira-face-sheen { animation:mira-sheenIn 0.5s 1.1s ease both; }
+        @keyframes mira-faceIn { from{opacity:0;transform:scale(0.7)} to{opacity:1;transform:scale(1)} }
+        @keyframes mira-waveIn { from{opacity:0;stroke-dashoffset:120} to{opacity:1;stroke-dashoffset:0} }
+        @keyframes mira-sheenIn { from{opacity:0} to{opacity:0.6} }
+        .mira-float-group { animation:mira-float 4s 1.5s ease-in-out infinite; transform-origin:60px 45px; }
+        @keyframes mira-float { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-6px)} }
       `}</style>
 
       {/* ── NAVBAR ──────────────────────────────────────────────── */}
@@ -333,11 +356,25 @@ export default function LandingPage({ onStart }) {
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4"
         style={{ background: "rgba(11,19,38,0.88)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}
       >
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "linear-gradient(135deg, #00dbe9, #7000ff)" }}>
-            <span style={{ color: "#fff", fontSize: "12px", fontWeight: 800 }}>M</span>
-          </div>
-          <span className="font-bold text-sm" style={{ color: "#dae2fd" }}>Marketing Engine DZ</span>
+        <div className="flex items-center">
+          <svg viewBox="0 0 120 90" width="44" height="33" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible" }}>
+            <defs>
+              <linearGradient id="navGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#a8d8ff"/><stop offset="100%" stopColor="#1a6fff"/></linearGradient>
+              <linearGradient id="navGD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#60b8ff"/><stop offset="60%" stopColor="#1a8fff"/><stop offset="100%" stopColor="#00d4ff"/></linearGradient>
+              <linearGradient id="navGC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3090ff"/><stop offset="100%" stopColor="#0050d0"/></linearGradient>
+              <linearGradient id="navGH" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#d0eeff"/><stop offset="100%" stopColor="#70b8ff"/></linearGradient>
+              <filter id="navGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g className="mira-float-group" filter="url(#navGlow)">
+              <polygon points="10,75 10,18 24,18 24,65" fill="url(#navGL)" opacity="0.88"/>
+              <polygon points="10,18 24,18 57,52 50,62" fill="url(#navGD)" opacity="0.92"/>
+              <polygon points="110,18 96,18 63,52 70,62" fill="url(#navGD)" opacity="0.92"/>
+              <polygon points="110,75 110,18 96,18 96,65" fill="url(#navGL)" opacity="0.88"/>
+              <polygon points="50,62 57,52 60,58 63,52 70,62 60,76" fill="url(#navGC)" opacity="0.80"/>
+              <polygon points="10,18 17,11 24,18" fill="url(#navGH)" opacity="0.75"/>
+              <polygon points="110,18 103,11 96,18" fill="url(#navGH)" opacity="0.75"/>
+            </g>
+          </svg>
         </div>
         <div className="hidden md:flex items-center gap-6">
           {[["Fonctionnalités", () => document.getElementById("lp-features")?.scrollIntoView({ behavior: "smooth" })],
@@ -364,10 +401,52 @@ export default function LandingPage({ onStart }) {
         <div className="absolute rounded-full blur-3xl" style={{ width: "400px", height: "400px", background: "radial-gradient(circle,#7000ff 0%,transparent 70%)", bottom: 0, right: "-80px", opacity: 0.1, animation: "lp-orb2 28s ease-in-out infinite" }} />
 
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 text-sm font-medium"
-            style={{ background: "rgba(0,219,233,0.08)", border: "1px solid rgba(0,219,233,0.2)", color: "#00dbe9" }}>
-            🇩🇿 Conçu pour l'Algérie
+          {/* Hero scene */}
+          <div className="mira-scene mb-3">
+            <div className="mira-glow-ring" />
+            <div className="mira-star">✦</div>
+            <svg viewBox="0 0 120 90" width="220" height="165" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible" }}>
+              <defs>
+                <linearGradient id="gLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#a8d8ff"/>
+                  <stop offset="100%" stopColor="#1a6fff"/>
+                </linearGradient>
+                <linearGradient id="gDiag" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#60b8ff"/>
+                  <stop offset="60%" stopColor="#1a8fff"/>
+                  <stop offset="100%" stopColor="#00d4ff"/>
+                </linearGradient>
+                <linearGradient id="gCenter" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#3090ff"/>
+                  <stop offset="100%" stopColor="#0050d0"/>
+                </linearGradient>
+                <linearGradient id="gHighlight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#d0eeff"/>
+                  <stop offset="100%" stopColor="#70b8ff"/>
+                </linearGradient>
+                <filter id="miraGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g className="mira-float-group">
+                <g className="mira-logo-group" filter="url(#miraGlow)">
+                  <polygon className="mira-face-ll" points="10,75 10,18 24,18 24,65" fill="url(#gLeft)" opacity="0.88"/>
+                  <polygon className="mira-face-ld" points="10,18 24,18 57,52 50,62" fill="url(#gDiag)" opacity="0.92"/>
+                  <polygon className="mira-face-rd" points="110,18 96,18 63,52 70,62" fill="url(#gDiag)" opacity="0.92"/>
+                  <polygon className="mira-face-rl" points="110,75 110,18 96,18 96,65" fill="url(#gLeft)" opacity="0.88"/>
+                  <polygon className="mira-face-cp" points="50,62 57,52 60,58 63,52 70,62 60,76" fill="url(#gCenter)" opacity="0.80"/>
+                  <polygon className="mira-face-hl" points="10,18 17,11 24,18" fill="url(#gHighlight)" opacity="0.75"/>
+                  <polygon className="mira-face-hr" points="110,18 103,11 96,18" fill="url(#gHighlight)" opacity="0.75"/>
+                  <path className="mira-face-wave"
+                    d="M24 42 Q40 28 57 42 Q68 52 80 38 Q90 28 96 42"
+                    fill="none" stroke="rgba(200,235,255,0.55)" strokeWidth="1.8"
+                    strokeLinecap="round" strokeDasharray="120" strokeDashoffset="0"/>
+                  <line className="mira-face-sheen" x1="10" y1="18" x2="24" y2="18" stroke="rgba(220,245,255,0.7)" strokeWidth="1"/>
+                  <line className="mira-face-sheen" x1="96" y1="18" x2="110" y2="18" stroke="rgba(220,245,255,0.7)" strokeWidth="1"/>
+                </g>
+              </g>
+            </svg>
           </div>
 
           {/* Title */}
@@ -662,11 +741,25 @@ export default function LandingPage({ onStart }) {
       <footer className="px-6 py-12" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="max-w-5xl mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "linear-gradient(135deg, #00dbe9, #7000ff)" }}>
-                <span style={{ color: "#fff", fontSize: "12px", fontWeight: 800 }}>M</span>
-              </div>
-              <span className="font-bold text-sm" style={{ color: "#dae2fd" }}>Marketing Engine DZ</span>
+            <div className="flex items-center">
+              <svg viewBox="0 0 120 90" width="44" height="33" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible" }}>
+                <defs>
+                  <linearGradient id="ftGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#a8d8ff"/><stop offset="100%" stopColor="#1a6fff"/></linearGradient>
+                  <linearGradient id="ftGD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#60b8ff"/><stop offset="60%" stopColor="#1a8fff"/><stop offset="100%" stopColor="#00d4ff"/></linearGradient>
+                  <linearGradient id="ftGC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3090ff"/><stop offset="100%" stopColor="#0050d0"/></linearGradient>
+                  <linearGradient id="ftGH" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#d0eeff"/><stop offset="100%" stopColor="#70b8ff"/></linearGradient>
+                  <filter id="ftGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <g className="mira-float-group" filter="url(#ftGlow)">
+                  <polygon points="10,75 10,18 24,18 24,65" fill="url(#ftGL)" opacity="0.88"/>
+                  <polygon points="10,18 24,18 57,52 50,62" fill="url(#ftGD)" opacity="0.92"/>
+                  <polygon points="110,18 96,18 63,52 70,62" fill="url(#ftGD)" opacity="0.92"/>
+                  <polygon points="110,75 110,18 96,18 96,65" fill="url(#ftGL)" opacity="0.88"/>
+                  <polygon points="50,62 57,52 60,58 63,52 70,62 60,76" fill="url(#ftGC)" opacity="0.80"/>
+                  <polygon points="10,18 17,11 24,18" fill="url(#ftGH)" opacity="0.75"/>
+                  <polygon points="110,18 103,11 96,18" fill="url(#ftGH)" opacity="0.75"/>
+                </g>
+              </svg>
             </div>
             <div className="flex gap-6">
               {["Accueil", "Fonctionnalités", "Tarifs", "Contact"].map(l => (
@@ -681,7 +774,7 @@ export default function LandingPage({ onStart }) {
             <div className="text-sm" style={{ color: "#546668" }}>Fait avec ❤️ à Oran, Algérie 🇩🇿</div>
           </div>
           <div className="text-center mt-8 text-xs" style={{ color: "#3b494b" }}>
-            © 2026 Marketing Engine DZ. Tous droits réservés.
+            © 2026 MIRA. Tous droits réservés.
           </div>
         </div>
       </footer>

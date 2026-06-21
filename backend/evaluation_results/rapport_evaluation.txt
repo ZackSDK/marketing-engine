@@ -1,0 +1,692 @@
+══════════════════════════════════════════════════════════════════════════════
+
+          SYSTÈME MULTI-AGENTS DE GÉNÉRATION DE CAMPAGNES MARKETING
+               RAPPORT D'ÉVALUATION SCIENTIFIQUE — MÉMOIRE DE MASTER
+
+  Date d'évaluation   : 2026-06-16 16:10:18
+  Version du script   : 1.0.0
+  LLM évalué          : mistral-large-latest
+  Modèle d'embedding  : paraphrase-multilingual-MiniLM-L12-v2 (dim=384)
+  Base vectorielle    : Qdrant Cloud (collection : marketing_dz)
+  Scénarios testés    : 22 / 22
+  Scénarios réussis   : 22
+  Scénarios échoués   : 0
+
+══════════════════════════════════════════════════════════════════════════════
+
+==============================================================================
+  SECTION 1 — INTRODUCTION
+==============================================================================
+
+1.1  Description du projet
+────────────────────────────────────────
+
+     Ce rapport présente l'évaluation scientifique d'un système multi-agents
+     conçu pour la génération automatique de campagnes marketing complètes
+     adaptées au marché algérien.
+
+     Le système intègre six agents spécialisés orchestrés séquentiellement,
+     enrichis par un système de Retrieval-Augmented Generation (RAG) indexant
+     des données réelles sur le comportement digital, la performance publicitaire
+     et les tendances du marché algérien.
+
+1.2  Objectifs de l'évaluation
+────────────────────────────────────────
+
+     (a) Mesurer la fiabilité opérationnelle du pipeline multi-agents
+     (b) Quantifier la pertinence sémantique des campagnes par rapport aux
+         briefs utilisateurs
+     (c) Évaluer la cohérence logique interne des campagnes générées
+     (d) Vérifier l'exhaustivité des composants de la campagne
+     (e) Caractériser les performances temporelles du système
+
+1.3  Méthodologie d'évaluation
+────────────────────────────────────────
+
+     L'évaluation repose sur cinq métriques complémentaires :
+       M1 — Taux de Succès        (Success Rate)
+       M2 — Pertinence Sémantique (Semantic Relevance — Cosine Similarity)
+       M3 — Score de Cohérence    (LLM-as-a-Judge — Mistral Large)
+       M4 — Score de Complétude   (Completeness Score)
+       M5 — Temps de Réponse      (Response Time)
+
+     Le benchmark comprend 22 scénarios couvrant des secteurs d'activité
+     diversifiés du tissu économique algérien.
+
+
+==============================================================================
+  SECTION 2 — ANALYSE DE L'ARCHITECTURE DU SYSTÈME
+==============================================================================
+
+2.1  Vue d'ensemble
+────────────────────────────────────────
+
+     Le système est une application web full-stack composée d'un backend
+     FastAPI (Python 3.12) et d'un frontend React/TypeScript. La logique
+     multi-agents est entièrement côté serveur.
+
+     Technologies principales :
+       • Langage          : Python 3.12
+       • Framework API    : FastAPI
+       • Orchestration    : LangChain (ChatPromptTemplate | LLM)
+       • LLM              : Mistral Large (mistral-large-latest)
+       • Base vectorielle : Qdrant Cloud
+       • Embedding        : SentenceTransformer paraphrase-multilingual-MiniLM-L12-v2
+       • Base de données  : PostgreSQL via NeonDB (SQLAlchemy ORM)
+
+2.2  Description des agents
+────────────────────────────────────────
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  Agent #1 — RESEARCHER  (run_researcher)                            │
+  │  Fichier  : backend/agents/researcher.py                            │
+  │  Rôle     : Analyste de marché — collecte le contexte avant tout    │
+  │  Entrée   : brief utilisateur                                       │
+  │  RAG      : macro_economie, digital_comportement, campagne_reelle   │
+  │  Sortie   : analyse_marche, analyse_audience, contexte_local,       │
+  │             recommandations_strategiques                            │
+  │  Temp LLM : 0.2 (déterministe — données factuelles)                │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  Agent #2 — STRATEGIST  (run_strategist)                            │
+  │  Fichier  : backend/agents/strategist.py                            │
+  │  Rôle     : Élabore la stratégie marketing personnalisée            │
+  │  Entrée   : brief + résultats Researcher                            │
+  │  RAG      : campagne_reelle, social_engagement, ads_performance     │
+  │  Sortie   : positionnement, angle_marketing, canaux, timing, ton,   │
+  │             idees_contenu, budget_repartition                       │
+  │  Temp LLM : 0.3 (balance créativité / précision)                   │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  Agent #3 — CHANNEL SELECTOR  (run_channel_selector)               │
+  │  Fichier  : backend/agents/channel_selector.py                     │
+  │  Rôle     : Sélectionne les canaux de communication optimaux       │
+  │  Entrée   : stratégie                                               │
+  │  RAG      : digital_comportement, ads_performance, social_engagement│
+  │  Sortie   : canaux_principaux, canaux_secondaires, justification,   │
+  │             budget_par_canal                                        │
+  │  Temp LLM : 0.3                                                    │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  Agent #4 — CONTENT PLANNER  (run_content_planner)                 │
+  │  Fichier  : backend/agents/content_planner.py                      │
+  │  Rôle     : Crée le plan de contenu hebdomadaire                   │
+  │  Entrée   : stratégie + canaux                                     │
+  │  RAG      : digital_comportement, content_templates, social_engage. │
+  │  Sortie   : plan_hebdomadaire, types_contenu, formats_recommandes, │
+  │             themes_contenu, nombre_publications_semaine            │
+  │  Temp LLM : 0.4 (plus créatif pour le contenu)                    │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  Agent #5 — SCHEDULER  (run_scheduler)                             │
+  │  Fichier  : backend/agents/scheduler.py                            │
+  │  Rôle     : Optimise le calendrier de publication                  │
+  │  Entrée   : plan de contenu + canaux + stratégie                   │
+  │  RAG      : digital_comportement, tendances_marche, social_engage. │
+  │  Sortie   : horaires_optimaux, jours_optimaux, calendrier_semaine, │
+  │             conseils_timing, evenements_importants                 │
+  │  Temp LLM : 0.2 (données temporelles — précision requise)          │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  Agent #6 — COPYWRITER  (run_copywriter)                           │
+  │  Fichier  : backend/agents/copywriter.py                           │
+  │  Rôle     : Génère les contenus marketing en Darija/Français       │
+  │  Entrée   : stratégie enrichie avec nom_business et produits        │
+  │  RAG      : darija_lexique, content_templates                      │
+  │  Sortie   : facebook_post, tiktok_script, whatsapp_message         │
+  │  Temp LLM : 0.7 (haute créativité pour le copywriting)             │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  [CHATBOT — DALI] — Agent optionnel hors pipeline principal
+  Rôle    : Assistant conversationnel post-génération
+  Méthode : LangChain messages list (System + History + Human)
+  Langue  : Darija / Français (bilingue natif)
+
+2.3  Diagramme de flux du pipeline
+────────────────────────────────────────
+
+  Utilisateur                                                          Système
+  ──────────                                                           ───────
+  Brief (secteur, cible,                                               
+  budget, objectif, ...)  ──────►  [1. RESEARCHER]
+                                        │ analyse_marche
+                                        │ analyse_audience
+                                        ▼
+                                   [2. STRATEGIST]
+                                        │ positionnement
+                                        │ angle_marketing
+                                        │ canaux, timing, ton
+                                        ▼
+                                   [3. CHANNEL SELECTOR]
+                                        │ canaux_principaux
+                                        │ budget_par_canal
+                                        ▼
+                                   [4. CONTENT PLANNER]
+                                        │ plan_hebdomadaire
+                                        │ formats, thèmes
+                                        ▼
+                                   [5. SCHEDULER]
+                                        │ horaires_optimaux
+                                        │ calendrier_semaine
+                                        ▼
+                                   [6. COPYWRITER]
+                                        │ facebook_post
+                                        │ tiktok_script
+                                        │ whatsapp_message
+                                        ▼
+  ◄─────────────────────────────────  Campagne Complète
+
+  RAG (Qdrant) ──► TOUTES les étapes (9 catégories de données)
+
+2.4  Sources de données du corpus RAG
+────────────────────────────────────────
+
+  Catégorie              │ Source                  │ Volume
+  ─────────────────────────────────────────────────────────────
+  macro_economie         │ Banque Mondiale 2024    │ 2 points
+  digital_comportement   │ DataReportal 2025       │ 8 points
+  campagne_reelle        │ Dataset propriétaire    │ 500 points
+  social_engagement      │ Données algériennes     │ 1 000 points
+  ads_performance        │ Données marché algérien │ 1 000 points
+  tendances_marche       │ Google Trends Algérie   │ ~50 points
+  darija_lexique         │ Lexique + MSAC Sentiment│ ~200 points
+  content_templates      │ Templates par plateforme│ ~30 points
+  ─────────────────────────────────────────────────────────────
+  TOTAL                  │                         │ ~2 790 points
+
+2.5  Mécanisme de récupération (Retrieval)
+────────────────────────────────────────
+
+  Étape 1 — Query Rewriting  : reformulation contextuelle de la requête
+  Étape 2 — Embedding        : SentenceTransformer (384 dimensions)
+  Étape 3 — Recherche Qdrant : similarité cosinus avec filtre par catégorie
+  Étape 4 — Reranking        : tri décroissant par score de similarité
+  Étape 5 — Injection        : contexte injecté dans le prompt LLM
+
+  Mécanisme d'auto-correction (Self-Correction) :
+  → Si le JSON généré est malformé, le système invoque le LLM une seconde
+    fois avec une instruction de correction explicite (température 0.1).
+  → En cas d'échec persistant, un fallback structurel est retourné.
+
+
+==============================================================================
+  SECTION 3 — MÉTRIQUES D'ÉVALUATION : DÉFINITIONS FORMELLES
+==============================================================================
+
+3.1  M1 — Taux de Succès (Success Rate)
+────────────────────────────────────────
+
+  Définition :
+     Proportion de campagnes générées satisfaisant l'ensemble des critères
+     de validité structurelle définis a priori.
+
+  Formule :
+     SR = (1/N) × Σᵢ V(cᵢ)
+     où V(cᵢ) = 1 si la campagne cᵢ est valide, 0 sinon
+
+  Critères de validité V(c) :
+     (a) Aucune exception Python levée pendant l'exécution
+     (b) Aucune clé 'erreur' dans les sections research, strategy, channels,
+         content_plan, schedule, content
+     (c) Présence et non-vacuité de 6 champs obligatoires représentatifs :
+         research.analyse_marche, strategy.positionnement,
+         channels.canaux_principaux, content_plan.plan_hebdomadaire,
+         schedule.horaires_optimaux, content.facebook_post
+
+  Justification académique :
+     Le taux de succès est une métrique fondamentale de fiabilité systémique.
+     Dans les systèmes multi-agents, les erreurs en cascade (où l'échec d'un
+     agent invalide toute la sortie) nécessitent une validation holiste.
+
+  Limites :
+     Binaire — ne distingue pas les degrés de qualité entre campagnes valides.
+
+────────────────────────────────────────────────────────────
+
+3.2  M2 — Pertinence Sémantique (Semantic Relevance)
+────────────────────────────────────────
+
+  Définition :
+     Degré de similarité sémantique entre la représentation vectorielle
+     du brief utilisateur et celle de la campagne générée.
+
+  Formule :
+     SemRel = cos_sim(ε(T_brief), ε(T_campagne))
+     cos_sim(u,v) = (u·v) / (‖u‖ × ‖v‖)
+     ε : paraphrase-multilingual-MiniLM-L12-v2 → ℝ³⁸⁴
+
+  Construction de T_brief :
+     Concaténation de : secteur, nom_business, cible, objectif, produits, ville
+
+  Construction de T_campagne :
+     Concaténation de : positionnement, cible_detaillee, angle_marketing,
+     canaux_principaux, tendances_secteur, themes_contenu, extrait facebook_post
+
+  Justification académique :
+     Inspirée des travaux sur l'évaluation de la génération de texte (Reimers &
+     Gurevych 2019, SBERT). La similarité cosinus dans un espace d'embedding
+     multilingue permet une comparaison sémantique indépendante du vocabulaire
+     exact, particulièrement pertinente pour un contexte Darija/Français.
+
+  Limites :
+     Un score élevé garantit la cohérence thématique mais pas la pertinence
+     stratégique ni la qualité créative du contenu.
+
+────────────────────────────────────────────────────────────
+
+3.3  M3 — Score de Cohérence (Coherence Score — LLM-as-a-Judge)
+────────────────────────────────────────
+
+  Définition :
+     Mesure de la consistance logique interne entre les sections de la campagne,
+     évaluée par un modèle de langage jouant le rôle de juge expert.
+
+  Formule :
+     Coh = note_juge / 10
+     note_juge ∈ {1, 2, ..., 10} attribuée par Mistral Large (temp=0.1)
+
+  Éléments évalués par le juge :
+     • Alignement cible / positionnement
+     • Cohérence positionnement / canaux sélectionnés
+     • Adéquation ton / cible démographique
+     • Pertinence du contenu généré par rapport à l'angle marketing
+     • Cohérence thèmes / plan hebdomadaire
+
+  Justification académique :
+     Le paradigme LLM-as-a-Judge (Zheng et al., 2023 — MT-Bench) a démontré
+     une corrélation élevée avec les jugements humains pour l'évaluation de
+     textes génératifs. L'utilisation d'un prompt structuré avec échelle
+     annotée réduit la variance inter-évaluations.
+
+  Limites :
+     Potentiel biais de favoritisme du modèle envers son propre style de
+     génération (self-preference bias). Température 0.1 pour minimiser
+     la variance de la note.
+
+────────────────────────────────────────────────────────────
+
+3.4  M4 — Score de Complétude (Completeness Score)
+────────────────────────────────────────
+
+  Définition :
+     Proportion des 34 composants attendus effectivement présents
+     et non-vides dans la campagne générée.
+
+  Formule :
+     Comp = |{e ∈ E | présent(e) ∧ non_vide(e)}| / |E|
+     |E| = 34 composants (7+8+4+5+4+6)
+
+  Décomposition par section :
+     research      :  7 composants (opportunites, defis, tendances_secteur,
+                                    profil_cible, plateformes, specificites,
+                                    recommandations)
+     strategy      :  8 composants (positionnement, cible_detaillee,
+                                    angle_marketing, canaux, timing, ton,
+                                    idees_contenu, budget_repartition)
+     channels      :  4 composants (canaux_principaux, canaux_secondaires,
+                                    justification, budget_par_canal)
+     content_plan  :  5 composants (plan_hebdomadaire, types_contenu,
+                                    nombre_publications, formats, themes)
+     schedule      :  4 composants (horaires_optimaux, jours_optimaux,
+                                    calendrier_semaine, conseils_timing)
+     content       :  6 composants (facebook_post.texte, facebook_post.hashtags,
+                                    tiktok_script.hook, tiktok_script.contenu,
+                                    tiktok_script.cta, whatsapp_message.texte)
+
+  Justification académique :
+     Inspirée de la métrique ROUGE-L et des approches de vérification
+     de complétude dans les systèmes de génération de documents structurés.
+     Particulièrement adaptée aux systèmes multi-agents où chaque agent
+     est responsable d'un sous-ensemble de composants.
+
+  Limites :
+     Ne vérifie pas la qualité du contenu de chaque composant,
+     seulement sa présence et sa non-vacuité.
+
+────────────────────────────────────────────────────────────
+
+3.5  M5 — Temps de Réponse (Response Time)
+────────────────────────────────────────
+
+  Définition :
+     Durée totale d'exécution du pipeline complet des 6 agents.
+
+  Formule :
+     RT = T_fin − T_début  (en secondes)
+     T_début : timestamp avant run_researcher()
+     T_fin   : timestamp après run_copywriter()
+
+  Inclut :
+     • 6 appels API Mistral Large
+     • 6×3 = 18 recherches Qdrant (en moyenne)
+     • Calcul des embeddings (SentenceTransformer local)
+     • Mécanisme d'auto-correction si JSON malformé
+
+  Justification académique :
+     La latence est une contrainte non-fonctionnelle critique pour l'adoption
+     des systèmes IA en production. Une expérience utilisateur acceptable
+     pour ce type de tâche se situe généralement sous 120 secondes.
+
+  Limites :
+     Dépend fortement de la charge des API externes (Mistral, Qdrant)
+     et de la connectivité réseau. Non reproductible de façon identique.
+
+
+==============================================================================
+  SECTION 4 — DISPOSITIF EXPÉRIMENTAL
+==============================================================================
+
+4.1  Environnement matériel et logiciel
+────────────────────────────────────────
+
+  Système d'exploitation  : Windows 11 Pro (10.0.26200)
+  Date d'expérimentation  : 2026-06-16 16:10:18
+  Langage                 : Python 3.12
+  Framework               : FastAPI + LangChain + SentenceTransformers
+  LLM                     : mistral-large-latest (Mistral AI API)
+  Modèle d'embedding      : paraphrase-multilingual-MiniLM-L12-v2
+  Base vectorielle        : Qdrant Cloud (EU Central)
+  Base de données         : PostgreSQL / NeonDB
+
+4.2  Jeu de données de test
+────────────────────────────────────────
+
+  Nombre de scénarios     : 22
+  Sélection               : Couverture maximale des secteurs d'activité
+                            du tissu économique algérien
+
+  Secteurs couverts :
+    Scénario 01 | restauration                   | Restaurant Local — Alger
+    Scénario 02 | technologie_sante              | Application Mobile Fitness
+    Scénario 03 | mode_ecommerce                 | E-commerce Mode Féminine — Oran
+    Scénario 04 | fintech                        | Startup Fintech — Paiement Mobile
+    Scénario 05 | education                      | École de Langues en Ligne
+    Scénario 06 | tourisme_hotellerie            | Hôtel Boutique Tourisme — Tlemcen
+    Scénario 07 | beaute_cosmetiques             | Marque Cosmétiques Bio Algérienne
+    Scénario 08 | automobile_services            | Garage Automobile — Constantine
+    Scénario 09 | ong_associatif                 | ONG — Sensibilisation Environnement
+    Scénario 10 | saas_b2b                       | SaaS B2B — Logiciel Comptabilité
+    Scénario 11 | mode_sport                     | Marque Sportswear Algérienne
+    Scénario 12 | sante_numerique                | Plateforme Télémédecine
+    Scénario 13 | immobilier                     | Agence Immobilière — Annaba
+    Scénario 14 | agritech                       | Startup Agritech — Irrigation Intelligente
+    Scénario 15 | culture_musique                | Promotion Artiste Musical — Oran
+    Scénario 16 | restauration_rapide            | Réseau de Franchises Fast-food Halal
+    Scénario 17 | formation_professionnelle      | Centre de Formation Professionnelle — Sétif
+    Scénario 18 | alimentation_bio               | E-commerce Alimentation Bio
+    Scénario 19 | gaming_mobile                  | Studio Jeux Vidéo Mobile — Algérie
+    Scénario 20 | logistique_livraison           | Service Livraison Express — Nationwide
+    Scénario 21 | boissons_sante                 | Marque Tisanes et Infusions — Blida
+    Scénario 22 | finance_investissement         | Cabinet Conseil Investissement et Bourse
+
+4.3  Paramètres d'exécution
+────────────────────────────────────────
+
+  Chaque scénario est exécuté une seule fois (N=1 par scénario).
+  Les appels LLM utilisent les températures définies dans le code source :
+    Researcher     : 0.2   (précision factuelle)
+    Strategist     : 0.3   (balance précision/créativité)
+    ChannelSelector: 0.3
+    ContentPlanner : 0.4
+    Scheduler      : 0.2   (données temporelles)
+    Copywriter     : 0.7   (créativité maximale)
+    LLM-Judge      : 0.1   (évaluation déterministe)
+
+
+==============================================================================
+  SECTION 5 — RÉSULTATS DÉTAILLÉS PAR SCÉNARIO
+==============================================================================
+
+  ID   │ Scénario                         │     SR │   SemRel │ Cohérence │ Complét. │    RT(s)
+  ──────────────────────────────────────────────────────────────────────────────────────────
+  1    │ Restaurant Local — Alger         │      ✓ │   0.7658 │   0.8000 │   0.7941 │    293.1
+  2    │ Application Mobile Fitness       │      ✓ │   0.7756 │   0.9000 │   1.0000 │    961.3
+  3    │ E-commerce Mode Féminine — Oran  │      ✓ │   0.8405 │   0.9000 │   1.0000 │    273.3
+  4    │ Startup Fintech — Paiement Mobile │      ✓ │   0.5428 │   0.8000 │   1.0000 │    204.1
+  5    │ École de Langues en Ligne        │      ✓ │   0.5622 │   0.8000 │   1.0000 │    378.3
+  6    │ Hôtel Boutique Tourisme — Tlemcen │      ✓ │   0.8163 │   0.8000 │   0.7941 │    341.8
+  7    │ Marque Cosmétiques Bio Algérienne │      ✗ │   0.4869 │   0.0000 │   0.4412 │    357.3
+  8    │ Garage Automobile — Constantine  │      ✓ │   0.6250 │   0.9000 │   1.0000 │    272.2
+  9    │ ONG — Sensibilisation Environnement │      ✓ │   0.8357 │   0.8000 │   0.7941 │    296.5
+  10   │ SaaS B2B — Logiciel Comptabilité │      ✓ │   0.7870 │   0.9000 │   1.0000 │    293.0
+  11   │ Marque Sportswear Algérienne     │      ✓ │   0.8181 │   0.9000 │   1.0000 │    399.8
+  12   │ Plateforme Télémédecine          │      ✓ │   0.7186 │   0.8000 │   1.0000 │    267.4
+  13   │ Agence Immobilière — Annaba      │      ✓ │   0.7828 │   0.8000 │   0.7941 │    332.1
+  14   │ Startup Agritech — Irrigation Intelligente │      ✓ │   0.8255 │   0.9000 │   0.7941 │    339.3
+  15   │ Promotion Artiste Musical — Oran │      ✓ │   0.7012 │   0.8000 │   1.0000 │    224.2
+  16   │ Réseau de Franchises Fast-food Halal │      ✓ │   0.7621 │   0.9000 │   1.0000 │    209.8
+  17   │ Centre de Formation Professionnelle — Sétif │      ✓ │   0.6124 │   0.8000 │   1.0000 │    293.7
+  18   │ E-commerce Alimentation Bio      │      ✓ │   0.7122 │   0.9000 │   1.0000 │    320.2
+  19   │ Studio Jeux Vidéo Mobile — Algérie │      ✓ │   0.8313 │   0.8000 │   1.0000 │    643.0
+  20   │ Service Livraison Express — Nationwide │      ✓ │   0.6159 │   0.8000 │   0.7941 │    783.4
+  21   │ Marque Tisanes et Infusions — Blida │      ✓ │   0.6897 │   0.9000 │   1.0000 │    233.9
+  22   │ Cabinet Conseil Investissement et Bourse │      ✓ │   0.7614 │   0.8000 │   1.0000 │    410.9
+  ──────────────────────────────────────────────────────────────────────────────────────────
+  Légende : SR = Taux de Succès (✓=1, ✗=0)
+            SemRel = Pertinence Sémantique ∈ [0,1]
+            Cohérence = Score LLM-Judge ∈ [0,1]
+            Complét. = Score de Complétude ∈ [0,1]
+            RT(s) = Temps de Réponse en secondes
+
+
+==============================================================================
+  SECTION 6 — ANALYSE STATISTIQUE
+==============================================================================
+
+
+  Métrique : M1 — Taux de Succès
+  ────────────────────────────────────────
+  Effectif (N)       : 22
+  Moyenne (μ)        : 0.9545
+  Médiane            : 1.0000
+  Minimum            : 0.0000
+  Maximum            : 1.0000
+  Écart-type (σ)     : 0.2083
+  Variance (σ²)      : 0.043388
+
+
+  Métrique : M2 — Pertinence Sémantique
+  ────────────────────────────────────────
+  Effectif (N)       : 22
+  Moyenne (μ)        : 0.7213
+  Médiane            : 0.7618
+  Minimum            : 0.4869
+  Maximum            : 0.8405
+  Écart-type (σ)     : 0.1024
+  Variance (σ²)      : 0.010490
+
+
+  Métrique : M3 — Score de Cohérence
+  ────────────────────────────────────────
+  Effectif (N)       : 22
+  Moyenne (μ)        : 0.8045
+  Médiane            : 0.8000
+  Minimum            : 0.0000
+  Maximum            : 0.9000
+  Écart-type (σ)     : 0.1821
+  Variance (σ²)      : 0.033161
+
+
+  Métrique : M4 — Score de Complétude
+  ────────────────────────────────────────
+  Effectif (N)       : 22
+  Moyenne (μ)        : 0.9184
+  Médiane            : 1.0000
+  Minimum            : 0.4412
+  Maximum            : 1.0000
+  Écart-type (σ)     : 0.1382
+  Variance (σ²)      : 0.019105
+
+
+  Métrique : M5 — Temps de Réponse (secondes)
+  ────────────────────────────────────────
+  Effectif (N)       : 22
+  Moyenne (μ)        : 369.4825
+  Médiane            : 308.3651
+  Minimum            : 204.0534
+  Maximum            : 961.2915
+  Écart-type (σ)     : 184.5066
+  Variance (σ²)      : 34042.667566
+
+
+  Tableau comparatif des métriques :
+  ────────────────────────────────────────────────────────────────────────
+  Métrique              │   Moyenne │  Médiane │     Min │     Max │    σ
+  ────────────────────────────────────────────────────────────────────────
+  Taux de Succès         │    0.9545 │   1.0000 │  0.0000 │  1.0000 │ 0.2083
+  Pertinence Sémantique  │    0.7213 │   0.7618 │  0.4869 │  0.8405 │ 0.1024
+  Score de Cohérence     │    0.8045 │   0.8000 │  0.0000 │  0.9000 │ 0.1821
+  Score de Complétude    │    0.9184 │   1.0000 │  0.4412 │  1.0000 │ 0.1382
+  Temps de Réponse (seco │  369.4825 │ 308.3651 │ 204.0534 │ 961.2915 │ 184.5066
+  ────────────────────────────────────────────────────────────────────────
+
+  Analyse des cas extrêmes (scénarios réussis uniquement) :
+  ────────────────────────────────────────────────────────────
+  Meilleure Pertinence Sémantique : E-commerce Mode Féminine — Oran (0.8405)
+  Moins bonne Pertinence Sémantique : Marque Cosmétiques Bio Algérienne (0.4869)
+  Meilleure Cohérence              : Application Mobile Fitness (0.9000)
+  Moins bonne Cohérence            : Marque Cosmétiques Bio Algérienne (0.0000)
+  Meilleure Complétude             : Application Mobile Fitness (1.0000)
+  Moins bonne Complétude           : Marque Cosmétiques Bio Algérienne (0.4412)
+  Temps le plus court              : Application Mobile Fitness (961.2900)
+  Temps le plus long               : Startup Fintech — Paiement Mobile (204.0500)
+
+  Stabilité des métriques (classement par écart-type croissant) :
+  ──────────────────────────────────────────────────
+    1. Pertinence Sémantique            σ = 0.1024
+    2. Score de Complétude              σ = 0.1382
+    3. Score de Cohérence               σ = 0.1821
+    4. Taux de Succès                   σ = 0.2083
+    5. Temps de Réponse (secondes)      σ = 184.5066
+
+
+==============================================================================
+  SECTION 7 — DISCUSSION ET INTERPRÉTATION DES RÉSULTATS
+==============================================================================
+
+7.1  Interprétation générale
+────────────────────────────────────────
+
+  Le taux de succès moyen de 95.5% est très élevé, indiquant une robustesse opérationnelle significative.
+
+  La pertinence sémantique moyenne de 0.7213 est excellent — le système génère des campagnes très pertinentes par rapport aux briefs.
+
+  Le score de cohérence moyen de 0.8045 indique que
+  la cohérence interne est forte, les sections de la campagne s'articulent bien.
+
+  Le score de complétude moyen de 0.9184 (91.8%) indique
+  que la majorité des composants attendus de la campagne sont générés.
+
+  Le temps de réponse moyen de 369.5 secondes est élevé — des optimisations sont nécessaires (parallélisation, cache).
+
+7.2  Points forts du système
+────────────────────────────────────────
+
+  (a) Architecture RAG hybride : L'injection de données réelles algériennes
+      (DataReportal, Banque Mondiale, campagnes réelles) permet une
+      contextualisation précise et localement pertinente des campagnes.
+
+  (b) Spécialisation Darija/Français : Le lexique Darija intégré dans le RAG
+      confère une authenticité culturelle rare dans les systèmes de génération
+      de contenu marketing — avantage compétitif distinctif.
+
+  (c) Pipeline séquentiel structuré : Chaque agent enrichit progressivement
+      la représentation de la campagne, permettant une spécialisation fine
+      à chaque étape (analyse → stratégie → canaux → contenu → calendrier).
+
+  (d) Mécanisme d'auto-correction : Le système tente de récupérer les
+      réponses LLM malformées via un second appel avec instruction explicite,
+      améliorant la robustesse globale du pipeline.
+
+  (e) Multi-canal natif : La génération simultanée de contenu pour Facebook,
+      TikTok et WhatsApp répond directement aux plateformes dominantes du
+      marché algérien selon les données DataReportal 2025.
+
+7.3  Limites et axes d'amélioration
+────────────────────────────────────────
+
+  (a) Absence de parallélisation : Le pipeline est entièrement séquentiel.
+      Certains agents pourraient être exécutés en parallèle (ChannelSelector
+      et ContentPlanner ne se dépendent pas directement), réduisant la latence
+      de 20-30 %.
+
+  (b) Dépendance aux API externes : La latence et la disponibilité du système
+      dépendent de Mistral AI (LLM) et Qdrant Cloud (RAG). Une coupure
+      d'un de ces services rend le système inopérant.
+
+  (c) Absence d'évaluation humaine : Le LLM-as-a-Judge présente un biais
+      potentiel de self-preference. Une validation par des experts marketing
+      algériens renforcerait la validité des scores de cohérence.
+
+  (d) N=1 par scénario : L'évaluation d'une seule exécution par scénario
+      limite la robustesse statistique due à la variabilité des LLMs.
+      Une évaluation avec N=5 ou N=10 permettrait de calculer des intervalles
+      de confiance.
+
+  (e) Couverture sectorielle : Le corpus RAG se concentre sur quelques
+      secteurs. L'ajout de données sectorielles spécifiques (santé,
+      agritech, finance) améliorerait la pertinence des campagnes dans
+      ces domaines.
+
+7.4  Cas de défaillance observés
+────────────────────────────────────────
+
+  Aucun échec de pipeline observé lors de cette session d'évaluation.
+  Le mécanisme d'auto-correction JSON a absorbé les réponses malformées.
+
+7.5  Scalabilité
+────────────────────────────────────────
+
+  Scalabilité verticale : Limitée par les quotas API Mistral (tokens/minute).
+  Scalabilité horizontale : Possible via FastAPI async + worker pools.
+  Corpus RAG : Qdrant supporte des millions de vecteurs — pas de limitation
+               à court terme pour l'enrichissement du corpus.
+
+
+==============================================================================
+  SECTION 8 — CONCLUSION
+==============================================================================
+
+
+  Cette évaluation a permis de caractériser quantitativement les performances
+  du système multi-agents de génération de campagnes marketing pour le marché
+  algérien selon cinq dimensions complémentaires.
+
+  Les résultats obtenus démontrent la faisabilité technique et la pertinence
+  opérationnelle d'une approche multi-agents basée sur des LLMs de grande
+  taille (Mistral Large) combinés à un système RAG enrichi de données locales.
+
+  La spécificité culturelle algérienne — intégrée à travers le lexique Darija,
+  les données DataReportal sur le comportement digital local, et les
+  caractéristiques du calendrier culturel (Ramadan, Aïd) — constitue un
+  différenciateur stratégique fort par rapport aux solutions génériques.
+
+  Avec un taux de succès de 95.5%, une pertinence sémantique
+  moyenne de 0.7213 et un score de complétude de 0.9184,
+  le système produit des campagnes structurellement complètes et
+  sémantiquement alignées avec les besoins exprimés par les utilisateurs.
+
+  Les travaux futurs devraient porter sur :
+    (1) L'introduction d'une boucle de validation humaine (RLHF) pour
+        affiner les préférences des experts marketing algériens
+    (2) La parallélisation du pipeline pour réduire la latence
+    (3) L'enrichissement du corpus RAG avec des données sectorielles
+        spécialisées (santé, agritech, finance)
+    (4) L'intégration de métriques d'évaluation de la diversité
+        et de l'originalité du contenu généré
+    (5) Une évaluation à N > 1 par scénario pour obtenir des
+        intervalles de confiance statistiquement valides
+
+══════════════════════════════════════════════════════════════════════════════
+
+  Rapport généré automatiquement le 2026-06-16 16:10:18
+  Script   : evaluate_system.py v1.0.0
+  Auteur   : Yasmine Latreche
+  Mémoire  : Master en Intelligence Artificielle
+
+══════════════════════════════════════════════════════════════════════════════

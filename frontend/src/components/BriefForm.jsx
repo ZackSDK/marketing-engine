@@ -234,7 +234,7 @@ export default function BriefForm({ onSubmit, loading, loadingStep = "" }) {
               className="text-xs mb-4 uppercase tracking-widest"
               style={{ fontFamily: "'Space Grotesk', monospace", color: "#00dbe9", letterSpacing: "0.14em" }}
             >
-              Marketing Engine DZ
+              MIRA
             </p>
             <h1
               className="text-4xl font-extrabold leading-tight mb-3"

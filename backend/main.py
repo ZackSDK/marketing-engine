@@ -18,12 +18,13 @@ except Exception as e:
     print(f"Warning: could not initialize vector store collection: {e}")
 
 
-# ⚠️ Important — crée les tables si elles n'existent pas encore
-# Inoffensif si elles existent déjà
-Base.metadata.create_all(bind=engine)
+try:
+    Base.metadata.create_all(bind=engine)
+except Exception as e:
+    print(f"Warning: could not initialize database tables: {e}")
 
 app = FastAPI(
-    title="Marketing Engine DZ",
+    title="MIRA",
     version="0.1.0"
 )
 @app.exception_handler(Exception)

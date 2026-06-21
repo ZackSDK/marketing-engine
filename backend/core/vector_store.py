@@ -8,8 +8,14 @@ client = QdrantClient(
     api_key=QDRANT_API_KEY,
 )
 
-# Modèle multilingue — gère Français + Arabe + Darija
-embedder = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+# Modèle multilingue — chargement différé pour éviter l'épuisement du fichier de pagination Windows
+_embedder = None
+
+def _get_embedder():
+    global _embedder
+    if _embedder is None:
+        _embedder = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+    return _embedder
 
 COLLECTION_NAME = "marketing_dz"
 
@@ -38,10 +44,10 @@ def init_collection():
     print(f"✓ Index 'categorie' vérifié/créé.")
 
 def embed(text: str) -> list[float]:
-    return embedder.encode(text).tolist()
+    return _get_embedder().encode(text).tolist()
 
 def search(query: str, limit: int = 3, categorie: str = None) -> list[dict]:
-    vector = embedder.encode(query).tolist()
+    vector = _get_embedder().encode(query).tolist()
 
     query_filter = None
     if categorie:

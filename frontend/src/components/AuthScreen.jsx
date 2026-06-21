@@ -114,7 +114,7 @@ export default function AuthScreen({ onAuthSuccess, onBack }) {
               </button>
             )}
             <p className="text-xs mb-4 uppercase tracking-widest" style={{ fontFamily: "'Space Grotesk', monospace", color: "#00dbe9", letterSpacing: "0.14em" }}>
-              Marketing Engine DZ
+              MIRA
             </p>
             <h1 className="text-4xl font-extrabold leading-tight mb-3" style={{ color: "#dbfcff", letterSpacing: "-0.02em" }}>
               {isLogin ? "Bon retour." : "Rejoins-nous."}

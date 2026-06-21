@@ -166,6 +166,63 @@ def seed_datareportal():
         metadata={"source": "datareportal_2025", "type": "tiktok"}
     ))
 
+    # Facebook — ciblage par âge et genre
+    fb = data["social_media"]["platform_details"]["facebook"]
+    fb_age = fb["age_distribution"]
+    fb_gender = fb["gender_by_age"]
+    fb_text = (
+        f"Facebook Algérie — ciblage publicitaire :\n"
+        f"Reach pub : {fb['ad_reach_millions']}M ({fb['ad_reach_pct_population']}% de la population)\n"
+        f"Répartition par âge : 18-24 ans {fb_age['18-24']}% · 25-34 ans {fb_age['25-34']}% · "
+        f"35-44 ans {fb_age['35-44']}% · 45-54 ans {fb_age['45-54']}% · 55+ ans {fb_age['55-64'] + fb_age['65+']}%\n"
+        f"Genre 18-24 : {fb_gender['18-24']['male']}% hommes / {fb_gender['18-24']['female']}% femmes\n"
+        f"Genre 25-34 : {fb_gender['25-34']['male']}% hommes / {fb_gender['25-34']['female']}% femmes\n"
+        f"Conseil : cibler 25-34 ans pour e-commerce, 18-24 pour notoriété."
+    )
+    points.append(make_point(
+        texte=fb_text,
+        categorie="digital_comportement",
+        metadata={"source": "datareportal_2025", "type": "facebook_ciblage"}
+    ))
+
+    # Instagram + YouTube — formats et catégories
+    ig = data["social_media"]["platform_details"]["instagram"]
+    yt = data["social_media"]["platform_details"]["youtube"]
+    ig_yt_text = (
+        f"Instagram Algérie : {ig['ad_reach_millions']}M reach pub. "
+        f"Tranche 25-34 ans dominante ({ig['age_distribution']['25-34']}%). "
+        f"Formats populaires : {', '.join(ig['content_types_popular'])}.\n"
+        f"YouTube Algérie : {yt['ad_reach_millions']}M reach pub. "
+        f"Temps moyen : {yt['avg_time_per_day_minutes']} min/jour. "
+        f"Catégories populaires : {', '.join(yt['popular_categories_dz'])}.\n"
+        f"Conseil : Instagram Reels pour la mode/beauté, YouTube pour les tutoriels et l'alimentation."
+    )
+    points.append(make_point(
+        texte=ig_yt_text,
+        categorie="digital_comportement",
+        metadata={"source": "datareportal_2025", "type": "instagram_youtube"}
+    ))
+
+    # Écosystème digital — appareils, langues, apps
+    behavior = data["digital_behavior"]
+    devices = behavior["device_usage"]
+    langs = behavior["language_online"]
+    apps = [a["name"] for a in behavior["popular_apps_dz"]]
+    ecosystem_text = (
+        f"Écosystème digital Algérie 2025 :\n"
+        f"Appareils : mobile {devices['mobile_pct']}% · desktop {devices['desktop_pct']}% · tablette {devices['tablet_pct']}%\n"
+        f"Langue en ligne : français {langs['french']}% · arabe {langs['arabic_msa']}% · "
+        f"darija arabe {langs['darija_arabic']}% · darija latin {langs['darija_latin']}%\n"
+        f"Apps les plus utilisées : {', '.join(apps)}\n"
+        f"Moteur de recherche : Google {behavior['search_engine_market_share']['google']}%\n"
+        f"Conseil : contenu mobile-first obligatoire, français dominant mais darija en forte croissance."
+    )
+    points.append(make_point(
+        texte=ecosystem_text,
+        categorie="digital_comportement",
+        metadata={"source": "datareportal_2025", "type": "ecosysteme_digital"}
+    ))
+
     client.upsert(collection_name=COLLECTION_NAME, points=points)
     print(f"  ✓ DataReportal : {len(points)} points insérés")
 
@@ -221,6 +278,32 @@ def seed_darija_lexicon():
             metadata={"type": f"saisonnier_{saison}"}
         ))
 
+    # Salutations / openers
+    greetings = data["greetings_openers"]
+    greet_text = "Salutations et openers en Darija pour débuter un message marketing :\n"
+    greet_text += "Algérien :\n"
+    for g in greetings["algerian"]:
+        greet_text += f"- '{g['transliteration']}' = {g['french']} (usage: {g['usage']})\n"
+    greet_text += "Marocain :\n"
+    for g in greetings["moroccan"]:
+        greet_text += f"- '{g['transliteration']}' = {g['french']} (usage: {g['usage']})\n"
+    points.append(make_point(
+        texte=greet_text,
+        categorie="darija_lexique",
+        metadata={"type": "greetings_openers"}
+    ))
+
+    # Questions d'engagement
+    questions = data["engagement_phrases"]["questions"]
+    q_text = "Questions d'engagement en Darija pour stimuler les commentaires :\n"
+    for q in questions:
+        q_text += f"- {q}\n"
+    points.append(make_point(
+        texte=q_text,
+        categorie="darija_lexique",
+        metadata={"type": "questions_engagement"}
+    ))
+
     # Viral hooks
     hooks = data["engagement_phrases"]["viral_hooks"]
     hooks_text = "Hooks viraux en Darija pour accrocher l'audience :\n"
@@ -232,7 +315,7 @@ def seed_darija_lexicon():
         metadata={"type": "viral_hooks"}
     ))
 
-    # Hashtags
+    # Hashtags thématiques
     hashtags = data["hashtags_dz"]
     hash_text = "Hashtags performants en Algérie :\n"
     hash_text += f"Général : {' '.join(hashtags['general'])}\n"
@@ -244,6 +327,17 @@ def seed_darija_lexicon():
         texte=hash_text,
         categorie="darija_lexique",
         metadata={"type": "hashtags"}
+    ))
+
+    # Hashtags par ville
+    by_city = hashtags["by_city"]
+    city_text = "Hashtags Darija par ville algérienne :\n"
+    for ville, tags in by_city.items():
+        city_text += f"{ville} : {' '.join(tags)}\n"
+    points.append(make_point(
+        texte=city_text,
+        categorie="darija_lexique",
+        metadata={"type": "hashtags_by_city"}
     ))
 
     client.upsert(collection_name=COLLECTION_NAME, points=points)
@@ -305,7 +399,7 @@ def seed_social_engagement():
         data = json.load(f)
 
     all_points = []
-    for i, item in enumerate(data[:500]):
+    for i, item in enumerate(data[:1000]):
         texte = (
             f"Engagement {item.get('platform', '')} en Algérie — "
             f"Secteur : {item.get('sector', '').replace('_', ' ')} — "
@@ -350,7 +444,7 @@ def seed_ads_performance():
         data = json.load(f)
 
     all_points = []
-    for i, item in enumerate(data[:500]):
+    for i, item in enumerate(data[:1000]):
         texte = (
             f"Performance publicitaire Algérie — "
             f"Plateforme : {item.get('platform', '')} — "

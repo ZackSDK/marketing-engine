@@ -1,0 +1,53 @@
+{
+  "success_rate": {
+    "n": 22,
+    "mean": 0.9545,
+    "median": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "variance": 0.043388,
+    "std": 0.2083
+  },
+  "semantic_relevance": {
+    "n": 22,
+    "mean": 0.7213,
+    "median": 0.7618,
+    "min": 0.4869,
+    "max": 0.8405,
+    "variance": 0.01049,
+    "std": 0.1024
+  },
+  "coherence_score": {
+    "n": 22,
+    "mean": 0.8045,
+    "median": 0.8,
+    "min": 0.0,
+    "max": 0.9,
+    "variance": 0.033161,
+    "std": 0.1821
+  },
+  "completeness_score": {
+    "n": 22,
+    "mean": 0.9184,
+    "median": 1.0,
+    "min": 0.4412,
+    "max": 1.0,
+    "variance": 0.019105,
+    "std": 0.1382
+  },
+  "response_time": {
+    "n": 22,
+    "mean": 369.4825,
+    "median": 308.3651,
+    "min": 204.0534,
+    "max": 961.2915,
+    "variance": 34042.667566,
+    "std": 184.5066
+  },
+  "total_scenarios": 22,
+  "successful_scenarios": 22,
+  "failed_scenarios": 0,
+  "evaluation_date": "2026-06-16 16:10:18",
+  "llm_model": "mistral-large-latest",
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2"
+}

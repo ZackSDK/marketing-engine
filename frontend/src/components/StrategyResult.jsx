@@ -223,7 +223,7 @@ export default function StrategyResult({ results, brief = {}, onReset, hideNewBr
       doc.setFillColor(0, 219, 233); doc.rect(0, 0, pageW / 2, 2, "F")
       doc.setFillColor(112, 0, 255); doc.rect(pageW / 2, 0, pageW / 2, 2, "F")
       y = 10
-      setStyle(8, "normal", 0, 219, 233); doc.text("MARKETING ENGINE DZ", margin, y); y += 6
+      setStyle(8, "normal", 0, 219, 233); doc.text("MIRA", margin, y); y += 6
       setStyle(20, "bold", 11, 19, 38); doc.text("Strategie Marketing Complete", margin, y); y += 8
       if (nom_business) { setStyle(14, "bold", 112, 0, 255); doc.text(nom_business, margin, y); y += 7 }
       setStyle(9, "normal", 132, 148, 149)
@@ -297,7 +297,7 @@ export default function StrategyResult({ results, brief = {}, onReset, hideNewBr
         doc.setPage(i)
         doc.setDrawColor(220, 220, 220); doc.line(margin, pageH - 12, pageW - margin, pageH - 12)
         setStyle(7, "normal", 170, 170, 170)
-        doc.text("Marketing Engine DZ — Mistral · LangGraph · Qdrant", margin, pageH - 7)
+        doc.text("MIRA — Mistral · LangGraph · Qdrant", margin, pageH - 7)
         doc.text(`${i} / ${pageCount}`, pageW - margin, pageH - 7, { align: "right" })
         if (i > 1) {
           doc.setFillColor(0, 219, 233); doc.rect(0, 0, pageW / 2, 1.5, "F")

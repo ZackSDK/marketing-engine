@@ -149,7 +149,7 @@ export default function HistoryScreen({ onBack }) {
                 <span className="text-xs uppercase tracking-widest px-2 py-1 rounded-md" style={{ background: "rgba(0,219,233,0.1)", color: "#00dbe9", fontFamily: "'Space Grotesk', monospace" }}>
                   {brief.secteur}
                 </span>
-                <span className="text-xs mr-8" style={{ color: "#546668" }}>
+                <span className=" text-xs mr-8 ml-5" style={{ color: "#546668" }}>
                   {new Date(brief.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </span>
               </div>
