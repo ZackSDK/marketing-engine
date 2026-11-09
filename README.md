@@ -216,9 +216,13 @@ Les rapports au format JSON et texte seront automatiquement générés dans le d
 
 ---
 
-## 👥 Auteur & Remerciements
+## 👥 Auteurs & Contributeurs
 
-Développé par **[ZackSDK](https://github.com/ZackSDK)** dans le cadre de recherches sur les architectures multi-agents et la localisation sémantique des modèles de fondation pour les marchés émergents.
+Ce projet a été conçu et développé conjointement par :
+- **[ZackSDK](https://github.com/ZackSDK)**
+- **[latrecheyasmine67-cpu](https://github.com/latrecheyasmine67-cpu)**
+
+Dans le cadre de travaux de recherche appliqués sur l'orchestration multi-agents et la localisation sémantique des modèles de fondation pour les marchés émergents.
 
 ---
 
