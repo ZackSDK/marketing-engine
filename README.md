@@ -6,9 +6,12 @@
 [![Mistral AI](https://img.shields.io/badge/LLM-Mistral%20Large-FF7000?style=for-the-badge&logo=mistral&logoColor=white)](https://mistral.ai/)
 [![Qdrant](https://img.shields.io/badge/Vector%20DB-Qdrant-DC244C?style=for-the-badge&logo=qdrant&logoColor=white)](https://qdrant.tech/)
 [![LangChain](https://img.shields.io/badge/Orchestration-LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![Academic](https://img.shields.io/badge/PFE-Master%20Systèmes%20d'Information%20%26%20Données-4A154B?style=for-the-badge&logo=googlescholar&logoColor=white)](#-contexte-académique--auteurs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **MIRA (Marketing Intelligence & Reasoning Agents)** est une plateforme d'intelligence artificielle multi-agents et RAG (Retrieval-Augmented Generation) dédiée à la génération automatique, ultra-ciblée et localisée de stratégies marketing omnicanales adaptées au marché algérien et maghrébin.
+> 
+> 🎓 **Projet de Fin d'Études (PFE)** — Réalisé dans le cadre du **Master en Systèmes d'Information et Données (SID)**.
 
 ---
 
@@ -216,13 +219,15 @@ Les rapports au format JSON et texte seront automatiquement générés dans le d
 
 ---
 
-## 👥 Auteurs & Contributeurs
+## 🎓 Contexte Académique & Auteurs
 
-Ce projet a été conçu et développé conjointement par :
+Ce projet constitue le **Projet de Fin d'Études (PFE)** pour l'obtention du **Master en Systèmes d'Information et Données (SID)**.
+
+Conçu et développé conjointement par :
 - **[ZackSDK](https://github.com/ZackSDK)**
 - **[latrecheyasmine67-cpu](https://github.com/latrecheyasmine67-cpu)**
 
-Dans le cadre de travaux de recherche appliqués sur l'orchestration multi-agents et la localisation sémantique des modèles de fondation pour les marchés émergents.
+Les travaux ont porté sur l'orchestration multi-agents, les architectures RAG appliquées aux spécificités linguistiques et socioculturelles locales (Darija), et l'évaluation empirique des modèles de fondation (*Mistral Large*) via un benchmark scientifique rigoureux de 22 scénarios réels.
 
 ---
 
